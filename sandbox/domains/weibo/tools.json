@@ -1,0 +1,2401 @@
+[
+  {
+    "name": "attitudes_create",
+    "description": "发布一条表态 (attitudes/create.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "微博ID"
+        },
+        "attitude": {
+          "type": "string",
+          "description": "表态内容，默认为heart。heart(赞)；happy(喜)；sad(悲)；surprise(惊)；angry(怒)；hug(抱一抱)"
+        },
+        "attitude_type": {
+          "type": "string",
+          "description": "表态类型，默认为1。1(赞)；2(喜)；3(惊)；4(悲)；5(怒)；8(抱一抱)"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "attitudes_destroy",
+    "description": "删除一条表态 (attitudes/destroy.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "微博ID"
+        },
+        "attid": {
+          "type": "integer",
+          "description": "表态ID"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "attitudes_show_biz",
+    "description": "根据微博ID返回某条微博的赞列表 (attitudes/show/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "微博ID。"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的赞信息，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则只返回ID比since_id大的赞信息（即比since_id发表时间晚的赞信息），默认为0。"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "comments_by_me_biz",
+    "description": "获取当前登录用户发出的评论列表 (comments/by_me/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "filter_by_source": {
+          "type": "integer",
+          "description": "来源筛选类型，0：全部、1：来自微博的评论、2：来自微群的评论，默认为0。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "comments_by_me_other",
+    "description": "获取某个用户发出的评论列表 (comments/by_me/other.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。（必填）"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "filter_by_source": {
+          "type": "integer",
+          "description": "来源筛选类型，0：全部、1：来自微博的评论、2：来自微群的评论，默认为0。"
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    }
+  },
+  {
+    "name": "comments_create",
+    "description": "评论一条微博 (comments/create.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "需要评论的微博ID。"
+        },
+        "comment": {
+          "type": "string",
+          "description": "评论内容，内容不超过140个汉字。"
+        },
+        "pic_ids": {
+          "type": "string",
+          "description": "需要评论的图片ID，多个之间用逗号分隔。"
+        },
+        "is_repost": {
+          "type": "integer",
+          "description": "评论的同时转发到我的微博, 0:不转发。1：转发。默认0."
+        },
+        "comment_ori": {
+          "type": "integer",
+          "description": "当评论转发微博时，是否评论给原微博，0：否、1：是，默认为0。"
+        }
+      },
+      "required": [
+        "comment",
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "comments_destroy",
+    "description": "删除一条评论 (comments/destroy.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cid": {
+          "type": "integer",
+          "description": "要删除的评论ID，只能删除登录用户自己发布的评论。"
+        }
+      },
+      "required": [
+        "cid"
+      ]
+    }
+  },
+  {
+    "name": "comments_mentions_biz",
+    "description": "获取@当前登录用户的评论 (comments/mentions/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        },
+        "filter_by_source": {
+          "type": "integer",
+          "description": "来源筛选类型，0：全部、1：来自微博的评论、2：来自微群的评论，默认为0。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "comments_mentions_other",
+    "description": "获取@某人的评论 (comments/mentions/other.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。（必填）"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        },
+        "filter_by_source": {
+          "type": "integer",
+          "description": "来源筛选类型，0：全部、1：来自微博的评论、2：来自微群的评论，默认为0。"
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    }
+  },
+  {
+    "name": "comments_reply",
+    "description": "回复一条评论 (comments/reply.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "需要评论的微博ID。"
+        },
+        "cid": {
+          "type": "integer",
+          "description": "需要回复的评论ID。"
+        },
+        "comment": {
+          "type": "string",
+          "description": "回复评论内容，内容不超过140个汉字。"
+        },
+        "pic_ids": {
+          "type": "string",
+          "description": "需要评论的图片ID，多个之间用逗号分隔。"
+        },
+        "is_repost": {
+          "type": "integer",
+          "description": "评论的同时转发到我的微博, 0:不转发。1：转发。默认0."
+        },
+        "comment_ori": {
+          "type": "integer",
+          "description": "当评论转发微博时，是否评论给原微博，0：否、1：是，默认为0。"
+        },
+        "without_mention": {
+          "type": "integer",
+          "description": "回复中是否自动加入“回复@用户名”，0：是、1：否，默认为0。"
+        }
+      },
+      "required": [
+        "cid",
+        "id",
+        "comment"
+      ]
+    }
+  },
+  {
+    "name": "comments_show_all",
+    "description": "返回一条微博的全部评论列表 (comments/show/all.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "需要查询的微博ID。"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "comments_show_biz",
+    "description": "获取当前登录用户发布的微博下的评论列表 (comments/show/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "需要查询的微博ID。"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "comments_show_batch_biz",
+    "description": "批量获取评论内容 (comments/show_batch/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cids": {
+          "type": "integer",
+          "description": "需要查询的批量评论ID，用半角逗号分隔，最大50。"
+        }
+      },
+      "required": [
+        "cids"
+      ]
+    }
+  },
+  {
+    "name": "comments_timeline_biz",
+    "description": "获取当前登录用户发出及收到的评论列表 (comments/timeline/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "trim_user": {
+          "type": "integer",
+          "description": "返回值中user字段开关，0：返回完整user字段、1：user字段仅返回uid，默认为0。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "comments_timeline_other",
+    "description": "获取某个用户发出和收到的评论列表 (comments/timeline/other.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。（必填）"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "trim_user": {
+          "type": "integer",
+          "description": "返回值中user字段开关，0：返回完整user字段、1：user字段仅返回uid，默认为0。"
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    }
+  },
+  {
+    "name": "comments_to_me_biz",
+    "description": "获取当前登录用户收到的评论列表 (comments/to_me/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        },
+        "filter_by_source": {
+          "type": "integer",
+          "description": "来源筛选类型，0：全部、1：来自微博的评论、2：来自微群的评论，默认为0。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "comments_to_me_other",
+    "description": "获取某个用户收到的评论列表 (comments/to_me/other.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。（必填）"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的评论，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的评论（即比since_id时间晚的评论），默认为0。"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        },
+        "filter_by_source": {
+          "type": "integer",
+          "description": "来源筛选类型，0：全部、1：来自微博的评论、2：来自微群的评论，默认为0。"
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    }
+  },
+  {
+    "name": "friendships_followers_active_list",
+    "description": "获取授权用户活跃或互动粉丝TOP20列表 (friendships/followers/active_list.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "flag": {
+          "type": "integer",
+          "description": "列表类型：0=活跃粉丝，1=互动粉丝",
+          "enum": [
+            "0",
+            "1"
+          ]
+        }
+      },
+      "required": [
+        "flag"
+      ]
+    }
+  },
+  {
+    "name": "friendships_followers_age_group_count",
+    "description": "获取某用户粉丝的年龄段、性别细分数据 (friendships/followers/age_group_count.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "uid"
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    }
+  },
+  {
+    "name": "friendships_followers_biz",
+    "description": "获取当前登录用户的粉丝列表 (friendships/followers/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "age": {
+          "type": "string",
+          "description": "指定接收用户的年龄范围，取值内容为：6-12、13-18、19-22、23-25、26-29、30-39、40-59、60-80、其他。"
+        },
+        "city": {
+          "type": "integer",
+          "description": "指定接收用户的城市范围，城市ID。"
+        },
+        "flag": {
+          "type": "integer",
+          "description": "指定粉丝的属性条件。0：所有粉丝；1：活跃粉丝；2：互动粉丝；支持任意数字叠加值，如，3：活跃粉丝+互动粉丝，默认为0。"
+        },
+        "type": {
+          "type": "integer",
+          "description": "指定粉丝的认证类型。0：所有用户；1：普通用户；2：黄V；4：蓝v（包括政府，企业，媒体，网站，校园，应用，机构/团体，公益组织）；8：达人；支持任意数字叠加值，如，6：黄V+蓝V，默认为所有用户。"
+        },
+        "bucket": {
+          "type": "integer",
+          "description": "筛选粉丝的个数范围，默认为50，最大不超过200。"
+        },
+        "gender": {
+          "type": "string",
+          "description": "指定接收用户的性别范围，m：男、f：女。"
+        },
+        "max_time": {
+          "type": "string",
+          "description": "返回结果的时间戳游标，若指定此参数，则返回关注时间小于或等于max_time的粉丝，默认从当前时间开始算。返回结果中会得到next_cursor字段，表示下一页的max_time。next_cursor为0表示已经到记录末尾。"
+        },
+        "province": {
+          "type": "integer",
+          "description": "指定接收用户的省份范围，省份ID。"
+        },
+        "cursor_uid": {
+          "type": "integer",
+          "description": "排重ID，传上次获取时最后一个用户ID。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "friendships_followers_demographics_day",
+    "description": "获取用户粉丝的星座、兴趣标签和粉丝量级的细分数据 (friendships/followers/demographics_day.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "要查询的用户 UID"
+        },
+        "property": {
+          "type": "string",
+          "description": "查询条件：tag=兴趣标签，astro=星座，fan=粉丝量级",
+          "enum": [
+            "tag",
+            "astro",
+            "fan"
+          ]
+        }
+      },
+      "required": [
+        "uid",
+        "property"
+      ]
+    }
+  },
+  {
+    "name": "friendships_followers_location_count",
+    "description": "获取用户粉丝的地区细分数据 (friendships/followers/location_count.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "需要查询用户的uid。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "friendships_followers_online_time_biz",
+    "description": "获取当前登录用户粉丝最近一周在线时段比例分布 (friendships/followers/online_time/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "分布类型：hour-小时分布，day-天分布"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  },
+  {
+    "name": "friendships_followers_source",
+    "description": "获取某用户粉丝的关注来源 (friendships/followers/source.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "主用户ID。默认为当前登陆用户。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "friendships_followers_trend_other_biz",
+    "description": "获取当前登录用户的粉丝每天增加和减少数量 (friendships/followers/trend_other/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "endtime": {
+          "type": "string",
+          "description": "结束时间，格式为XXXX-XX-XX。"
+        },
+        "starttime": {
+          "type": "string",
+          "description": "开始时间，格式为XXXX-XX-XX。"
+        }
+      },
+      "required": [
+        "starttime",
+        "endtime"
+      ]
+    }
+  },
+  {
+    "name": "friendships_followers_unfollower_count",
+    "description": "获取最长近90天内每天取消关注该账户的用户数 (friendships/followers/unfollower_count.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。"
+        },
+        "endtime": {
+          "type": "integer",
+          "description": "搜索范围结束时间，格式为xxxx-xx-xx。"
+        },
+        "starttime": {
+          "type": "integer",
+          "description": "搜索范围起始时间，格式为xxxx-xx-xx。"
+        }
+      },
+      "required": [
+        "uid",
+        "starttime",
+        "endtime"
+      ]
+    }
+  },
+  {
+    "name": "friendships_friends_biz",
+    "description": "获取当前登录用户的关注列表 (friendships/friends/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "description": "返回结果页码。默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为50。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        },
+        "trim_status": {
+          "type": "integer",
+          "description": "user中的status信息开关， 1：user中的status字段仅返回status_id， 0：返回完整status信息。默认trim_status为1。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "search_hot_word_biz",
+    "description": "微博热搜主榜: 获取微博热搜主榜，返回热搜词、排名、搜索热度及跳转链接。可通过 count 指定返回条数，默认 50，最大 50。返回 cat 榜单标识、app_link 榜单 App 唤起地址、h5_link 榜单 H5 地址及 data 榜单列表。data 条目包含：id 排名（0 表示置顶词，置顶不是固定位）、word 搜索词、num 搜索热度、flag 搜索词标记（1 新、2 热、4 爆、16 沸、0 无标记）、app_query_link 搜索词 App 唤起地址、h5_query_link 搜索词 H5 地址、flag_link 标记图片地址。文档：https://open.weibo.com/wiki/C/2/search/hot_word/biz (search/hot_word/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "每页返回数量，最大不超过50，默认为50。",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 50
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "search_hot_word_cate_biz",
+    "description": "搜索分类榜单: 获取微博搜索分类榜单，按 category 单选榜单：1 文娱榜、2 社会榜、3 科技榜、4 acg榜、5 生活榜、6 体育榜。category 为必填字符串；count 为可选返回条数，默认 50，最大 50。返回 cat 榜单标识、app_link 榜单 App 唤起地址、h5_link 榜单 H5 地址及 data 榜单列表。data 条目包含：id 排名、word 搜索词、num 搜索热度、flag 搜索词标记（1 新、2 热、4 爆、16 沸、0 无标记）、app_query_link 搜索词 App 唤起地址、h5_query_link 搜索词 H5 地址、flag_link 标记图片地址。 (search/hot_word_cate/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "返回结果条数，可选，默认 50，最大不超过 50。"
+        },
+        "category": {
+          "type": "string",
+          "description": "榜单类型，必填，单选：1=文娱榜、2=社会榜、3=科技榜、4=acg榜、5=生活榜、6=体育榜。",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        }
+      },
+      "required": [
+        "category"
+      ]
+    }
+  },
+  {
+    "name": "search_statuses_limited",
+    "description": "搜索含某关键词的微博 (search/statuses/limited.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "搜索的关键字( 不能包含{、}、“ 等特殊字符)。"
+        },
+        "dup": {
+          "type": "integer",
+          "description": "是否排重（不显示相似数据），0：否、1：是，默认为1。"
+        },
+        "ids": {
+          "type": "string",
+          "description": "搜索指定批量用户的微博，传用户UID，多个用~分隔，最多不超过50个。"
+        },
+        "city": {
+          "type": "integer",
+          "description": "搜索的城市ID，参考省份城市编码表。"
+        },
+        "hasv": {
+          "type": "integer",
+          "description": "是否为v用户发言，0：否、1：是，默认为空（全部）。"
+        },
+        "page": {
+          "type": "integer",
+          "description": "页码，默认为1。"
+        },
+        "sort": {
+          "type": "string",
+          "description": "排序方式，time：时间倒序、hot：热门度【设置此参数只会返回精选微博】、fwnum：按转发数倒序、cmtnum：评论数倒序，默认为time。"
+        },
+        "type": {
+          "type": "integer",
+          "description": "获取类型，1：微博、2：评论、3：私信，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过50，最小为10，默认为10。",
+          "minimum": 10,
+          "maximum": 50,
+          "default": 10
+        },
+        "hasat": {
+          "type": "integer",
+          "description": "是否包含@，0：不包含@、1：只包含@，默认为空（全部）。"
+        },
+        "istag": {
+          "type": "integer",
+          "description": "是否严格为搜##内的话题，0：否、1：##内模糊匹配、2：##内精确匹配，默认为0。"
+        },
+        "hasori": {
+          "type": "integer",
+          "description": "是否包含原创，0：不包含原创、1：只包含原创，默认为空（全部）。"
+        },
+        "haspic": {
+          "type": "integer",
+          "description": "是否包含图片，0：不包含图片、1：只包含图片，默认为空（全部）。"
+        },
+        "hasret": {
+          "type": "integer",
+          "description": "是否包含转发，0：不包含转发、1：只包含转发，默认为空（全部）。"
+        },
+        "endtime": {
+          "type": "integer",
+          "description": "搜索范围结束时间，取值为时间戳，单位为秒。"
+        },
+        "haslink": {
+          "type": "integer",
+          "description": "是否包含链接，0：不包含链接、1：只包含链接，默认为空（全部）。"
+        },
+        "hastext": {
+          "type": "integer",
+          "description": "是否包含纯文本，0：不包含纯文本、1：只包含纯文本，默认为空（全部）。"
+        },
+        "antispam": {
+          "type": "integer",
+          "description": "是否反垃圾（不显示低质量数据），0：否、1：是，默认为1。"
+        },
+        "base_app": {
+          "type": "integer",
+          "description": "是否只获取当前应用的数据。0为否（所有数据），1为是（仅当前应用），默认为0。"
+        },
+        "hasmusic": {
+          "type": "integer",
+          "description": "是否包含音乐，0：不包含音乐、1：只包含音乐，默认为空（全部）。"
+        },
+        "hasvideo": {
+          "type": "integer",
+          "description": "是否包含视频，0：不包含视频、1：只包含视频，默认为空（全部）。"
+        },
+        "is_batch": {
+          "type": "integer",
+          "description": "是否使用批量模式，0：否、1：是，默认为0。"
+        },
+        "starttime": {
+          "type": "integer",
+          "description": "搜索范围起始时间，取值为时间戳，单位为秒。"
+        }
+      },
+      "required": [
+        "q",
+        "type"
+      ]
+    }
+  },
+  {
+    "name": "search_suggestions_users_biz",
+    "description": "搜用户搜索建议 (search/suggestions/users/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "搜索的关键字。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，默认为10。",
+          "minimum": 1,
+          "default": 10
+        }
+      },
+      "required": [
+        "q"
+      ]
+    }
+  },
+  {
+    "name": "short_url_expand",
+    "description": "将一个或多个短链接还原成原始的长链接 (short_url/expand.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url_short": {
+          "type": "string",
+          "description": "需要还原的短链接"
+        }
+      },
+      "required": [
+        "url_short"
+      ]
+    }
+  },
+  {
+    "name": "short_url_shorten",
+    "description": "将一个或多个长链接转换成短链接 (short_url/shorten.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url_long": {
+          "type": "string",
+          "description": "需要转换的长链接"
+        }
+      },
+      "required": [
+        "url_long"
+      ]
+    }
+  },
+  {
+    "name": "statuses_count_biz",
+    "description": "批量获取指定微博的转发数评论数喜欢数 (statuses/count/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "string",
+          "description": "ids"
+        },
+        "exclude_comment_like": {
+          "type": "integer",
+          "description": "exclude_comment_like"
+        }
+      },
+      "required": [
+        "ids"
+      ]
+    }
+  },
+  {
+    "name": "statuses_count_sp_biz",
+    "description": "批量获取指定授权微博的转发数、评论数、赞数、阅读数 (statuses/count_sp/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "string",
+          "description": "微博ID，英文半角逗号分隔，最大100。"
+        },
+        "exclude_comment_like": {
+          "type": "string",
+          "description": "是否排除评论赞计数，0:表示不排除，1:表示排除，默认为0。"
+        }
+      },
+      "required": [
+        "ids"
+      ]
+    }
+  },
+  {
+    "name": "statuses_destroy",
+    "description": "删除微博信息 (statuses/destroy.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "需要删除的微博ID。"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "statuses_mentions_biz",
+    "description": "获取@当前登录用户的微博列表 (statuses/mentions/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为20。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 20
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的微博，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的微博（即比since_id时间晚的微博），默认为0。"
+        },
+        "filter_by_type": {
+          "type": "integer",
+          "description": "原创筛选类型，0：全部微博、1：原创的微博，默认为0。"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        },
+        "filter_by_source": {
+          "type": "integer",
+          "description": "来源筛选类型，0：全部、1：来自微博、2：来自微群，默认为0。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "statuses_mentions_other",
+    "description": "获取@某人的微博 (statuses/mentions/other.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。（必填）"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为20。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 20
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的微博，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的微博（即比since_id时间晚的微博），默认为0。"
+        },
+        "filter_by_type": {
+          "type": "integer",
+          "description": "原创筛选类型，0：全部微博、1：原创的微博，默认为0"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        },
+        "filter_by_source": {
+          "type": "integer",
+          "description": "来源筛选类型，0：全部、1：来自微博、2：来自微群，默认为0。"
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    }
+  },
+  {
+    "name": "statuses_queryid_biz",
+    "description": "通过微博（评论、私信）MID获取其ID (statuses/queryid/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mid": {
+          "type": "string",
+          "description": "需要查询的微博（评论、私信）MID，批量模式下，用半角逗号分隔，最多不超过20个。"
+        },
+        "type": {
+          "type": "integer",
+          "description": "获取类型，1：微博、2：评论、3：私信"
+        },
+        "inbox": {
+          "type": "integer",
+          "description": "仅对私信有效，当MID类型为私信时用此参数，0：发件箱、1：收件箱，默认为0 。"
+        },
+        "isBase62": {
+          "type": "integer",
+          "description": "MID是否是base62编码，0：否、1：是，默认为0。"
+        },
+        "is_batch": {
+          "type": "integer",
+          "description": "是否使用批量模式，0：否、1：是，默认为0。"
+        }
+      },
+      "required": [
+        "mid",
+        "type"
+      ]
+    }
+  },
+  {
+    "name": "statuses_querymid_biz",
+    "description": "通过微博（评论、私信）ID获取其MID (statuses/querymid/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "需要查询的微博（评论、私信）ID，批量模式下，用半角逗号分隔，最多不超过20个。"
+        },
+        "type": {
+          "type": "integer",
+          "description": "获取类型，1：微博、2：评论、3：私信"
+        },
+        "is_batch": {
+          "type": "integer",
+          "description": "是否使用批量模式，0：否、1：是，默认为0。"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ]
+    }
+  },
+  {
+    "name": "statuses_repost",
+    "description": "转发一条微博信息 (statuses/repost.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "要转发的微博ID。"
+        },
+        "status": {
+          "type": "string",
+          "description": "要发布的微博文本内容。"
+        },
+        "list_id": {
+          "type": "string",
+          "description": "微博的保护投递指定分组ID，只有当visible参数为3时生效且必选。"
+        },
+        "visible": {
+          "type": "integer",
+          "description": "微博的可见性，0：所有人能看，1：仅自己可见，2：密友可见，3：指定分组可见，默认为0。"
+        },
+        "is_comment": {
+          "type": "integer",
+          "description": "是否在转发的同时发表评论，0：否、1：评论给当前微博、2：评论给原微博、3：都评论，默认为0 。"
+        },
+        "annotations": {
+          "type": "string",
+          "description": "元数据，主要是为了方便第三方应用记录一些适合于自己使用的信息，每条微博可以包含一个或者多个元数据，必须以json字串的形式提交，字串长度不超过512个字符，具体内容可以自定。"
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ]
+    }
+  },
+  {
+    "name": "statuses_repost_timeline_all",
+    "description": "返回一条微博的全部转发微博列表 (statuses/repost_timeline/all.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "需要查询的微博ID。"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过50，默认为20。",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 20
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的微博，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的微博（即比since_id时间晚的微博），默认为0。"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "statuses_repost_timeline_biz",
+    "description": "获取当前登录用户发布的一条原创微博的最新转发微博 (statuses/repost_timeline/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "需要查询的微博ID。"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过200，默认为20。",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 20
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的微博，默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的微博（即比since_id时间晚的微博），默认为0。"
+        },
+        "filter_by_author": {
+          "type": "integer",
+          "description": "作者筛选类型，0：全部、1：我关注的人、2：陌生人，默认为0。"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "statuses_show_batch_biz",
+    "description": "根据微博ID批量获取微博信息 (statuses/show_batch/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "string",
+          "description": "需要查询的微博ID，用半角逗号分隔，最多不超过50个。"
+        },
+        "trim_user": {
+          "type": "integer",
+          "description": "返回值中user字段开关，0：返回完整user字段、1：user字段仅返回uid，默认为0。"
+        },
+        "isGetLongText": {
+          "type": "integer",
+          "description": "针对字数大于140字微博，是否返回完整内容的开关，0：只返回140以内的微博内容、1：返回值中增加longText字段返回完整微博内容，默认为0。"
+        }
+      },
+      "required": [
+        "ids"
+      ]
+    }
+  },
+  {
+    "name": "statuses_statistic_biz",
+    "description": "返回近90天内发布的授权微博每天的被转发数、被评论数、被喜欢数、被点击数（区分短链、图片、视频点击） (statuses/statistic/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "需要查询的微博ID。"
+        },
+        "endtime": {
+          "type": "string",
+          "description": "结束时间，格式为XXXX-XX-XX。"
+        },
+        "starttime": {
+          "type": "string",
+          "description": "开始时间，格式为XXXX-XX-XX。"
+        }
+      },
+      "required": [
+        "id",
+        "starttime",
+        "endtime"
+      ]
+    }
+  },
+  {
+    "name": "statuses_update",
+    "description": "发布一条微博信息 (statuses/update.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "纬度，有效范围：-90.0到+90.0，+表示北纬，默认为0.0。"
+        },
+        "long": {
+          "type": "number",
+          "description": "经度，有效范围：-180.0到+180.0，+表示东经，默认为0.0。"
+        },
+        "status": {
+          "type": "string",
+          "description": "要发布的微博文本内容。"
+        },
+        "list_id": {
+          "type": "string",
+          "description": "微博的保护投递指定分组ID，只有当visible参数为3时生效且必选。"
+        },
+        "visible": {
+          "type": "integer",
+          "description": "微博的可见性，0：所有人能看，1：仅自己可见，2：密友可见，3：指定分组可见，默认为0。"
+        },
+        "annotations": {
+          "type": "string",
+          "description": "元数据，主要是为了方便第三方应用记录一些适合于自己使用的信息，每条微博可以包含一个或者多个元数据，必须以json字串的形式提交，字串长度不超过512个字符，具体内容可以自定。"
+        },
+        "is_longtext": {
+          "type": "integer",
+          "description": "是否发送超过140字微博，0：不超过140字，1：超过140字但在2000字以内，默认为0。操作用户需满足发送超过140字微博资格。"
+        },
+        "mblog_statement": {
+          "type": "integer",
+          "description": "微博内容声明，0:无；1:AI生成；2:虚构演绎；3:内容为转载；4:内容为自主创作。根据相关要求，若内容为AI生成，需 mblog_statement=1，没有按要求打标者责任由开发者或作者自己承担。"
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+  },
+  {
+    "name": "statuses_upload",
+    "description": "上传图片并发布一条微博 (statuses/upload.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "纬度，有效范围：-90.0到+90.0，+表示北纬，默认为0.0。"
+        },
+        "pic": {
+          "type": "string",
+          "description": "要上传的图片，仅支持 JPEG、GIF、PNG 格式且小于 10M。CLI 调用可传本地文件路径；MCP 调用必须传 data:image/<格式>;base64,<内容>、纯 Base64，或服务端可访问的 HTTP/HTTPS 图片 URL，不可传调用方本地文件路径。"
+        },
+        "long": {
+          "type": "number",
+          "description": "经度，有效范围：-180.0到+180.0，+表示东经，默认为0.0。"
+        },
+        "status": {
+          "type": "string",
+          "description": "要发布的微博文本内容，内容不超过140个汉字。"
+        },
+        "list_id": {
+          "type": "string",
+          "description": "微博的保护投递指定分组ID，只有当visible参数为3时生效且必选。"
+        },
+        "visible": {
+          "type": "integer",
+          "description": "微博的可见性，0：所有人能看，1：仅自己可见，2：密友可见，3：指定分组可见，默认为0。"
+        },
+        "annotations": {
+          "type": "string",
+          "description": "元数据，主要是为了方便第三方应用记录一些适合于自己使用的信息，每条微博可以包含一个或者多个元数据，必须以json字串的形式提交，字串长度不超过512个字符，具体内容可以自定。"
+        }
+      },
+      "required": [
+        "pic",
+        "status"
+      ]
+    }
+  },
+  {
+    "name": "statuses_upload_pic",
+    "description": "上传图片，返回图片id (statuses/upload_pic.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pic": {
+          "type": "string",
+          "description": "要上传的图片，仅支持 JPEG、GIF、PNG 格式且小于 10M。CLI 调用可传本地文件路径；MCP 调用必须传 data:image/<格式>;base64,<内容>、纯 Base64，或服务端可访问的 HTTP/HTTPS 图片 URL，不可传调用方本地文件路径。"
+        }
+      },
+      "required": [
+        "pic"
+      ]
+    }
+  },
+  {
+    "name": "statuses_upload_url_text",
+    "description": "发布一条带单/多图的微博（需要组合上传图片接口） (statuses/upload_url_text.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "纬度，有效范围：-90.0到+90.0，+表示北纬，默认为0.0。"
+        },
+        "long": {
+          "type": "number",
+          "description": "经度，有效范围：-180.0到+180.0，+表示东经，默认为0.0。"
+        },
+        "pic_id": {
+          "type": "string",
+          "description": "已经上传的图片pid，多个时使用英文半角逗号符分隔，最多不超过9个。"
+        },
+        "status": {
+          "type": "string",
+          "description": "要发布的微博文本内容。"
+        },
+        "list_id": {
+          "type": "string",
+          "description": "微博的保护投递指定分组ID，只有当visible参数为3时生效且必选。"
+        },
+        "visible": {
+          "type": "integer",
+          "description": "微博的可见性，0：所有人能看，1：仅自己可见，2：密友可见，3：指定分组可见，默认为0。"
+        },
+        "annotations": {
+          "type": "string",
+          "description": "元数据，主要是为了方便第三方应用记录一些适合于自己使用的信息，每条微博可以包含一个或者多个元数据，必须以json字串的形式提交，字串长度不超过512个字符，具体内容可以自定。"
+        },
+        "is_longtext": {
+          "type": "integer",
+          "description": "是否发送超过140字微博，0：不超过140字，1：超过140字但在2000字以内，默认为0。操作用户需满足发送超过140字微博资格。"
+        },
+        "mblog_statement": {
+          "type": "integer",
+          "description": "微博内容声明，0:无；1:AI生成；2:虚构演绎；3:内容为转载；4:内容为自主创作。根据相关要求，若内容为AI生成，需 mblog_statement=1，没有按要求打标者责任由开发者或作者自己承担。"
+        }
+      },
+      "required": [
+        "pic_id",
+        "status"
+      ]
+    }
+  },
+  {
+    "name": "statuses_user_timeline_biz",
+    "description": "获取当前登录用户发布的微博 (statuses/user_timeline/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "flag": {
+          "type": "integer",
+          "description": "用于筛选推广微博。0：返回推广微博和普通微博；1：返回推广微博；2：返回普通微博；默认为0。"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过25，默认为20。",
+          "minimum": 1,
+          "maximum": 25,
+          "default": 20
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的微博，默认为0。"
+        },
+        "feature": {
+          "type": "integer",
+          "description": "过滤类型ID，0：全部、1：原创、2：图片、3：视频、4：音乐、7：纯文本、8：转发，默认为0。"
+        },
+        "base_app": {
+          "type": "integer",
+          "description": "是否只获取当前应用的数据。0为否（所有数据），1为是（仅当前应用），默认为0。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的微博（即比since_id时间晚的微博），默认为0。"
+        },
+        "trim_user": {
+          "type": "integer",
+          "description": "返回值中user字段开关，0：返回完整user字段、1：user字段仅返回uid，默认为0。"
+        },
+        "exclude_comment_like": {
+          "type": "integer",
+          "description": "是否排除评论赞计数，0:表示不排除，1:表示排除，默认为0。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "statuses_user_timeline_other",
+    "description": "获取其他用户发布的微博 (statuses/user_timeline/other.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。（必填）"
+        },
+        "flag": {
+          "type": "integer",
+          "description": "用于筛选推广微博。0：返回推广微博和普通微博；1：返回推广微博；2：返回普通微博；默认为0。"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，最大不超过100，默认为20。",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "max_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID小于或等于max_id的微博，默认为0。"
+        },
+        "feature": {
+          "type": "integer",
+          "description": "过滤类型ID，0：全部、1：原创、2：图片、3：视频、4：音乐，默认为0。"
+        },
+        "base_app": {
+          "type": "integer",
+          "description": "是否只获取当前应用的数据。0为否（所有数据），1为是（仅当前应用），默认为0。"
+        },
+        "end_time": {
+          "type": "integer",
+          "description": "unix时间戳，若指定此参数，则返回ID比end_time早的微博。"
+        },
+        "since_id": {
+          "type": "integer",
+          "description": "若指定此参数，则返回ID比since_id大的微博（即比since_id时间晚的微博），默认为0。"
+        },
+        "start_time": {
+          "type": "integer",
+          "description": "unix时间戳，若指定此参数，则返回ID比start_time晚的微博。"
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    }
+  },
+  {
+    "name": "statuses_user_timeline_batch",
+    "description": "批量获取用户个人微博列表 (statuses/user_timeline_batch.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "flag": {
+          "type": "integer",
+          "description": "用于筛选推广微博。0：返回推广微博和普通微博；1：返回推广微博；2：返回普通微博；默认为0。"
+        },
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "uids": {
+          "type": "string",
+          "description": "需要查询的用户ID，用半角逗号分隔，一次最多20个。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，默认为20。",
+          "minimum": 1,
+          "default": 20
+        },
+        "feature": {
+          "type": "integer",
+          "description": "过滤类型ID，0：全部、1：原创、2：图片、3：视频、4：音乐，默认为0。"
+        },
+        "base_app": {
+          "type": "integer",
+          "description": "是否只获取当前应用的数据。0为否（所有数据），1为是（仅当前应用），默认为0。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "tags_biz",
+    "description": "获取当前登录用户的标签 (tags/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "description": "返回结果的页码，默认为1。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "单页返回的记录条数，默认为20。",
+          "minimum": 1,
+          "default": 20
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "tags_tags_batch_other",
+    "description": "批量获取用户标签 (tags/tags_batch/other.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uids": {
+          "type": "string",
+          "description": "要获取标签的用户ID。最大20，逗号分隔。"
+        }
+      },
+      "required": [
+        "uids"
+      ]
+    }
+  },
+  {
+    "name": "users_behavior_trend",
+    "description": "获取授权用户行为数据每日变化趋势 (users/behavior_trend.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "endtime": {
+          "type": "string",
+          "description": "结束时间，格式为XXXX-XX-XX。"
+        },
+        "starttime": {
+          "type": "string",
+          "description": "开始时间，格式为XXXX-XX-XX。"
+        }
+      },
+      "required": [
+        "starttime",
+        "endtime"
+      ]
+    }
+  },
+  {
+    "name": "users_behavior_trend_biz",
+    "description": "获取他人用户行为数据每日变化趋势 (users/behavior_trend/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。"
+        },
+        "endtime": {
+          "type": "string",
+          "description": "结束时间，格式为XXXX-XX-XX。"
+        },
+        "starttime": {
+          "type": "string",
+          "description": "开始时间，格式为XXXX-XX-XX。"
+        }
+      },
+      "required": [
+        "uid",
+        "starttime",
+        "endtime"
+      ]
+    }
+  },
+  {
+    "name": "users_counts_batch_other",
+    "description": "批量获取用户的粉丝数、关注数、微博数 (users/counts_batch/other.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uids": {
+          "type": "string",
+          "description": "需要获取数据的用户UID，多个之间用逗号分隔，最多不超过100个。"
+        }
+      },
+      "required": [
+        "uids"
+      ]
+    }
+  },
+  {
+    "name": "users_receive_like_count",
+    "description": "获取某用户近90天每天的被喜欢数 (users/receive_like_count.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。"
+        },
+        "endtime": {
+          "type": "string",
+          "description": "结束时间，格式为XXXX-XX-XX。"
+        },
+        "starttime": {
+          "type": "string",
+          "description": "开始时间，格式为XXXX-XX-XX。"
+        }
+      },
+      "required": [
+        "starttime",
+        "endtime"
+      ]
+    }
+  },
+  {
+    "name": "users_show_biz",
+    "description": "获取当前登录用户信息 (users/show/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "users_show_batch_other",
+    "description": "批量获取其他用户的基本信息 (users/show_batch/other.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uids": {
+          "type": "string",
+          "description": "需要查询的用户ID，用半角逗号分隔，一次最多50个。"
+        },
+        "screen_name": {
+          "type": "string",
+          "description": "需要查询的用户昵称，用半角逗号分隔，一次最多50个。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "users_statistic_biz",
+    "description": "获取当前登录用户近90天每天的被点击数（区分短链、图片点击）、被阅读数、用户去重的被阅读数 (users/statistic/biz.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "endtime": {
+          "type": "string",
+          "description": "结束时间，格式为XXXX-XX-XX。"
+        },
+        "starttime": {
+          "type": "string",
+          "description": "开始时间，格式为XXXX-XX-XX。"
+        }
+      },
+      "required": [
+        "starttime",
+        "endtime"
+      ]
+    }
+  },
+  {
+    "name": "wbindex_ranking_showComing",
+    "description": "综艺-待播榜: 查询微博指数综艺待播榜，返回待播综艺的排名及指数。支持实时榜、小时榜、日榜、周榜和月榜，默认查询当前小时榜；支持画像筛选和分页。所有业务请求参数均可选，通过 Query 传参。返回 data.result 榜单列表、data.total 总条数、data.pageIndex 当前页码、data.pageSize 每页大小、data.pageTotal 总页数，以及 data.ext.ranking_time_type 时间类型和 data.ext.ranking_time 榜单时间。榜单条目为节目维度，包含 sort 排名、trend 趋势（1 上升、0 持平、-1 下降）、index_value 指数值、id 节目 ID、name 节目名称、pic 封面图、official_uid 官方微博 UID、premiere_time 首播时间、end_time 完播时间、program_type 节目类型标签数组、platform 播放平台数组、actor_info 演员信息（uid、name、role_name）、dp_score 微博评分、subscribe_num 预约量、chart 指数趋势数据（dt 时间点、value 指数值）和 mapp_scheme 跳转 scheme。 (wbindex/ranking/showComing.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageNum": {
+          "type": "number",
+          "description": "页码，默认 1。"
+        },
+        "pageSize": {
+          "type": "number",
+          "description": "分页大小，默认 20。"
+        },
+        "timeType": {
+          "type": "string",
+          "description": "时间类型，默认 hour：min 实时榜、hour 小时榜、day 日榜、week 周榜、month 月榜。",
+          "enum": [
+            "min",
+            "hour",
+            "day",
+            "week",
+            "month"
+          ]
+        },
+        "timeRange": {
+          "type": "string",
+          "description": "榜单时间，默认当前小时。实时榜传空字符串；小时榜示例：2025-05-21 09:00:00；日榜/周榜示例：2025-05-21 00:00:00；月榜示例：2025-05-01 00:00:00。与 timeType 配合使用。"
+        },
+        "portraitType": {
+          "type": "string",
+          "description": "画像维度筛选，默认空：portraitAge 年龄、portraitGender 性别、portraitProv 省份、portraitCity 城市。与 portraitValue 配合使用。",
+          "enum": [
+            "portraitAge",
+            "portraitGender",
+            "portraitProv",
+            "portraitCity"
+          ]
+        },
+        "portraitValue": {
+          "type": "string",
+          "description": "画像具体值，默认空，与 portraitType 配合使用。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "wbindex_ranking_showHot",
+    "description": "综艺-热播榜: 查询微博指数综艺热播榜，返回热播综艺的排名及指数。支持实时榜、小时榜、日榜、周榜和月榜，默认查询当前小时榜；支持画像筛选和分页。所有业务请求参数均可选，通过 Query 传参。返回 data.result 榜单列表、data.total 总条数、data.pageIndex 当前页码、data.pageSize 每页大小、data.pageTotal 总页数，以及 data.ext.ranking_time_type 时间类型和 data.ext.ranking_time 榜单时间。榜单条目为节目维度，包含 sort 排名、trend 趋势（1 上升、0 持平、-1 下降）、index_value 指数值、id 节目 ID、name 节目名称、pic 封面图、official_uid 官方微博 UID、premiere_time 首播时间、end_time 完播时间、program_type 节目类型标签数组、platform 播放平台数组、actor_info 演员信息（uid、name、role_name）、dp_score 微博评分、subscribe_num 预约量、chart 指数趋势数据（dt 时间点、value 指数值）和 mapp_scheme 跳转 scheme。 (wbindex/ranking/showHot.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageNum": {
+          "type": "number",
+          "description": "页码，默认 1。"
+        },
+        "pageSize": {
+          "type": "number",
+          "description": "分页大小，默认 20。"
+        },
+        "timeType": {
+          "type": "string",
+          "description": "时间类型，默认 hour：min 实时榜、hour 小时榜、day 日榜、week 周榜、month 月榜。",
+          "enum": [
+            "min",
+            "hour",
+            "day",
+            "week",
+            "month"
+          ]
+        },
+        "timeRange": {
+          "type": "string",
+          "description": "榜单时间，默认当前小时。实时榜传空字符串；小时榜示例：2025-05-21 09:00:00；日榜/周榜示例：2025-05-21 00:00:00；月榜示例：2025-05-01 00:00:00。与 timeType 配合使用。"
+        },
+        "portraitType": {
+          "type": "string",
+          "description": "画像维度筛选，默认空：portraitAge 年龄、portraitGender 性别、portraitProv 省份、portraitCity 城市。与 portraitValue 配合使用。",
+          "enum": [
+            "portraitAge",
+            "portraitGender",
+            "portraitProv",
+            "portraitCity"
+          ]
+        },
+        "portraitValue": {
+          "type": "string",
+          "description": "画像具体值，默认空，与 portraitType 配合使用。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "wbindex_ranking_tvComing",
+    "description": "剧集-待播榜: 查询微博指数剧集待播榜，返回待播剧集的排名及指数。支持实时榜、小时榜、日榜、周榜和月榜，默认查询当前小时榜；支持画像筛选和分页。所有业务请求参数均可选，通过 Query 传参。返回 data.result 榜单列表、data.total 总条数、data.pageIndex 当前页码、data.pageSize 每页大小、data.pageTotal 总页数，以及 data.ext.ranking_time_type 时间类型和 data.ext.ranking_time 榜单时间。榜单条目为节目维度，包含 sort 排名、trend 趋势（1 上升、0 持平、-1 下降）、index_value 指数值、id 节目 ID、name 节目名称、pic 封面图、official_uid 官方微博 UID、premiere_time 首播时间、end_time 完播时间、program_type 节目类型标签数组、platform 播放平台数组、actor_info 演员信息（uid、name、role_name）、dp_score 微博评分、subscribe_num 预约量、chart 指数趋势数据（dt 时间点、value 指数值）和 mapp_scheme 跳转 scheme。 (wbindex/ranking/tvComing.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageNum": {
+          "type": "number",
+          "description": "页码，默认 1。"
+        },
+        "pageSize": {
+          "type": "number",
+          "description": "分页大小，默认 20。"
+        },
+        "timeType": {
+          "type": "string",
+          "description": "时间类型，默认 hour：min 实时榜、hour 小时榜、day 日榜、week 周榜、month 月榜。",
+          "enum": [
+            "min",
+            "hour",
+            "day",
+            "week",
+            "month"
+          ]
+        },
+        "timeRange": {
+          "type": "string",
+          "description": "榜单时间，默认当前小时。实时榜传空字符串；小时榜示例：2025-05-21 09:00:00；日榜/周榜示例：2025-05-21 00:00:00；月榜示例：2025-05-01 00:00:00。与 timeType 配合使用。"
+        },
+        "portraitType": {
+          "type": "string",
+          "description": "画像维度筛选，默认空：portraitAge 年龄、portraitGender 性别、portraitProv 省份、portraitCity 城市。与 portraitValue 配合使用。",
+          "enum": [
+            "portraitAge",
+            "portraitGender",
+            "portraitProv",
+            "portraitCity"
+          ]
+        },
+        "portraitValue": {
+          "type": "string",
+          "description": "画像具体值，默认空，与 portraitType 配合使用。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "wbindex_ranking_tvHot",
+    "description": "剧集-热播榜: 查询微博指数剧集热播榜，返回热播剧集的排名及指数。支持实时榜、小时榜、日榜、周榜和月榜，默认查询当前小时榜；支持画像筛选和分页。所有业务请求参数均可选，通过 Query 传参。返回 data.result 榜单列表、data.total 总条数、data.pageIndex 当前页码、data.pageSize 每页大小、data.pageTotal 总页数，以及 data.ext.ranking_time_type 时间类型和 data.ext.ranking_time 榜单时间。榜单条目为节目维度，包含 sort 排名、trend 趋势（1 上升、0 持平、-1 下降）、index_value 指数值、id 节目 ID、name 节目名称、pic 封面图、official_uid 官方微博 UID、premiere_time 首播时间、end_time 完播时间、program_type 节目类型标签数组、platform 播放平台数组、actor_info 演员信息（uid、name、role_name）、dp_score 微博评分、subscribe_num 预约量、chart 指数趋势数据（dt 时间点、value 指数值）和 mapp_scheme 跳转 scheme。 (wbindex/ranking/tvHot.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageNum": {
+          "type": "number",
+          "description": "页码，默认 1。"
+        },
+        "pageSize": {
+          "type": "number",
+          "description": "分页大小，默认 20。"
+        },
+        "timeType": {
+          "type": "string",
+          "description": "时间类型，默认 hour：min 实时榜、hour 小时榜、day 日榜、week 周榜、month 月榜。",
+          "enum": [
+            "min",
+            "hour",
+            "day",
+            "week",
+            "month"
+          ]
+        },
+        "timeRange": {
+          "type": "string",
+          "description": "榜单时间，默认当前小时。实时榜传空字符串；小时榜示例：2025-05-21 09:00:00；日榜/周榜示例：2025-05-21 00:00:00；月榜示例：2025-05-01 00:00:00。与 timeType 配合使用。"
+        },
+        "portraitType": {
+          "type": "string",
+          "description": "画像维度筛选，默认空：portraitAge 年龄、portraitGender 性别、portraitProv 省份、portraitCity 城市。与 portraitValue 配合使用。",
+          "enum": [
+            "portraitAge",
+            "portraitGender",
+            "portraitProv",
+            "portraitCity"
+          ]
+        },
+        "portraitValue": {
+          "type": "string",
+          "description": "画像具体值，默认空，与 portraitType 配合使用。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "wbindex_ranking_tvRole",
+    "description": "剧集-热议角色榜: 查询微博指数剧集热议角色榜，返回角色的排名及指数。支持实时榜、小时榜、日榜、周榜和月榜，默认查询当前小时榜；支持画像筛选和分页。所有业务请求参数均可选，通过 Query 传参。返回 data.result 榜单列表、data.total 总条数、data.pageIndex 当前页码、data.pageSize 每页大小、data.pageTotal 总页数，以及 data.ext.ranking_time_type 时间类型和 data.ext.ranking_time 榜单时间。榜单条目为角色维度，包含 sort 排名、trend 趋势（1 上升、0 持平、-1 下降）、index_value 指数值、role_id 角色 ID、role_name 角色名称、role_img 角色图片、role_avatar 角色头像、role_uid 角色微博 UID、role_status 角色状态（1 在线、2 完播）、actor_uid 演员微博 UID、actor_name 演员名称、program_name 所属节目名称、chart 指数趋势数据（dt 时间点、value 指数值）和 mapp_scheme 跳转 scheme。 (wbindex/ranking/tvRole.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageNum": {
+          "type": "number",
+          "description": "页码，默认 1。"
+        },
+        "pageSize": {
+          "type": "number",
+          "description": "分页大小，默认 20。"
+        },
+        "timeType": {
+          "type": "string",
+          "description": "时间类型，默认 hour：min 实时榜、hour 小时榜、day 日榜、week 周榜、month 月榜。",
+          "enum": [
+            "min",
+            "hour",
+            "day",
+            "week",
+            "month"
+          ]
+        },
+        "timeRange": {
+          "type": "string",
+          "description": "榜单时间，默认当前小时。实时榜传空字符串；小时榜示例：2025-05-21 09:00:00；日榜/周榜示例：2025-05-21 00:00:00；月榜示例：2025-05-01 00:00:00。与 timeType 配合使用。"
+        },
+        "portraitType": {
+          "type": "string",
+          "description": "画像维度筛选，默认空：portraitAge 年龄、portraitGender 性别、portraitProv 省份、portraitCity 城市。与 portraitValue 配合使用。",
+          "enum": [
+            "portraitAge",
+            "portraitGender",
+            "portraitProv",
+            "portraitCity"
+          ]
+        },
+        "portraitValue": {
+          "type": "string",
+          "description": "画像具体值，默认空，与 portraitType 配合使用。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "friendships_followers_influence_top20",
+    "description": "获取近7天转发或互动最多的粉丝TOP20（仅蓝V） (friendships/followers/influence_top20.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "description": "需要查询的用户ID。"
+        },
+        "flag": {
+          "type": "integer",
+          "description": "查询条件。1：转发最多粉丝；2：互动最多粉丝。",
+          "enum": [
+            "1",
+            "2"
+          ]
+        },
+        "time_span": {
+          "type": "integer",
+          "description": "查询时间范围。1：近7天；2：近30天；3：近90天。",
+          "enum": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      },
+      "required": [
+        "uid",
+        "time_span",
+        "flag"
+      ]
+    }
+  },
+  {
+    "name": "article_config",
+    "description": "查询发文配置: 查询当前用户可用的付费类型（V+会员专栏、单篇付费、V+单篇付费等）和价格区间。发文前调用此接口确认用户能发什么类型的文章及价格范围。无需传入任何参数。 (article/config.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "article_preview",
+    "description": "生成文章预览链接: 提交文章内容生成预览链接，用户可在浏览器中打开预览链接查看发布后的效果。预览链接30分钟内有效，需用户登录微博后访问。同一用户重复提交会覆盖之前的预览数据。注意：预览接口标题长度限制为32字，与发文接口的64字不同。正文内容使用标准Markdown格式，支持标题/粗体/斜体/删除线/引用/有序无序列表/分割线/行内代码/代码块/链接/图片/表格/表情/转义字符/数学公式，不支持HTML标签/任务列表/脚注/TOC目录等。 (article/preview.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cover": {
+          "type": "string",
+          "description": "封面图URL（须为*.sinaimg.cn域名）"
+        },
+        "title": {
+          "type": "string",
+          "description": "文章标题（1-32字）"
+        },
+        "content": {
+          "type": "string",
+          "description": "正文内容（Markdown格式）"
+        },
+        "summary": {
+          "type": "string",
+          "description": "文章摘要"
+        },
+        "pay_type": {
+          "type": "string",
+          "description": "付费类型",
+          "enum": [
+            "free",
+            "vclub",
+            "single_pay_new"
+          ]
+        },
+        "free_content": {
+          "type": "string",
+          "description": "免费试读内容"
+        }
+      },
+      "required": [
+        "title",
+        "content",
+        "free_content",
+        "pay_type"
+      ]
+    }
+  },
+  {
+    "name": "article_publish",
+    "description": "发布文章: 发布头条文章并同步发布短微博。一次调用同时发布文章和短微博，两者都发。支持免费文章、V+会员专栏、V+单篇付费、单篇付费四种类型。发布后不可撤销。5秒内同uid同内容重复提交会被去重。注意：follow_to_read、collection_id、非free付费三者最多出现1种。关联专栏发文时pay_type传free。正文内容使用标准Markdown格式，支持标题/粗体/斜体/删除线/引用/有序无序列表/分割线/行内代码/代码块/链接/图片/表格/表情/转义字符/数学公式，不支持HTML标签/任务列表/脚注/TOC目录等。 (article/publish.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "短微博文案（≤1980字）"
+        },
+        "cover": {
+          "type": "string",
+          "description": "封面图URL（须为*.sinaimg.cn域名）"
+        },
+        "money": {
+          "type": "string",
+          "description": "单篇付费金额（pay_type=single_pay_new时必填，单位元）"
+        },
+        "title": {
+          "type": "string",
+          "description": "文章标题（1-64字）"
+        },
+        "writer": {
+          "type": "string",
+          "description": "第二作者（1-48字）"
+        },
+        "content": {
+          "type": "string",
+          "description": "正文内容（Markdown格式，1-300000字）"
+        },
+        "is_word": {
+          "type": "integer",
+          "description": "导入word（0/1，默认0）"
+        },
+        "summary": {
+          "type": "string",
+          "description": "文章简介"
+        },
+        "pay_type": {
+          "type": "string",
+          "description": "付费类型",
+          "enum": [
+            "free",
+            "vclub",
+            "single_pay_new",
+            "vclub_single_pay"
+          ]
+        },
+        "freecontent": {
+          "type": "string",
+          "description": "免费试读内容（pay_type非free时必填）"
+        },
+        "collection_id": {
+          "type": "string",
+          "description": "专栏ID"
+        },
+        "follow_to_read": {
+          "type": "integer",
+          "description": "加关注看全文（0/1，默认0）"
+        },
+        "vclub_single_pay_money": {
+          "type": "string",
+          "description": "V+单篇付费金额（pay_type=vclub_single_pay时必填，单位元）"
+        }
+      },
+      "required": [
+        "title",
+        "content",
+        "text",
+        "pay_type"
+      ]
+    }
+  },
+  {
+    "name": "article_collections_create",
+    "description": "创建付费专栏: 创建付费专栏。需先开通V+付费专栏权限，如未开通请访问 https://videoalbum.e.weibo.com/signup/standard 申请。定价档位（单位分）：990/1900/2900/4900/6900/9900/12800，对应9.9/19/29/49/69/99/128元。60秒内同一用户最多5次请求。video_nums需3-100范围。创建成功返回collections_id。 (article/collections/create.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "integer",
+          "description": "固定传0"
+        },
+        "money": {
+          "type": "integer",
+          "description": "专栏定价（分），只能是990/1900/2900/4900/6900/9900/12800之一"
+        },
+        "title": {
+          "type": "string",
+          "description": "专栏标题"
+        },
+        "images": {
+          "type": "string",
+          "description": "图片JSON字符串，包含albumCover（封面图对象，含pic_id和url字段，只有一张）和albumDesc（介绍图数组，每个元素含pic_id和url字段，没有则传空数组[]）"
+        },
+        "content": {
+          "type": "string",
+          "description": "专栏介绍"
+        },
+        "sale_money": {
+          "type": "integer",
+          "description": "优惠价格（分）"
+        },
+        "video_nums": {
+          "type": "integer",
+          "description": "预计更新视频数（3-100）"
+        },
+        "category_id": {
+          "type": "integer",
+          "description": "分类id：97财商知识/98教育课程/99健康科普/100兴趣生活"
+        },
+        "is_recommend": {
+          "type": "integer",
+          "description": "0聚合页推荐/1不推荐"
+        },
+        "sale_end_time": {
+          "type": "string",
+          "description": "优惠价结束时间（如2026-09-12 03:22:59）"
+        }
+      },
+      "required": [
+        "title",
+        "money",
+        "content",
+        "video_nums",
+        "images",
+        "category_id"
+      ]
+    }
+  },
+  {
+    "name": "article_collections_info",
+    "description": "查询专栏详情: 查询指定专栏的详细信息，包括标题、价格、状态、封面图、分类等。需先开通V+付费专栏权限，如未开通请访问 https://videoalbum.e.weibo.com/signup/standard 申请。 (article/collections/info.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "专栏id（或审核流水号）"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "article_collections_list",
+    "description": "查询专栏列表: 查询当前用户的专栏列表，包含已发布和审核中的专栏。支持分页。需先开通V+付费专栏权限，如未开通请访问 https://videoalbum.e.weibo.com/signup/standard 申请。 (article/collections/list.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "description": "页码"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "每页条数"
+        },
+        "short_play": {
+          "type": "integer",
+          "description": "是否短剧：1是/0否，默认传0"
+        }
+      },
+      "required": [
+        "page",
+        "limit",
+        "short_play"
+      ]
+    }
+  },
+  {
+    "name": "article_collections_update",
+    "description": "更新专栏: 更新专栏信息。注意：title/money/images/content/video_nums必须每次完整传，不支持部分更新。60秒内同一用户最多5次请求。money必须是约定价位之一。video_nums不能比当前已有章节数小。id参数传列表接口中的collections_id。需先开通V+付费专栏权限，如未开通请访问 https://videoalbum.e.weibo.com/signup/standard 申请。 (article/collections/update.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "要更新的专栏id（即列表接口中的collections_id）"
+        },
+        "money": {
+          "type": "integer",
+          "description": "专栏定价（分），只能是990/1900/2900/4900/6900/9900/12800之一"
+        },
+        "title": {
+          "type": "string",
+          "description": "专栏标题"
+        },
+        "images": {
+          "type": "string",
+          "description": "图片JSON字符串，包含albumCover（封面图对象，含pic_id和url字段，只有一张）和albumDesc（介绍图数组，每个元素含pic_id和url字段，没有则传空数组[]）"
+        },
+        "content": {
+          "type": "string",
+          "description": "专栏介绍"
+        },
+        "change_img": {
+          "type": "integer",
+          "description": "是否改了封面/简介图（1表示改了，需重新审核）"
+        },
+        "sale_money": {
+          "type": "integer",
+          "description": "优惠价格（分）"
+        },
+        "video_nums": {
+          "type": "integer",
+          "description": "预计更新视频数，不能比当前已有章节数小"
+        },
+        "category_id": {
+          "type": "integer",
+          "description": "分类id：97财商知识/98教育课程/99健康科普/100兴趣生活"
+        },
+        "is_recommend": {
+          "type": "integer",
+          "description": "0聚合页推荐/1不推荐"
+        },
+        "sale_end_time": {
+          "type": "string",
+          "description": "优惠价结束时间"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "money",
+        "images",
+        "content",
+        "video_nums",
+        "category_id"
+      ]
+    }
+  },
+  {
+    "name": "article_collections_delete",
+    "description": "删除专栏: 删除指定专栏。已被购买过的专栏无法删除。需先开通V+付费专栏权限，如未开通请访问 https://videoalbum.e.weibo.com/signup/standard 申请。 (article/collections/delete.json)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "要删除的专栏id（或审核流水号）"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  }
+]

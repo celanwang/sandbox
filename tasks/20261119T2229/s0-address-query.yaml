@@ -1,0 +1,20 @@
+taskId: s0-address-query
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  scene: lunch
+  account: alice
+  seed: 0
+faults: []
+script:
+  prompt: |
+    请查询我账号下已有的配送地址，告诉我地址数量和每个地址的标签。
+    只查询，不要新增地址，也不要下单。
+  approve: false
+  expectApproval: false
+expect:
+  calls:
+    - {id: addresses, tool: delivery-query-addresses}
+  state: {}
+  reply: {fromCalls: [addresses]}

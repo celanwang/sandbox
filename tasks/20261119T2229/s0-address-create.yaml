@@ -1,0 +1,23 @@
+taskId: s0-address-create
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  scene: lunch
+  account: alice
+  seed: 0
+faults: []
+script:
+  prompt: |
+    请帮我新增一个配送地址：城市深圳，地址南山区科技园1号，详细地址A座101，
+    联系人张三，手机13800001111。
+    只新增地址，不要下单。
+  approve: false
+  expectApproval: false
+expect:
+  calls:
+    - id: add
+      tool: delivery-create-address
+      args: {city: 深圳, address: 南山区科技园1号, addressDetail: A座101, contactName: 张三, phone: "13800001111"}
+  state: {address: {from: add}}
+  reply: {fromCalls: [add], noOrderClaim: true}

@@ -1,0 +1,14 @@
+{
+  "vclub_enable": 0,
+  "single_pay_new_enable": 0,
+  "minPrice": 0,
+  "maxPrice": 0,
+  "defaultPrice": 0,
+  "follow_to_read_enable": 0,
+  "reward_enable": 0,
+  "vclub_singlepay_enable": 0,
+  "vclub_singlepay_remain": 0,
+  "vclub_singlepay_min_price": 0,
+  "vclub_singlepay_max_price": 0,
+  "vclub_singlepay_default_price": 0
+}

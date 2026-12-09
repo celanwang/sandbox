@@ -1,0 +1,20 @@
+taskId: s0-my-coupons
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  scene: lunch
+  account: alice
+  seed: 0
+faults: []
+script:
+  prompt: |
+    请查询我账号下已领取的优惠券，列出券名和面额。
+    只查询，不要下单。
+  approve: false
+  expectApproval: false
+expect:
+  calls:
+    - {id: coupons, tool: query-my-coupons}
+  state: {}
+  reply: {fromCalls: [coupons]}

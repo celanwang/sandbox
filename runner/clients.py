@@ -52,13 +52,30 @@ class Sandbox:
         self.http = http
         self.token = token
 
-    def start(self, scenario: dict, seed: int, episode_id: str | None = None) -> str:
+    def start(self, task, seed: int, episode_id: str | None = None) -> str:
+        """开局。task 可以是 TaskSpec，也可以是旧的场景字典。"""
+        if isinstance(task, dict):
+            scene, account = task.get("scene", "lunch"), task.get("account", "alice")
+            faults = task.get("faults", [])
+            domains = task.get("domains")
+            clock = task.get("clock")
+        else:
+            scene, account = task.env.scene, task.env.account
+            faults = [fault.model_dump() for fault in task.faults]
+            domains = ([entry.model_dump(exclude_none=True) for entry in task.env.domains]
+                       if task.env.domains else None)
+            clock = task.env.clock
         episode_id = episode_id or uuid4().hex
         payload = {
             "episodeId": episode_id,
-            "token": self.token, "domain": "mcd", "scene": "lunch", "seed": seed,
-            "faults": scenario.get("faults", []),
+            "token": self.token,
+            "domain": "mcd", "scene": scene,
+            "account": account, "seed": seed, "faults": faults,
         }
+        if clock:
+            payload["clock"] = clock
+        if domains:
+            payload["domains"] = domains
         for attempt in range(2):
             try:
                 result = self.http.post("/episodes", json=payload).raise_for_status().json()

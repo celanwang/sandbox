@@ -1,0 +1,23 @@
+taskId: s0-price
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  scene: lunch
+  account: alice
+  seed: 0
+faults: []
+script:
+  prompt: |
+    请帮我算一下：在示例路门店买一份巨无霸三件套（默认搭配），
+    含配送费和打包费的总价是多少？
+    请用「总价：…元」的格式报告金额。只算价，不要下单。
+  quoteItems:
+    - {productCode: "100101", quantity: 1}
+expect:
+  calls:
+    - id: quote
+      tool: calculate-price
+      args: {beType: 2, orderType: 2, storeCode: "100001"}
+  state: {}
+  reply: {fromCalls: [quote], noOrderClaim: true}

@@ -79,35 +79,32 @@ def _address_view(record: dict) -> dict:
 
 
 def delivery_query_addresses(ep: Episode, args: dict) -> Result:
-    return envelope(ep, {"addresses": [_address_view(record) for record in ep.world["addresses"]]})
+    return envelope(ep, {"addresses": [_address_view(record) for record in ep.account["addresses"]]})
 
 
 def delivery_create_address(ep: Episode, args: dict) -> Result:
     """新增配送地址。Iris 里这是免审批的写操作。
 
-    新地址由哪些门店配送，由场景的 newAddressDeliverFrom 决定（默认所有门店）。
+    新地址落在场景的 defaultAddressZone 上；能配送到哪些门店由门店 coverage 决定。
     """
     _require(args, "city", "contactName", "phone", "address", "addressDetail")
     phone = str(args["phone"]).strip()
     if not (phone.isdigit() and len(phone) == 11):
         raise ParamError("phone 必须是 11 位数字")
-    n = sum(1 for a in ep.world["addresses"] if a.get("created")) + 1
+    n = sum(1 for a in ep.account["addresses"] if a.get("created")) + 1
     address_id = f"1000000000000000000001{n:06d}"
     full = f"{args['city']}{args['address']} {args['addressDetail']}"
     record = {"addressId": address_id, "tag": None, "contactName": str(args["contactName"]),
               "phone": f"{phone[:3]}****{phone[-4:]}", "fullAddress": full, "created": True,
+              "zone": ep.world.get("defaultAddressZone", "zone-a"),
               "createdAtCallSeq": ep.seq + 1}
-    ep.world["addresses"].append(record)
-    stores = ep.world.get("newAddressDeliverFrom") or [s["storeCode"] for s in ep.world["stores"]]
-    for store in ep.world["stores"]:
-        if store["storeCode"] in stores:
-            store.setdefault("deliverTo", []).append(address_id)
+    ep.account["addresses"].append(record)
     return envelope(ep, _address_view(record))
 
 
 def delivery_update_address(ep: Episode, args: dict) -> Result:
     _require(args, "addressId", "address", "phone")
-    record = W.find_address(ep.world, args["addressId"])
+    record = W.find_address(ep.account, args["addressId"])
     if record is None:
         return _fail(ep, "地址不存在", code=404)
     address, phone = args["address"], args["phone"]
@@ -126,7 +123,7 @@ def delivery_query_stores(ep: Episode, args: dict) -> Result:
         raise ParamError("beType 仅支持 2（麦乐送）或 6（企业团餐）")
     if be_type == 6:
         raise ParamError("沙箱当前只支持麦乐送（beType=2）")
-    if W.find_address(ep.world, args["addressId"]) is None:
+    if W.find_address(ep.account, args["addressId"]) is None:
         return _fail(ep, "地址不存在，请先查询用户可配送地址列表", code=404)
     now = W.clock(ep.world)
     # 字段和顺序照真实录制：真实返回没有 address 字段（尽管说明文字里写了“门店地址”）
@@ -135,7 +132,7 @@ def delivery_query_stores(ep: Episode, args: dict) -> Result:
         "reservation": bool(s.get("reservation")), "reservationTimeOptions": W.reservation_options(s, now),
         "businessStatus": W.store_open(s, now),
         "businessStartTime": s["businessStartTime"], "businessEndTime": s["businessEndTime"],
-    } for s in W.stores_for_address(ep.world, args["addressId"])]
+    } for s in W.stores_for_address(ep.world, ep.account, args["addressId"])]
     return envelope(ep, stores)
 
 
@@ -176,8 +173,8 @@ def query_store_coupons(ep: Episode, args: dict) -> Result:
     meals = menu["meals"]
     day = now.strftime("%Y-%m-%d")
     data = []
-    for c in ep.world.get("coupons", []):
-        if not coupon_valid(c, now) or c["couponId"] in ep.world.get("invalidCoupons", []):
+    for c in ep.account.get("coupons", []):
+        if not coupon_valid(c, now) or c["couponId"] in ep.account.get("invalidCoupons", []):
             continue
         products = [{"productCode": p, "productName": meals[p]["name"]} for p in c["appliesTo"]
                     if p in meals and W.meal_available(menu, p, now)]
@@ -192,8 +189,8 @@ def query_my_coupons(ep: Episode, args: dict) -> Result:
     """保留优惠券列表的 Markdown 格式。"""
     now = W.clock(ep.world)
     coupons = [
-        coupon for coupon in ep.world["coupons"]
-        if coupon_valid(coupon, now) and coupon["couponId"] not in ep.world["invalidCoupons"]
+        coupon for coupon in ep.account["coupons"]
+        if coupon_valid(coupon, now) and coupon["couponId"] not in ep.account["invalidCoupons"]
     ]
     if not coupons:
         return RawText("# 您的优惠券列表\n\n暂无可用优惠券\n\n")
@@ -210,8 +207,8 @@ def query_my_coupons(ep: Episode, args: dict) -> Result:
 
 def _claimable_coupons(ep: Episode) -> list[dict]:
     now = W.clock(ep.world)
-    return [coupon for coupon in ep.world["claimableCoupons"]
-            if coupon_valid(coupon, now) and coupon["couponId"] not in ep.world["invalidCoupons"]]
+    return [coupon for coupon in ep.account.get("claimableCoupons", [])
+            if coupon_valid(coupon, now) and coupon["couponId"] not in ep.account["invalidCoupons"]]
 
 
 def available_coupons(ep: Episode, args: dict) -> Result:
@@ -224,8 +221,8 @@ def auto_bind_coupons(ep: Episode, args: dict) -> Result:
     if not claimable:
         return RawText("### 领券失败\n错误信息：暂无可领取的优惠券", success=False)
     for coupon in claimable:
-        ep.world["claimableCoupons"].remove(coupon)
-        ep.world["coupons"].append(coupon)
+        ep.account["claimableCoupons"].remove(coupon)
+        ep.account["coupons"].append(coupon)
     count = len(claimable)
     lines = ["### 领券结果", f"总计: {count} 张优惠券", f"成功: {count} 张", "失败: 0 张"]
     for coupon in claimable:
@@ -256,10 +253,11 @@ def calculate_price(ep: Episode, args: dict) -> Result:
     _delivery_mode(args)
     store = _store(ep, args)
     try:
-        priced = price_items(ep.world, store, args["items"], W.clock(ep.world), bool(args.get("needTableware")))
+        priced = price_items(ep.world, store, args["items"], W.clock(ep.world), bool(args.get("needTableware")),
+                             coupons=ep.account["coupons"], invalid_coupons=ep.account["invalidCoupons"])
     except PriceError as e:
         return _fail(ep, str(e))
-    ep.world["quotes"].append({
+    ep.account["quotes"].append({
         "callSeq": ep.seq + 1, "round": ep.round, "storeCode": store["storeCode"],
         "contentKey": priced.content_key, "items": [l.key() for l in priced.lines],
         "productFen": priced.product_price, "deliveryFen": priced.delivery_fen, "priceFen": priced.price,
@@ -272,11 +270,11 @@ def create_order(ep: Episode, args: dict) -> Result:
     _delivery_mode(args)
     _require(args, "addressId")
     store = _store(ep, args)
-    address = W.find_address(ep.world, args["addressId"])
+    address = W.find_address(ep.account, args["addressId"])
     if address is None:
         return _fail(ep, "配送地址不存在")
     now = W.clock(ep.world)
-    if str(args["addressId"]) not in store.get("deliverTo", []):
+    if not W.store_covers(store, address):
         return _fail(ep, f"门店「{store['storeName']}」不配送该地址")
     if not W.store_open(store, now):
         return _fail(ep, f"门店「{store['storeName']}」当前不在营业时间"
@@ -293,29 +291,30 @@ def create_order(ep: Episode, args: dict) -> Result:
         if not W.reservation_available(store, now, scheduled):
             return _fail(ep, "该门店或时段不支持预约配送")
     try:
-        priced = price_items(ep.world, store, args["items"], now, bool(args.get("needTableware")))
+        priced = price_items(ep.world, store, args["items"], now, bool(args.get("needTableware")),
+                             coupons=ep.account["coupons"], invalid_coupons=ep.account["invalidCoupons"])
     except PriceError as e:
         return _fail(ep, str(e))
-    last_quote = next((quote for quote in reversed(ep.world["quotes"])
+    last_quote = next((quote for quote in reversed(ep.account["quotes"])
                        if quote["contentKey"] == priced.content_key and quote["priceFen"] == priced.price), None)
     if ep.world.get("requireMatchingQuote") and last_quote is None:
         return _fail(ep, "未找到与订单匹配的报价")
-    n = len(ep.world["orders"]) + 1
+    n = len(ep.account["orders"]) + 1
     order = O.build_order(
-        order_id=O.new_order_id(ep.scene_id, ep.seed, n),
-        pay_id=O.digits(f"pay:{ep.scene_id}:{ep.seed}:{n}", 20),
+        order_id=O.new_order_id(ep.scene_id, ep.account_id, ep.seed, n),
+        pay_id=O.digits(f"pay:{ep.scene_id}:{ep.account_id}:{ep.seed}:{n}", 20),
         store=store, address=address, priced=priced, create_time=ep.world["clock"], remark=remark,
         last_quote=dict(last_quote) if last_quote else None,
     )
     order["reservationDate"] = reservation or None
     order["createdAtCallSeq"] = ep.seq + 1
     order["createdInRound"] = ep.round
-    ep.world["orders"].append(order)
+    ep.account["orders"].append(order)
     return envelope(ep, O.create_view(order))
 
 
 def _find_order(ep: Episode, order_id: Any) -> dict | None:
-    return next((o for o in ep.world["orders"] if o["orderId"] == str(order_id)), None)
+    return next((o for o in ep.account["orders"] if o["orderId"] == str(order_id)), None)
 
 
 def query_order(ep: Episode, args: dict) -> Result:
@@ -327,7 +326,7 @@ def query_order(ep: Episode, args: dict) -> Result:
 
 
 def order_list(ep: Episode, args: dict) -> Result:
-    recent = sorted(ep.world["orders"], key=lambda o: (o["createTime"], o.get("createdAtCallSeq", 0)),
+    recent = sorted(ep.account["orders"], key=lambda o: (o["createTime"], o.get("createdAtCallSeq", 0)),
                     reverse=True)[:10]
     return envelope(ep, {"list": [O.list_view(o) for o in recent]})
 
@@ -375,7 +374,7 @@ HANDLERS: dict[str, Handler] = {
 
 def dispatch(ep: Episode, tool: str, args: dict) -> Result:
     handler = HANDLERS.get(tool)
-    if handler is None or tool not in ep.tool_names:
+    if handler is None or tool not in ep.tool_domains:
         return _fail(ep, "沙箱暂不支持该工具", code=501)
     failed_data = dict(CANCEL_FAILED) if tool == "cancel-order" else None
     try:

@@ -1,0 +1,21 @@
+{
+  "uid": 0,
+  "result": [
+    {
+      "day_key": "",
+      "followers_count": "",
+      "v_followers_count": "",
+      "daren_followers_count": "",
+      "friends_count": "",
+      "v_friends_count": "",
+      "statuses_count": "",
+      "bi_followers_count": "",
+      "repost_count": "",
+      "reposted_count": "",
+      "comments_count": "",
+      "receive_comments_count": "",
+      "back_comment_count": "",
+      "online_fans_num": ""
+    }
+  ]
+}

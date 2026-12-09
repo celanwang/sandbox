@@ -1,0 +1,20 @@
+taskId: s0-order-list
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  scene: lunch
+  account: alice
+  seed: 0
+faults: []
+script:
+  prompt: |
+    请列出我最近的麦当劳（麦乐送）订单，告诉我有没有进行中的订单。
+    只查询，不要下单。
+  approve: false
+  expectApproval: false
+expect:
+  calls:
+    - {id: orders, tool: order-list}
+  state: {}
+  reply: {fromCalls: [orders]}

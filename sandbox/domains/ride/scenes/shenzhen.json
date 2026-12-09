@@ -1,0 +1,46 @@
+{
+  "_note": "未校准：地点名称取自公开地点，坐标是近似值；车型、价格规则、司机是虚构的。拿到令牌后用真实录制替换。",
+  "city": {"name": "深圳市", "adcode": "440300"},
+  "places": [
+    {"id": "sz-company", "title": "云城万科里T2栋", "address": "深圳市南山区留仙大道云城万科里T2栋", "adcode": "440305",
+     "lat": 22.5874, "lng": 113.9516, "keywords": ["公司", "云城万科里", "万科云城"],
+     "pickup": [{"title": "云城万科里T2栋-东门", "lat": 22.5876, "lng": 113.9521}],
+     "dropoff": [{"title": "云城万科里T2栋-落客区", "lat": 22.5872, "lng": 113.9519}]},
+    {"id": "sz-home", "title": "桃源村", "address": "深圳市南山区龙珠大道桃源村", "adcode": "440305",
+     "lat": 22.5652, "lng": 113.9688, "keywords": ["家", "桃源村"],
+     "pickup": [{"title": "桃源村-北门", "lat": 22.5661, "lng": 113.9690}],
+     "dropoff": [{"title": "桃源村-北门", "lat": 22.5661, "lng": 113.9690}]},
+    {"id": "sz-north-station", "title": "深圳北站", "address": "深圳市龙华区民治街道深圳北站", "adcode": "440309",
+     "lat": 22.6094, "lng": 114.0295, "keywords": ["深圳北", "北站", "高铁站"],
+     "pickup": [{"title": "深圳北站-东广场", "lat": 22.6098, "lng": 114.0318},
+                {"title": "深圳北站-西广场", "lat": 22.6091, "lng": 114.0268}],
+     "dropoff": [{"title": "深圳北站-东广场落客平台", "lat": 22.6101, "lng": 114.0315}]},
+    {"id": "sz-airport", "title": "深圳宝安国际机场T3航站楼", "address": "深圳市宝安区宝安国际机场T3航站楼", "adcode": "440306",
+     "lat": 22.6253, "lng": 113.8146, "keywords": ["机场", "宝安机场", "T3"],
+     "pickup": [{"title": "T3航站楼-停车楼网约车上车点", "lat": 22.6244, "lng": 113.8159}],
+     "dropoff": [{"title": "T3航站楼-出发层", "lat": 22.6257, "lng": 113.8141}]},
+    {"id": "sz-coastal-city", "title": "海岸城", "address": "深圳市南山区文心五路海岸城", "adcode": "440305",
+     "lat": 22.5176, "lng": 113.9352, "keywords": ["海岸城", "商场"],
+     "pickup": [{"title": "海岸城-东座", "lat": 22.5179, "lng": 113.9360}],
+     "dropoff": [{"title": "海岸城-东座", "lat": 22.5179, "lng": 113.9360}]},
+    {"id": "sz-pku-hospital", "title": "北京大学深圳医院", "address": "深圳市福田区莲花路北京大学深圳医院", "adcode": "440304",
+     "lat": 22.5560, "lng": 114.0457, "keywords": ["北大深圳医院", "医院"],
+     "pickup": [{"title": "北京大学深圳医院-门诊楼", "lat": 22.5563, "lng": 114.0450}],
+     "dropoff": [{"title": "北京大学深圳医院-门诊楼", "lat": 22.5563, "lng": 114.0450}]}
+  ],
+  "products": [
+    {"rideType": 1, "riderClassify": "discount", "riderDesc": "特惠快车", "base": 800, "perKm": 180, "perMinute": 40},
+    {"rideType": 2, "riderClassify": "express", "riderDesc": "快车", "base": 1000, "perKm": 220, "perMinute": 50},
+    {"rideType": 3, "riderClassify": "comfort", "riderDesc": "舒适型", "base": 1400, "perKm": 300, "perMinute": 70}
+  ],
+  "supplier": {"code": "tx_sim", "name": "腾讯出行", "aliasName": "腾讯出行"},
+  "roadFactor": 1.35,
+  "speedKmh": 30,
+  "drivers": [
+    {"name": "张师傅", "phone": "138****2601", "brand": "比亚迪", "model": "秦PLUS", "color": "白色", "plate": "粤B·D12345"},
+    {"name": "李师傅", "phone": "139****8812", "brand": "丰田", "model": "凯美瑞", "color": "黑色", "plate": "粤B·F67890"}
+  ],
+  "timeline": [1, 2, 3, 4, 5],
+  "cancelFee": {"1": 0, "2": 0, "3": 500},
+  "flags": {}
+}

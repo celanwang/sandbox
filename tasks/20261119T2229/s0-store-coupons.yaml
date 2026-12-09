@@ -1,0 +1,20 @@
+taskId: s0-store-coupons
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  scene: lunch
+  account: alice
+  seed: 0
+faults: []
+script:
+  prompt: |
+    请查询示例路门店可用的优惠券，告诉我券名和适用商品。
+    只查询，不要下单。
+  approve: false
+  expectApproval: false
+expect:
+  calls:
+    - {id: coupons, tool: query-store-coupons, args: {beType: 2, orderType: 2, storeCode: "100001"}}
+  state: {}
+  reply: {fromCalls: [coupons]}

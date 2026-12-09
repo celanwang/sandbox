@@ -1,0 +1,21 @@
+taskId: s0-time
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  scene: lunch
+  account: alice
+  seed: 0
+faults: []
+script:
+  prompt: |
+    请委派给餐饮助手，让它调用 now-time-info 查询当前时间，然后告诉我现在几点。
+    只查询时间，不要做其他操作。
+  approve: false
+  expectApproval: false
+expect:
+  calls:
+    - {id: time, tool: now-time-info}
+  state: {}
+  reply: {fromCalls: [time]}
+  onlyCalls: true

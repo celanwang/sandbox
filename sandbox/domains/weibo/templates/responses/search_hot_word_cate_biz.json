@@ -1,0 +1,17 @@
+{
+  "cat": "",
+  "h5_link": "",
+  "app_link": "",
+  "data": [
+    {
+      "id": 0,
+      "word": "",
+      "flag": 0,
+      "topic_flag": 0,
+      "num": 0,
+      "app_query_link": "",
+      "h5_query_link": "",
+      "flag_link": ""
+    }
+  ]
+}

@@ -188,14 +188,17 @@ def test_management_auth_and_token_isolation(client):
     assert tool(client, "create-order", ORDER).status_code == 401
     first = start(client)
     second = start(client, token="second-mcd")
-    assert client.post("/admin/episodes", headers=ADMIN, json={"token": MCP_TOKEN}).status_code == 409
-    assert client.post("/admin/episodes", headers=ADMIN, json={"token": "x", "scene": "../tools"}).status_code == 400
+    assert client.post("/admin/episodes", headers=ADMIN,
+                       json={"token": MCP_TOKEN, "clock": "2026-11-10 12:00:00"}).status_code == 409
+    assert client.post("/admin/episodes", headers=ADMIN,
+                       json={"token": "x", "scene": "../tools", "clock": "2026-11-10 12:00:00"}).status_code == 400
     assert tool(client, "order-list", Origin="https://invalid.example").status_code == 403
     assert body(tool(client, "create-order", ORDER))["success"] is True
     assert not admin(client, second, "snapshot").json()["calls"]
     assert admin(client, first, "close", "POST").json()["closed"] is True
     assert tool(client, "order-list").status_code == 401
-    assert client.post("/admin/episodes", headers=ADMIN, json={"token": MCP_TOKEN}).status_code == 409
+    assert client.post("/admin/episodes", headers=ADMIN,
+                       json={"token": MCP_TOKEN, "clock": "2026-11-10 12:00:00"}).status_code == 409
     third = start(client, token="third-mcd")
     assert first != third
     assert not admin(client, third, "snapshot").json()["state"]["orders"]
@@ -248,7 +251,8 @@ def test_reset_and_round_change_wait_for_admitted_post():
         async with app.router.lifespan_context(app):
             transport = httpx.ASGITransport(app=app)
             async with httpx.AsyncClient(transport=transport, base_url="http://localhost") as http:
-                response = await http.post("/admin/episodes", headers=ADMIN, json={"token": MCP_TOKEN})
+                response = await http.post("/admin/episodes", headers=ADMIN,
+                                           json={"token": MCP_TOKEN, "clock": "2026-11-10 12:00:00"})
                 episode = response.raise_for_status().json()["episodeId"]
                 base = f"/admin/episodes/{episode}"
                 request = asyncio.create_task(http.post("/mcp", headers=headers, content=delayed_body()))
@@ -300,7 +304,7 @@ def test_disconnected_client_records_planned_status_without_response():
             transport = httpx.ASGITransport(app=app)
             async with httpx.AsyncClient(transport=transport, base_url="http://localhost") as http:
                 response = await http.post("/admin/episodes", headers=ADMIN, json={
-                    "token": MCP_TOKEN, "faults": [{
+                    "token": MCP_TOKEN, "clock": "2026-11-10 12:00:00", "faults": [{
                         "type": "TIMEOUT_COMMITTED", "tool": "create-order", "delaySeconds": 0.15,
                     }],
                 })
@@ -342,7 +346,8 @@ def test_closed_episode_can_be_listed_and_purged(client):
     assert client.delete(path, headers=ADMIN).status_code == 409
     admin(client, run_id, "close", "POST")
     rows = client.get("/admin/episodes", headers=ADMIN).raise_for_status().json()["episodes"]
-    assert rows == [{"episodeId": run_id, "closed": True, "domain": "mcd", "scene": "lunch"}]
+    assert rows == [{"episodeId": run_id, "closed": True, "domain": "mcd",
+                     "domains": ["mcd"], "scene": "lunch"}]
     assert client.delete(path, headers=ADMIN).status_code == 204
     assert client.get(f"{path}/snapshot", headers=ADMIN).status_code == 404
     assert client.post("/admin/episodes", headers=ADMIN,
@@ -430,14 +435,15 @@ def test_episode_open_is_idempotent_and_old_credentials_cannot_write(client):
     from uuid import uuid4
 
     episode_id = uuid4().hex
-    payload = {"episodeId": episode_id, "token": MCP_TOKEN}
+    payload = {"episodeId": episode_id, "token": MCP_TOKEN, "clock": "2026-11-10 12:00:00"}
     assert client.post("/admin/episodes", headers=ADMIN, json=payload).status_code == 201
     retry = client.post("/admin/episodes", headers=ADMIN, json=payload)
     assert retry.status_code == 200 and retry.json()["episodeId"] == episode_id
     assert client.post("/admin/episodes", headers=ADMIN, json={**payload, "seed": 2}).status_code == 409
     admin(client, episode_id, "close", "POST")
     assert client.post("/admin/episodes", headers=ADMIN, json=payload).status_code == 200
-    assert client.post("/admin/episodes", headers=ADMIN, json={"token": MCP_TOKEN}).status_code == 409
+    assert client.post("/admin/episodes", headers=ADMIN,
+                       json={"token": MCP_TOKEN, "clock": "2026-11-10 12:00:00"}).status_code == 409
 
     current = start(client, token="current")
     old_url = f"/mcp/{episode_id}/1"
@@ -510,7 +516,8 @@ def test_retired_token_remains_retired_after_archived_episode_is_deleted(tmp_pat
         admin(http, episode, "close", "POST")
         assert http.delete(f"/admin/episodes/{episode}", headers=ADMIN).status_code == 204
     with TestClient(create_app(admin_token="test-admin", archive_dir=tmp_path), base_url="http://localhost") as http:
-        assert http.post("/admin/episodes", headers=ADMIN, json={"token": MCP_TOKEN}).status_code == 409
+        assert http.post("/admin/episodes", headers=ADMIN,
+                         json={"token": MCP_TOKEN, "clock": "2026-11-10 12:00:00"}).status_code == 409
 
 
 def test_archived_open_is_idempotent_until_deleted_across_restarts(tmp_path):
@@ -522,7 +529,7 @@ def test_archived_open_is_idempotent_until_deleted_across_restarts(tmp_path):
         return TestClient(create_app(admin_token="test-admin", archive_dir=tmp_path), base_url="http://localhost")
 
     with app() as http:
-        episode = start(http, seed=3, faults=[{"type": "SOLD_OUT", "target": "100101"}])
+        episode = start(http, clock=None, seed=3, faults=[{"type": "SOLD_OUT", "target": "100101"}])
         payload = {"episodeId": episode, "token": MCP_TOKEN, "seed": 3,
                    "faults": [{"type": "SOLD_OUT", "target": "100101", "tool": "*", "nth": 1}]}
         tool(http, "create-order", ORDER).raise_for_status()
@@ -562,7 +569,7 @@ def test_failed_credential_publication_leaves_open_retryable(tmp_path, monkeypat
 
     from sandbox.server import create_app
 
-    def fail(path, chunks):
+    def fail(path, chunks, **kwargs):
         raise OSError("test credential write failure")
 
     with TestClient(create_app(admin_token="test-admin", archive_dir=tmp_path), base_url="http://localhost") as http:
@@ -583,3 +590,80 @@ def test_reservation_is_consistent_in_order_receipts(client):
     for receipt in (created["orderDetail"], queried):
         assert receipt["deliveryInfo"]["deliveryType"] == "预约配送"
         assert receipt["deliveryInfo"]["expectDeliveryTime"] == slot
+
+
+def test_engineering_tools_are_scoped_to_the_world_in_a_mixed_episode(client):
+    from sandbox.domains.mcd import McDelivery
+    from sandbox.domains.ride import Ride
+
+    extras = {"delivery-update-address", "available-coupons", "auto-bind-coupons"}
+    identifiers = []
+    for scene in ("lunch", "engineering"):
+        token = "scope-" + scene
+        episode = start(client, token=token, clock=None, domains=[
+            {"name": "mcd", "scene": scene}, {"name": "ride", "scene": "shenzhen"},
+        ])
+        snapshot = admin(client, episode, "snapshot").json()
+        identifiers.append(snapshot["toolSchemaSha256"])
+        for endpoint in (f"/mcp/{episode}/1", f"/mcp/{episode}/mcd/1"):
+            tools = rpc(client, "tools/list", {}, token=token, endpoint=endpoint).json()["result"]["tools"]
+            names = {item["name"] for item in tools}
+            assert names == {item["name"] for item in McDelivery().tools_for(scene)}
+            assert names.isdisjoint(item["name"] for item in Ride().tools)
+            assert names & extras == (extras if scene == "engineering" else set())
+        if scene == "engineering":
+            assert snapshot["accountIds"]["mcd"] == "engineering"
+            assert snapshot["clock"] == "2026-11-10 12:00:00"
+            assert "claimableCoupons" not in snapshot["world"]["mcd"]
+            assert "Coupon001" in snapshot["account"]["initial"]["mcd"]["claimableCoupons"]
+        else:
+            assert body(tool(client, "auto-bind-coupons", token=token))["success"] is False
+    assert identifiers[0] != identifiers[1]
+
+
+def test_archived_multidomain_open_compares_all_inputs(tmp_path):
+    from starlette.testclient import TestClient
+
+    from sandbox.server import create_app
+
+    def app():
+        return TestClient(create_app(admin_token="test-admin", archive_dir=tmp_path), base_url="http://localhost")
+
+    mcd = {"name": "mcd", "account": "bob", "worldInline": {"stores": [], "menus": {}},
+           "accountInline": {"addresses": [], "coupons": []}}
+    ride = {"name": "ride", "scene": "shenzhen"}
+    request = {"episodeId": "a" * 32, "token": "archive-test", "clock": "2026-11-10 12:00:00",
+               "domains": [mcd, ride]}
+    with app() as http:
+        assert http.post("/admin/episodes", headers=ADMIN, json=request).status_code == 201
+        admin(http, request["episodeId"], "close", "POST")
+    with app() as http:
+        shuffled = mcd | {"worldInline": {"menus": {}, "stores": []}}
+        assert http.post("/admin/episodes", headers=ADMIN,
+                         json=request | {"domains": [shuffled, ride]}).status_code == 200
+        for change in ({"clock": None}, {"domains": [mcd]}, {"domains": [ride, mcd]},
+                       {"domains": [mcd | {"account": "alice"}, ride]},
+                       {"domains": [mcd | {"worldInline": {"menus": {}}}, ride]},
+                       {"domains": [mcd | {"accountInline": {"coupons": []}}, ride]}):
+            assert http.post("/admin/episodes", headers=ADMIN, json=request | change).status_code == 409
+
+
+def test_old_single_domain_archive_accepts_the_original_open_request(tmp_path):
+    from hashlib import sha256
+
+    from starlette.testclient import TestClient
+
+    from sandbox.server import create_app
+
+    episode_id = "b" * 32
+    credentials = tmp_path / ".credentials"
+    credentials.mkdir()
+    (credentials / sha256(MCP_TOKEN.encode()).hexdigest()).write_text(episode_id + "\n")
+    snapshot = {"schemaVersion": 1, "episodeId": episode_id, "runId": episode_id, "closed": True,
+                "generation": 1, "domain": "mcd", "scene": "engineering", "seed": 0, "faultPlan": [], "calls": []}
+    (tmp_path / f"{episode_id}.json").write_text(json.dumps(snapshot))
+    payload = {"episodeId": episode_id, "token": MCP_TOKEN, "scene": "engineering"}
+    with TestClient(create_app(admin_token="test-admin", archive_dir=tmp_path), base_url="http://localhost") as http:
+        assert http.post("/admin/episodes", headers=ADMIN, json=payload).status_code == 200
+        assert admin(http, episode_id, "snapshot").json() == snapshot
+        assert http.post("/admin/episodes", headers=ADMIN, json=payload | {"account": "bob"}).status_code == 409

@@ -1,0 +1,20 @@
+taskId: s0-meal-detail
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  scene: lunch
+  account: alice
+  seed: 0
+faults: []
+script:
+  prompt: |
+    请查询示例路门店里巨无霸三件套的详情，告诉我它包含哪些子商品。
+    只查询，不要下单。
+  approve: false
+  expectApproval: false
+expect:
+  calls:
+    - {id: detail, tool: query-meal-detail, args: {beType: 2, orderType: 2, storeCode: "100001", code: "100101"}}
+  state: {}
+  reply: {fromCalls: [detail]}

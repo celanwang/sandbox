@@ -1,0 +1,27 @@
+{
+  "accountId": "engineering",
+  "addresses": [
+    {
+      "addressId": "addr_001",
+      "tag": "公司",
+      "contactName": "沙箱用户",
+      "phone": "13800000001",
+      "fullAddress": "深圳市南山区示例路 18 号 A 座前台",
+      "zone": "zone-a"
+    }
+  ],
+  "coupons": [],
+  "claimableCoupons": [
+    {
+      "couponId": "Coupon001",
+      "couponCode": "Meal001",
+      "title": "香辣鸡腿堡套餐券",
+      "appliesTo": [
+        "meal_001"
+      ],
+      "discountFen": 500,
+      "validFrom": "10:00",
+      "validTo": "21:00"
+    }
+  ]
+}

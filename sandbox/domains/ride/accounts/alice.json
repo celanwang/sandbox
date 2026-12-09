@@ -1,0 +1,13 @@
+{
+  "accountId": "alice",
+  "_note": "orders 是腾讯出行那边的订单；iris 是 Iris 本机的数据（常住城市、常用地址），开局前由 Runner 写进本局数据目录。",
+  "orders": [
+    {"orderId": "TMS2026110500001", "fromId": "sz-home", "toId": "sz-company", "riderClassify": "express",
+     "rideType": 2, "riderDesc": "快车", "priceFen": 2860, "driver": 1, "createdRound": -99, "createdAt": "2026-11-05 08:40:00",
+     "finished": true}
+  ],
+  "iris": {
+    "city": "深圳市",
+    "addresses": {"家": "sz-home", "公司": "sz-company"}
+  }
+}

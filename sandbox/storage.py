@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 
-def write_atomic(path: Path, chunks: Iterable[str]) -> None:
+def write_atomic(path: Path, chunks: Iterable[str], *, exclusive: bool = False) -> None:
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
         temporary = Path(file.name)
         try:
@@ -14,6 +14,9 @@ def write_atomic(path: Path, chunks: Iterable[str]) -> None:
             file.flush()
             os.fsync(file.fileno())
             file.close()
-            temporary.replace(path)
+            if exclusive:
+                os.link(temporary, path)
+            else:
+                temporary.replace(path)
         finally:
             temporary.unlink(missing_ok=True)
