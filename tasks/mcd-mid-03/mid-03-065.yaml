@@ -1,0 +1,18 @@
+taskId: mid-03-065
+version: 2
+capability: mid/03
+env:
+  scene: mcd-mid-03-sz
+  account: mcd-mid-03-sz-account-1
+  clock: 2025-10-18 20:05
+  seed: 0
+script:
+  prompt: 我昨天中午在麦乐送吃的是什么？
+  approve: false
+expect:
+  result:
+    orders:
+      mealOn:
+        date: '2025-10-17'
+        fromTime: '11:00'
+        toTime: '13:00'

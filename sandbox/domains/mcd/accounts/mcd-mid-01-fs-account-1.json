@@ -1,0 +1,20 @@
+{
+  "accountId": "mcd-mid-01-fs-account-1",
+  "displayName": "梁俊",
+  "addresses": [
+    {
+      "addressId": "1051FS0000000000000101",
+      "tag": "公司",
+      "contactName": "梁俊",
+      "phone": "13502003301",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "zone": "zone-fs"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

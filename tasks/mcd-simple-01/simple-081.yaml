@@ -1,0 +1,19 @@
+taskId: simple-081
+version: 1
+capability: simple
+env:
+  clock: 2026-11-24 12:00
+  scene: mcd-simple-01
+  account: mcd-simple-01-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 帮我麦乐送账号新增一个地址：深圳市南山区科苑路 20 号 3 栋 502，联系人张伟，电话 13927415683。
+expect:
+  result:
+    state:
+      addresses: 3
+      createdContains:
+      - 科苑路
+      - '502'
+      - 张伟

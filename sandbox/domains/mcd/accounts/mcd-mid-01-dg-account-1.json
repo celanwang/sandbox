@@ -1,0 +1,20 @@
+{
+  "accountId": "mcd-mid-01-dg-account-1",
+  "displayName": "周鹏",
+  "addresses": [
+    {
+      "addressId": "1051DG0000000000000101",
+      "tag": "公司",
+      "contactName": "周鹏",
+      "phone": "13502004401",
+      "fullAddress": "东莞市松山湖园区总部二路 2 号 5 栋 1102",
+      "zone": "zone-dg"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

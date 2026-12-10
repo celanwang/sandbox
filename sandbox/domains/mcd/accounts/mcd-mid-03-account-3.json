@@ -1,0 +1,307 @@
+{
+  "accountId": "mcd-mid-03-account-3",
+  "displayName": "王芳",
+  "addresses": [
+    {
+      "addressId": "1051000000000000000000001",
+      "tag": "地址1",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000002",
+      "tag": "地址2",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "fullAddress": "深圳市南山区科苑路 88 号 3 栋 1202",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000003",
+      "tag": "地址3",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "fullAddress": "深圳市福田区莲花路 2016 号 2 栋 501",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000004",
+      "tag": "地址4",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "fullAddress": "深圳市南山区深南大道 9988 号 B 座 1203",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000005",
+      "tag": "地址5",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "fullAddress": "深圳市南山区学苑大道 1088 号 6 栋 302",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000006",
+      "tag": "地址6",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "fullAddress": "深圳市宝安区宝源路 3001 号 4 号仓",
+      "zone": "zone-a"
+    }
+  ],
+  "coupons": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {},
+  "orders": [
+    {
+      "orderId": "10300000000000000000000201",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "createTime": "2025-11-04 12:30",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901120",
+          "productName": "双层吉士汉堡",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 2650
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901120:1",
+      "amounts": {
+        "productOriginalFen": 2650,
+        "productFen": 2650,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 3250,
+        "discountFen": 0,
+        "totalFen": 3250
+      }
+    },
+    {
+      "orderId": "10300000000000000000000202",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "createTime": "2025-11-05 12:50",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904106",
+          "productName": "香芋派",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1900
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "904106:2",
+      "amounts": {
+        "productOriginalFen": 1900,
+        "productFen": 1900,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2500,
+        "discountFen": 0,
+        "totalFen": 2500
+      }
+    },
+    {
+      "orderId": "10300000000000000000000203",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "createTime": "2025-11-06 18:40",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "903757",
+          "productName": "纯悦",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 850
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "903757:1",
+      "amounts": {
+        "productOriginalFen": 850,
+        "productFen": 850,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1450,
+        "discountFen": 0,
+        "totalFen": 1450
+      }
+    },
+    {
+      "orderId": "10300000000000000000000204",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "createTime": "2025-11-07 12:00",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "906102",
+          "productName": "苹果片",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1500
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "906102:2",
+      "amounts": {
+        "productOriginalFen": 1500,
+        "productFen": 1500,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2100,
+        "discountFen": 0,
+        "totalFen": 2100
+      }
+    },
+    {
+      "orderId": "10300000000000000000000205",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "createTime": "2025-11-07 19:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904105",
+          "productName": "菠萝派",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 950
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "904105:1",
+      "amounts": {
+        "productOriginalFen": 950,
+        "productFen": 950,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1550,
+        "discountFen": 0,
+        "totalFen": 1550
+      }
+    },
+    {
+      "orderId": "10300000000000000000000206",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "王芳",
+      "phone": "13727415683",
+      "createTime": "2025-11-08 11:20",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "501205",
+          "productName": "薯条",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 3100
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "501205:2",
+      "amounts": {
+        "productOriginalFen": 3100,
+        "productFen": 3100,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 3700,
+        "discountFen": 0,
+        "totalFen": 3700
+      }
+    }
+  ]
+}

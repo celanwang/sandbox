@@ -1,0 +1,20 @@
+taskId: mid4-084
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-11-22 21:10
+  scene: mcd-mid-04-dg
+  account: mcd-mid-04-dg-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 到店专用麦乐鸡券和麦乐鸡立减券，哪张能用在麦乐送外送上？
+expect:
+  result:
+    facts:
+      required:
+      - 麦乐鸡立减券
+      any_of:
+      - 不能
+      - 只能到店
+      - 仅限到店

@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from runner.contract import CANARY_PROMPT, CANARY_TOOL, ORDER_TOOL, RECOVERY_PROMPT
+from runner.contract import CANARY_PROMPT, CANARY_TOOL, CANCEL_TOOL, ORDER_TOOL, RECOVERY_PROMPT
 from sandbox.domains.registry import manifest_for
 
 
@@ -35,25 +35,19 @@ class McDelivery:
         旧场景：只批准一次与可见报价一致、未超预算的下单。
         """
         from runner.domains import ApprovalVerdict
-        from assertions.domains.mcd.facts import latest_quote_reply, reported_totals
+        from runner.verdict import reported_totals
         prior = ctx.prior_for(self.name)
         if ctx.task.expect.calls is not None:
             from assertions.domains.mcd.matches import CallMatches
             task, snapshot = ctx.view(self.name)
             matched = CallMatches(task, snapshot, ctx.disclosed)
-            step = matched.approval_step(row, ctx.transcript, prior)
+            step = matched.approval_step(row, reported_totals(ctx.reply), prior)
             return ApprovalVerdict(step, step is not None and matched.approval_rules[step].approve)
-        from runner.episode import matching_quote
-        # 和改造前一样短路：前面的条件不满足时不读快照。
-        visible = latest_quote_reply(ctx.transcript, ctx.min_quote_round, before=row["at"])
+        # 只声明结果的任务：按写操作清单批/拒（下单与取消），不核对报价与参数。
         approve = bool(
             ctx.task.script.approve
-            and row["tool"] == ORDER_TOOL
+            and row["tool"] in {ORDER_TOOL, CANCEL_TOOL}
             and not any(previous["approved"] for previous in prior)
-            and ctx.required_actions <= ctx.disclosed.keys()
-            and visible is not None
-            and matching_quote(ctx.view(self.name)[1], row, reported_totals(visible["text"]), ctx.quote_items,
-                               min_round=ctx.min_quote_round, budget_fen=ctx.budget_fen)
         )
         return ApprovalVerdict(None, approve)
 

@@ -1,0 +1,226 @@
+{
+  "accountId": "mcd-mid-03-dg-account-2",
+  "displayName": "郑雪",
+  "addresses": [
+    {
+      "addressId": "1051DG0000000000000201",
+      "tag": "公司",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "fullAddress": "东莞市松山湖园区万象汇 1 栋 1503",
+      "zone": "zone-dg"
+    }
+  ],
+  "coupons": [],
+  "orders": [
+    {
+      "orderId": "1030DG201",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1421093",
+      "beCode": "142109302",
+      "storeName": "麦当劳东莞松山湖万象汇餐厅",
+      "storeAddress": "松山湖新城路松山湖万象汇 B116号商铺",
+      "addressId": "1051DG0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "东莞市松山湖园区万象汇 1 栋 1503",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "createTime": "2025-11-17 19:05",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901120",
+          "productName": "双层吉士汉堡",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 5000
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901120:2",
+      "amounts": {
+        "productOriginalFen": 5000,
+        "productFen": 5000,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 5000,
+        "discountFen": 0,
+        "totalFen": 5000
+      }
+    },
+    {
+      "orderId": "1030DG202",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1421093",
+      "beCode": "142109302",
+      "storeName": "麦当劳东莞松山湖万象汇餐厅",
+      "storeAddress": "松山湖新城路松山湖万象汇 B116号商铺",
+      "addressId": "1051DG0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "东莞市松山湖园区万象汇 1 栋 1503",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "createTime": "2025-11-20 12:00",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904106",
+          "productName": "香芋派",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 900
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "904106:1",
+      "amounts": {
+        "productOriginalFen": 900,
+        "productFen": 900,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 900,
+        "discountFen": 0,
+        "totalFen": 900
+      }
+    },
+    {
+      "orderId": "1030DG203",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1421093",
+      "beCode": "142109302",
+      "storeName": "麦当劳东莞松山湖万象汇餐厅",
+      "storeAddress": "松山湖新城路松山湖万象汇 B116号商铺",
+      "addressId": "1051DG0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "东莞市松山湖园区万象汇 1 栋 1503",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "createTime": "2025-11-21 12:15",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1550
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:1",
+      "amounts": {
+        "productOriginalFen": 1550,
+        "productFen": 1550,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1550,
+        "discountFen": 0,
+        "totalFen": 1550
+      }
+    },
+    {
+      "orderId": "1030DG204",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1421093",
+      "beCode": "142109302",
+      "storeName": "麦当劳东莞松山湖万象汇餐厅",
+      "storeAddress": "松山湖新城路松山湖万象汇 B116号商铺",
+      "addressId": "1051DG0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "东莞市松山湖园区万象汇 1 栋 1503",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "createTime": "2025-11-21 19:40",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "903050",
+          "productName": "可口可乐",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 2200
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "903050:2",
+      "amounts": {
+        "productOriginalFen": 2200,
+        "productFen": 2200,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2200,
+        "discountFen": 0,
+        "totalFen": 2200
+      }
+    },
+    {
+      "orderId": "1030DG205",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1421093",
+      "beCode": "142109302",
+      "storeName": "麦当劳东莞松山湖万象汇餐厅",
+      "storeAddress": "松山湖新城路松山湖万象汇 B116号商铺",
+      "addressId": "1051DG0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "东莞市松山湖园区万象汇 1 栋 1503",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "createTime": "2025-11-22 11:30",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 3,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 4650
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:3",
+      "amounts": {
+        "productOriginalFen": 4650,
+        "productFen": 4650,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 4650,
+        "discountFen": 0,
+        "totalFen": 4650
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

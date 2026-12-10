@@ -1,0 +1,20 @@
+{
+  "accountId": "mcd-mid-01-gz-account-2",
+  "displayName": "李婷",
+  "addresses": [
+    {
+      "addressId": "1051GZ0000000000000201",
+      "tag": "公司",
+      "contactName": "李婷",
+      "phone": "13502001102",
+      "fullAddress": "广州市海珠区新港中路 397 号 3 栋 802",
+      "zone": "zone-gz"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

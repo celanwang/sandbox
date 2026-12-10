@@ -1,0 +1,60 @@
+{
+  "accountId": "mcd-mid-02-fs-account-2",
+  "displayName": "何静",
+  "addresses": [
+    {
+      "addressId": "1051FS000000000000021",
+      "tag": "公司",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "fullAddress": "佛山市禅城区石湾镇街道雾岗路 8 号 601",
+      "zone": "zone-fs"
+    },
+    {
+      "addressId": "1051FS000000000000022",
+      "tag": "家",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "fullAddress": "佛山市示例花园 2 栋 502",
+      "zone": "zone-fs"
+    },
+    {
+      "addressId": "1051FS000000000000023",
+      "tag": "父母家",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "fullAddress": "佛山市锦华苑 7 栋 301",
+      "zone": "zone-fs"
+    },
+    {
+      "addressId": "1051FS000000000000024",
+      "tag": "健身房",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "fullAddress": "佛山市奥体中心西侧 1 号楼 908",
+      "zone": "zone-fs"
+    },
+    {
+      "addressId": "1051FS000000000000025",
+      "tag": "学校",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "fullAddress": "佛山市大学城知行路 21 号 6 栋 404",
+      "zone": "zone-fs"
+    },
+    {
+      "addressId": "1051FS000000000000026",
+      "tag": "仓库",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "fullAddress": "佛山市物流园 B 区 12 号铺",
+      "zone": "zone-fs"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

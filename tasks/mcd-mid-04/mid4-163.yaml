@@ -1,0 +1,21 @@
+taskId: mid4-163
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-09-06 18:40
+  scene: mcd-mid-04-fs
+  account: mcd-mid-04-fs-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 在麦乐送用麦乐鸡立减券点两份麦乐鸡和一份可乐，一共要付多少钱？按“共 X 元”回答。
+expect:
+  result:
+    quote:
+      storeCode: '1400442'
+      items:
+      - productCode: '901401'
+        quantity: 2
+      - productCode: '903050'
+        quantity: 1
+      couponId: fs-nugget-1

@@ -1,0 +1,22 @@
+taskId: mid-01-185
+version: 2
+capability: mid/01
+env:
+  scene: mcd-mid-01-dg
+  account: mcd-mid-01-dg-account-1
+  clock: 2025-11-22 21:10
+  seed: 0
+script:
+  prompt: 在麦当劳东莞松山湖万象汇餐厅买1份双层吉士汉堡送到我保存的收货地址，备注“放前台”，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051DG0000000000000101
+      products:
+      - productCode: '901120'
+        quantity: 1
+      couponIds: []
+    delivery:
+      store: '1421093'
+      remark: 放前台

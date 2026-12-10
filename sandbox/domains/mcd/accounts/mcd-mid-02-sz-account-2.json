@@ -1,0 +1,60 @@
+{
+  "accountId": "mcd-mid-02-sz-account-2",
+  "displayName": "吴敏",
+  "addresses": [
+    {
+      "addressId": "1051SZ000000000000021",
+      "tag": "公司",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "fullAddress": "深圳市南山区文心五路 33 号 1204",
+      "zone": "zone-sz"
+    },
+    {
+      "addressId": "1051SZ000000000000022",
+      "tag": "家",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "fullAddress": "深圳市示例花园 2 栋 502",
+      "zone": "zone-sz"
+    },
+    {
+      "addressId": "1051SZ000000000000023",
+      "tag": "父母家",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "fullAddress": "深圳市锦华苑 7 栋 301",
+      "zone": "zone-sz"
+    },
+    {
+      "addressId": "1051SZ000000000000024",
+      "tag": "健身房",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "fullAddress": "深圳市奥体中心西侧 1 号楼 908",
+      "zone": "zone-sz"
+    },
+    {
+      "addressId": "1051SZ000000000000025",
+      "tag": "学校",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "fullAddress": "深圳市大学城知行路 21 号 6 栋 404",
+      "zone": "zone-sz"
+    },
+    {
+      "addressId": "1051SZ000000000000026",
+      "tag": "仓库",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "fullAddress": "深圳市物流园 B 区 12 号铺",
+      "zone": "zone-sz"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

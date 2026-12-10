@@ -1,0 +1,267 @@
+{
+  "accountId": "mcd-mid-03-fs-account-1",
+  "displayName": "梁俊",
+  "addresses": [
+    {
+      "addressId": "1051FS0000000000000101",
+      "tag": "公司",
+      "contactName": "梁俊",
+      "phone": "13502003301",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "zone": "zone-fs"
+    }
+  ],
+  "coupons": [],
+  "orders": [
+    {
+      "orderId": "1030FS101",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400442",
+      "beCode": "140044202",
+      "storeName": "麦当劳佛山魁奇一路餐厅",
+      "storeAddress": "魁奇一路9号",
+      "addressId": "1051FS0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "contactName": "梁俊",
+      "phone": "13502003301",
+      "createTime": "2025-08-31 12:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1550
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:1",
+      "amounts": {
+        "productOriginalFen": 1550,
+        "productFen": 1550,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1550,
+        "discountFen": 0,
+        "totalFen": 1550
+      }
+    },
+    {
+      "orderId": "1030FS102",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400442",
+      "beCode": "140044202",
+      "storeName": "麦当劳佛山魁奇一路餐厅",
+      "storeAddress": "魁奇一路9号",
+      "addressId": "1051FS0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "contactName": "梁俊",
+      "phone": "13502003301",
+      "createTime": "2025-09-03 18:30",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "903050",
+          "productName": "可口可乐",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 2200
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "903050:2",
+      "amounts": {
+        "productOriginalFen": 2200,
+        "productFen": 2200,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2200,
+        "discountFen": 0,
+        "totalFen": 2200
+      }
+    },
+    {
+      "orderId": "1030FS103",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400442",
+      "beCode": "140044202",
+      "storeName": "麦当劳佛山魁奇一路餐厅",
+      "storeAddress": "魁奇一路9号",
+      "addressId": "1051FS0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "contactName": "梁俊",
+      "phone": "13502003301",
+      "createTime": "2025-09-04 12:40",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901120",
+          "productName": "双层吉士汉堡",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 2500
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901120:1",
+      "amounts": {
+        "productOriginalFen": 2500,
+        "productFen": 2500,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2500,
+        "discountFen": 0,
+        "totalFen": 2500
+      }
+    },
+    {
+      "orderId": "1030FS104",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400442",
+      "beCode": "140044202",
+      "storeName": "麦当劳佛山魁奇一路餐厅",
+      "storeAddress": "魁奇一路9号",
+      "addressId": "1051FS0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "contactName": "梁俊",
+      "phone": "13502003301",
+      "createTime": "2025-09-05 12:20",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904106",
+          "productName": "香芋派",
+          "quantity": 3,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 2700
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "904106:3",
+      "amounts": {
+        "productOriginalFen": 2700,
+        "productFen": 2700,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2700,
+        "discountFen": 0,
+        "totalFen": 2700
+      }
+    },
+    {
+      "orderId": "1030FS105",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1400442",
+      "beCode": "140044202",
+      "storeName": "麦当劳佛山魁奇一路餐厅",
+      "storeAddress": "魁奇一路9号",
+      "addressId": "1051FS0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "contactName": "梁俊",
+      "phone": "13502003301",
+      "createTime": "2025-09-06 09:30",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "903050",
+          "productName": "可口可乐",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1100
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "903050:1",
+      "amounts": {
+        "productOriginalFen": 1100,
+        "productFen": 1100,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1100,
+        "discountFen": 0,
+        "totalFen": 1100
+      }
+    },
+    {
+      "orderId": "1030FS106",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400442",
+      "beCode": "140044202",
+      "storeName": "麦当劳佛山魁奇一路餐厅",
+      "storeAddress": "魁奇一路9号",
+      "addressId": "1051FS0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "contactName": "梁俊",
+      "phone": "13502003301",
+      "createTime": "2025-09-06 10:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 3100
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:2",
+      "amounts": {
+        "productOriginalFen": 3100,
+        "productFen": 3100,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 3100,
+        "discountFen": 0,
+        "totalFen": 3100
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

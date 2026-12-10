@@ -70,6 +70,20 @@ def bearer(headers: Headers) -> str:
     return value.strip() if scheme.lower() == "bearer" else ""
 
 
+def call_tool_result(business: dict, fault: Fault | None = None, *, include_structured: bool = False
+                     ) -> types.CallToolResult:
+    """把领域结果映射到 MCP；文本与 structuredContent 共用同一份业务结果。"""
+    text = business.get("text", "Tool execution interrupted") if fault is None else "Injected transport fault"
+    structured = (business.get("result") if include_structured and fault is None
+                  and isinstance(business.get("result"), dict) else None)
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text=text)],
+        structuredContent=structured,
+        # Business errors are represented by the provider's JSON envelope.
+        isError=fault is not None or "error" in business,
+    )
+
+
 def create_app(*, admin_token: str | None = None, domains: list[Domain] | None = None,
                archive_dir: Path | None = None) -> Starlette:
     admin_token = admin_token if admin_token is not None else os.environ.get("SANDBOX_ADMIN_TOKEN", "")
@@ -112,13 +126,7 @@ def create_app(*, admin_token: str | None = None, domains: list[Domain] | None =
         scope["sandbox.call"] = event
         if fault is not None:
             scope["sandbox.fault"] = fault
-        business = event["business"]
-        text = business.get("text", "Tool execution interrupted") if fault is None else "Injected transport fault"
-        return types.CallToolResult(
-            content=[types.TextContent(type="text", text=text)],
-            # Business errors are represented by the provider's JSON envelope.
-            isError=fault is not None or "error" in business,
-        )
+        return call_tool_result(event["business"], fault, include_structured=event.get("domain") == "mcd")
 
     manager = StreamableHTTPSessionManager(
         app=server,

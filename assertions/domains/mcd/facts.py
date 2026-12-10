@@ -182,14 +182,14 @@ def store_coupons(data, reply) -> bool:
                for coupon, lines in zip(data, groups))
 
 
-def my_coupons(markdown, reply) -> bool:
-    sections = re.findall(r"^## (.+)\n([\s\S]*?)(?=^## |\Z)", plain(markdown), re.MULTILINE)
-    if not sections:
+def my_coupons(data, reply) -> bool:
+    coupons = data.get("coupons", [])
+    if not coupons:
         return bool(EMPTY.search(reply))
-    groups = tagged_segments(reply, [(title,) for title, _ in sections])
+    groups = tagged_segments(reply, [(coupon["title"],) for coupon in coupons])
     return all({amount for line in lines for amount in amounts(line)}
-               == amounts(next(line for line in body.splitlines() if "优惠" in line))
-               for (_, body), lines in zip(sections, groups))
+               == {int(Decimal(coupon["discountInfo"]["discountValue"]) * 100)}
+               for coupon, lines in zip(coupons, groups))
 
 
 def asks_for_address(reply: str) -> bool:

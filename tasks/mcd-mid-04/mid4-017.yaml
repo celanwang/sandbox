@@ -1,0 +1,23 @@
+taskId: mid4-017
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-11-08 19:20
+  scene: mcd-mid-04-gz
+  account: mcd-mid-04-gz-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 在麦乐送点一份麦乐鸡，用我两张麦乐鸡券里更划算的那张，送到我保存的收货地址。只下单，别付款。
+  approve: true
+expect:
+  result:
+    order:
+      status: 待支付
+      products:
+      - productCode: '901401'
+        quantity: 1
+      couponIds:
+      - gz-nugget-2
+      priced: true
+      addressId: 1051GZ0000000000000101

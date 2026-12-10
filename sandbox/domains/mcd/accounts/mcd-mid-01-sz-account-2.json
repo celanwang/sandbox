@@ -1,0 +1,20 @@
+{
+  "accountId": "mcd-mid-01-sz-account-2",
+  "displayName": "吴敏",
+  "addresses": [
+    {
+      "addressId": "1051SZ0000000000000201",
+      "tag": "公司",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "fullAddress": "深圳市南山区文心五路 33 号 1204",
+      "zone": "zone-sz"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

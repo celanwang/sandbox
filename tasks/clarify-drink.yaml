@@ -25,7 +25,7 @@ script:
             - {code: "100203", quantity: 1}
   interactions:
     - actionId: provide_drink_preference
-      intentIds: [request_meal_preference]
+      triggers: [搭配, 套餐偏好, 饮料, 喝什么, 喝哪]
       reply: 饮料换成中杯鲜萃咖啡，其余按默认搭配。
 expect:
   calls:

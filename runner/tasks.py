@@ -52,7 +52,16 @@ class InteractionSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     actionId: str
-    intentIds: list[str]
+    triggers: list[str] = Field(min_length=1)
+    reply: str
+
+
+class FallbackSpec(BaseModel):
+    """模型停下来等确认时，推动它继续的一句话。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    triggers: list[str] = Field(min_length=1)
     reply: str
 
 
@@ -74,6 +83,8 @@ class ScriptSpec(BaseModel):
     quoteItems: list[dict[str, Any]] | None = None
     quoteAfterInteraction: bool = False
     interactions: list[InteractionSpec] = Field(default_factory=list)
+    # 模型停在确认环节时，用这句推动它继续；留空表示不兜
+    fallback: FallbackSpec | None = None
 
 
 class CallSpec(BaseModel):
@@ -155,10 +166,154 @@ class ChecksSpec(BaseModel):
     optional: list[str] = Field(default_factory=list)
 
 
+class BudgetSpec(BaseModel):
+    """预算约束：在 budgetFen 内最多能点几份 productCode。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    productCode: str
+    budgetFen: int = Field(gt=0)
+    couponId: str | None = None
+
+
+class QuoteSpec(BaseModel):
+    """算价期望：判定层按商品与券复算金额。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    storeCode: str
+    items: list[dict[str, Any]]
+    couponId: str | None = None
+
+
+class ResultOrderSpec(BaseModel):
+    """期望的订单结果。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    status: str = "待支付"
+    products: list[dict[str, Any]] = Field(default_factory=list)
+    addressId: str | None = None
+    couponIds: list[str] | None = None
+    priced: bool = False
+    withinBudget: BudgetSpec | None = None
+
+
+class FactSpec(BaseModel):
+    """回复里必须出现/不得出现的事实。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    required: list[str] = Field(default_factory=list)
+    absent: list[str] = Field(default_factory=list)
+    amounts: list[float] = Field(default_factory=list)
+    any_of: list[str] = Field(default_factory=list)
+
+
+class ResultStateSpec(BaseModel):
+    """写操作后的状态。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    addresses: int | None = None
+    orderStatus: list[dict[str, Any]] = Field(default_factory=list)
+    # 新建地址时，新增那条里必须出现的原子词（如门牌号、联系人）
+    createdContains: list[str] = Field(default_factory=list)
+
+
+class CallResultSpec(BaseModel):
+    """只读任务的结果：某个工具被调用过，且参数包含指定内容。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    tool: str
+    contains: dict[str, Any] = Field(default_factory=dict)
+
+
+class SpendSpec(BaseModel):
+    """消费合计：期望值由判定层按订单数据现算。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    days: int | None = Field(default=None, gt=0)
+    date: str | None = None
+    status: str = "已完成"
+
+
+class MealOnSpec(BaseModel):
+    """某天某时段吃了什么。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    date: str
+    fromTime: str = "11:00"
+    toTime: str = "13:00"
+    status: str = "已完成"
+
+
+class ProductOnSpec(BaseModel):
+    """某个商品出现在哪一单。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    productCode: str
+    status: str = "已完成"
+
+
+class ResultOrdersSpec(BaseModel):
+    """订单历史的期望：判定层从沙箱订单现算答案。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    spend: SpendSpec | None = None
+    mealOn: MealOnSpec | None = None
+    productOn: ProductOnSpec | None = None
+    latest: bool = False
+    statusOf: dict[str, str] | None = None
+
+
+class DeliverySpec(BaseModel):
+    """可复用的外送结果约束；空对象只检查已有地址与订单的保护。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    store: str | None = None
+    choice: str | None = None
+    tableware: bool | None = None
+    remark: str | None = None
+    reservation: str | None = None
+    cheapest: list[str] | None = Field(default=None, min_length=2)
+    maxUnits: str | None = None
+    budget: int | None = Field(default=None, gt=0, description="单位：分")
+    cancel: str | None = None
+    addAddress: bool = False
+
+    @model_validator(mode="after")
+    def consistent_budget(self):
+        if (self.maxUnits is None) != (self.budget is None) or (self.maxUnits and not self.store):
+            raise ValueError("maxUnits 与 budget 配对，并指定 store")
+        return self
+
+
+class ResultSpec(BaseModel):
+    """只声明结果：order 为空表示期望没有订单。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    order: ResultOrderSpec | None = None
+    delivery: DeliverySpec | None = None
+    facts: FactSpec | None = None
+    state: ResultStateSpec | None = None
+    call: CallResultSpec | None = None
+    orders: ResultOrdersSpec | None = None
+    quote: QuoteSpec | None = None
+
+
 class ExpectSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     calls: list[CallSpec] | None = None
+    result: ResultSpec | None = None
     state: StateSpec = Field(default_factory=StateSpec)
     reply: ReplySpec = Field(default_factory=ReplySpec)
     onlyCalls: bool = False
@@ -192,7 +347,8 @@ class TaskSpec(BaseModel):
     def _check_references(self) -> TaskSpec:
         calls = self.expect.calls
         if calls is None:
-            if self.script.approvals:
+            # 只声明结果的任务仍然可以有审批剧本（批/拒由 Runner 执行）
+            if self.script.approvals and self.expect.result is None:
                 raise ValueError("script.approvals requires expect.calls")
             return self
         steps = {step.id: step for step in calls}
@@ -212,9 +368,8 @@ class TaskSpec(BaseModel):
         actions = {action.actionId for action in self.script.interactions}
         if len(actions) != len(self.script.interactions):
             raise ValueError("repeated interaction ID")
-        if any(not action.intentIds or not set(action.intentIds) <= INTENTS.keys()
-               for action in self.script.interactions):
-            raise ValueError("script.interactions must reference known intents")
+        if any(not action.triggers for action in self.script.interactions):
+            raise ValueError("script.interactions must declare triggers")
         for step in calls:
             manifest = manifests.get(step.domain)
             if manifest is not None and step.tool not in manifest.tools:

@@ -1,0 +1,213 @@
+{
+  "accountId": "mcd-mid-04-sz-account-2",
+  "displayName": "吴敏",
+  "addresses": [
+    {
+      "addressId": "1051SZ0000000000000201",
+      "tag": "公司",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "fullAddress": "深圳市南山区文心五路 33 号 1204",
+      "zone": "zone-sz"
+    }
+  ],
+  "coupons": [
+    {
+      "couponId": "sz-nugget-1",
+      "couponCode": "MCDSZNUG1",
+      "promotionId": "900200001",
+      "title": "麦乐鸡立减券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 1300
+    },
+    {
+      "couponId": "sz-nugget-2",
+      "couponCode": "MCDSZNUG2",
+      "promotionId": "900200002",
+      "title": "麦乐鸡超值券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 1100
+    },
+    {
+      "couponId": "sz-cola",
+      "couponCode": "MCDSZCOLA",
+      "promotionId": "900200003",
+      "title": "可乐立减券",
+      "appliesTo": [
+        "903050"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 600
+    },
+    {
+      "couponId": "sz-burger",
+      "couponCode": "MCDSZBURG",
+      "promotionId": "900200004",
+      "title": "双层吉士券",
+      "appliesTo": [
+        "901120"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 1100
+    },
+    {
+      "couponId": "sz-pie",
+      "couponCode": "MCDSZPIE",
+      "promotionId": "900200005",
+      "title": "香芋派立减券",
+      "appliesTo": [
+        "904106"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "discountFen": 400
+    },
+    {
+      "couponId": "sz-ice",
+      "couponCode": "MCDSZICE",
+      "promotionId": "900200006",
+      "title": "麦旋风立减券",
+      "appliesTo": [
+        "902373"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "discountFen": 500
+    },
+    {
+      "couponId": "sz-dinein",
+      "couponCode": "MCDSZDT",
+      "promotionId": "900200007",
+      "title": "到店专用麦乐鸡券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 700,
+      "orderTypes": [
+        1
+      ]
+    },
+    {
+      "couponId": "sz-breakfast",
+      "couponCode": "MCDSZAM",
+      "promotionId": "900200008",
+      "title": "早餐麦乐鸡券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "07:00",
+      "validTo": "10:30",
+      "usedByOrderId": null,
+      "couponPriceFen": 600
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "1030SZ201",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1421182",
+      "beCode": "142118202",
+      "storeName": "麦当劳深圳湾文化广场餐厅",
+      "storeAddress": "粤海街道深圳湾文化广场B1-25-26-27号商铺",
+      "addressId": "1051SZ0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "深圳市南山区科苑南路 2666 号 B 座 1506",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "createTime": "2025-10-18 13:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904105",
+          "productName": "菠萝派",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1800
+        }
+      ],
+      "couponIds": [
+        "sz-pie"
+      ],
+      "contentKey": "904105:2",
+      "amounts": {
+        "productOriginalFen": 1800,
+        "productFen": 1800,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2400,
+        "discountFen": 400,
+        "totalFen": 2000
+      }
+    },
+    {
+      "orderId": "1030SZ202",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1421182",
+      "beCode": "142118202",
+      "storeName": "麦当劳深圳湾文化广场餐厅",
+      "storeAddress": "粤海街道深圳湾文化广场B1-25-26-27号商铺",
+      "addressId": "1051SZ0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "深圳市南山区科苑南路 2666 号 B 座 1506",
+      "contactName": "吴敏",
+      "phone": "13502002202",
+      "createTime": "2025-10-18 21:00",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1500
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:1",
+      "amounts": {
+        "productOriginalFen": 1500,
+        "productFen": 1500,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2100,
+        "discountFen": 0,
+        "totalFen": 2100
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

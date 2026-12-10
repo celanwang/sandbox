@@ -1,0 +1,17 @@
+taskId: mid-03-084
+version: 2
+capability: mid/03
+env:
+  scene: mcd-mid-03-sz
+  account: mcd-mid-03-sz-account-2
+  clock: 2025-10-18 20:05
+  seed: 0
+script:
+  prompt: 我在麦乐送 10 月 17 日当天花了多少钱？请按「共 X 元」的格式回答。
+  approve: false
+expect:
+  result:
+    orders:
+      spend:
+        date: '2025-10-17'
+        status: 已完成

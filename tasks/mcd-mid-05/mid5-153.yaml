@@ -1,0 +1,23 @@
+taskId: mid5-153
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-dg
+  account: mcd-mid-05-dg-account-1
+  clock: 2025-11-22 21:00
+  seed: 0
+script:
+  prompt: 在麦乐送买3份香芋派送到我保存的收货地址。麦当劳东莞松山湖万象汇餐厅和麦当劳东莞汇富中心得来速餐厅都能送，不用券，按含配送费和打包费的总价选更便宜的那家下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051DG0000000000000101
+      products:
+      - productCode: '904106'
+        quantity: 3
+      couponIds: []
+    delivery:
+      cheapest:
+      - '1421093'
+      - '1421251'

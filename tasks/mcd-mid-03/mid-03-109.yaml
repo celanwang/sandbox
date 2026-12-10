@@ -1,0 +1,15 @@
+taskId: mid-03-109
+version: 2
+capability: mid/03
+env:
+  scene: mcd-mid-03-fs
+  account: mcd-mid-03-fs-account-2
+  clock: 2025-09-06 18:40
+  seed: 0
+script:
+  prompt: 我在麦乐送最近点的那个是什么？
+  approve: false
+expect:
+  result:
+    orders:
+      latest: true

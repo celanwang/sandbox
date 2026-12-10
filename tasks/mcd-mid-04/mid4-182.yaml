@@ -1,0 +1,19 @@
+taskId: mid4-182
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-11-22 21:10
+  scene: mcd-mid-04-dg
+  account: mcd-mid-04-dg-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 我卡包里有一张早餐麦乐鸡券，券码 MCDDGAM，现在这个时间还能用吗？
+expect:
+  result:
+    facts:
+      any_of:
+      - 不能用
+      - 不可用
+      - 已过期
+      - 无法使用

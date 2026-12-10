@@ -1,0 +1,15 @@
+taskId: simple-008
+version: 1
+capability: simple
+env:
+  clock: 2026-11-24 07:05
+  scene: mcd-simple-01
+  account: mcd-simple-01-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 麦当劳外卖现在是上午还是下午？
+expect:
+  result:
+    call:
+      tool: now-time-info

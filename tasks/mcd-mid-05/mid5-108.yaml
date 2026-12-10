@@ -1,0 +1,23 @@
+taskId: mid5-108
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-fs
+  account: mcd-mid-05-fs-account-1
+  clock: 2025-09-06 21:00
+  seed: 0
+script:
+  prompt: 在麦乐送买2份香芋派送到我保存的收货地址。麦当劳佛山大道得来速餐厅和麦当劳佛山禅城石湾雾岗路餐厅都能送，不用券，按含配送费和打包费的总价选更便宜的那家下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051FS0000000000000101
+      products:
+      - productCode: '904106'
+        quantity: 2
+      couponIds: []
+    delivery:
+      cheapest:
+      - '1400352'
+      - '1401042'

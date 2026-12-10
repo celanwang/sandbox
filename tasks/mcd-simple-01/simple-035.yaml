@@ -1,0 +1,17 @@
+taskId: simple-035
+version: 1
+capability: simple
+env:
+  clock: 2026-11-24 12:00
+  scene: mcd-simple-01
+  account: mcd-simple-01-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 麦当劳外卖麦乐鸡5块是几个？
+expect:
+  result:
+    call:
+      tool: query-meal-detail
+      contains:
+        code: '901401'

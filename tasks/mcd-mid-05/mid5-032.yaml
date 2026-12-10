@@ -1,0 +1,22 @@
+taskId: mid5-032
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-gz
+  account: mcd-mid-05-gz-account-1
+  clock: 2025-11-08 21:00
+  seed: 0
+script:
+  prompt: 在麦当劳广州塔餐厅买1份香芋派送到我保存的收货地址，需要餐具，不用券，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051GZ0000000000000101
+      products:
+      - productCode: '904106'
+        quantity: 1
+      couponIds: []
+    delivery:
+      store: '1400335'
+      tableware: true

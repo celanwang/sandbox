@@ -1,0 +1,185 @@
+{
+  "accountId": "mcd-mid-03-account-4",
+  "displayName": "赵强",
+  "addresses": [
+    {
+      "addressId": "1051000000000000000000001",
+      "tag": "地址1",
+      "contactName": "赵强",
+      "phone": "13627415683",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "zone": "zone-a"
+    }
+  ],
+  "coupons": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {},
+  "orders": [
+    {
+      "orderId": "10300000000000000000000301",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "赵强",
+      "phone": "13627415683",
+      "createTime": "2025-11-03 12:20",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 3200
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:2",
+      "amounts": {
+        "productOriginalFen": 3200,
+        "productFen": 3200,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 3800,
+        "discountFen": 0,
+        "totalFen": 3800
+      }
+    },
+    {
+      "orderId": "10300000000000000000000302",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "赵强",
+      "phone": "13627415683",
+      "createTime": "2025-11-06 12:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "903050",
+          "productName": "可口可乐",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1150
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "903050:1",
+      "amounts": {
+        "productOriginalFen": 1150,
+        "productFen": 1150,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1750,
+        "discountFen": 0,
+        "totalFen": 1750
+      }
+    },
+    {
+      "orderId": "10300000000000000000000303",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "赵强",
+      "phone": "13627415683",
+      "createTime": "2025-11-07 18:30",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904106",
+          "productName": "香芋派",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 950
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "904106:1",
+      "amounts": {
+        "productOriginalFen": 950,
+        "productFen": 950,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1550,
+        "discountFen": 0,
+        "totalFen": 1550
+      }
+    },
+    {
+      "orderId": "10300000000000000000000304",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "赵强",
+      "phone": "13627415683",
+      "createTime": "2025-11-08 12:05",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "906102",
+          "productName": "苹果片",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 750
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "906102:1",
+      "amounts": {
+        "productOriginalFen": 750,
+        "productFen": 750,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1350,
+        "discountFen": 0,
+        "totalFen": 1350
+      }
+    }
+  ]
+}

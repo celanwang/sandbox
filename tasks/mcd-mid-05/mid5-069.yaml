@@ -1,0 +1,24 @@
+taskId: mid5-069
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-sz
+  account: mcd-mid-05-sz-account-1
+  clock: 2025-10-18 21:00
+  seed: 0
+script:
+  prompt: 在麦乐送买1份麦乐鸡5块送到我保存的收货地址。三家门店都能送，不用券，按含费总价选最便宜的那家下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051SZ0000000000000101
+      products:
+      - productCode: '901401'
+        quantity: 1
+      couponIds: []
+    delivery:
+      cheapest:
+      - '1421182'
+      - '1420920'
+      - '1420535'

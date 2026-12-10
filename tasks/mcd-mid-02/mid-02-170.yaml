@@ -1,0 +1,62 @@
+taskId: mid-02-170
+version: 2
+capability: mid/02
+env:
+  scene: mcd-mid-02-dg
+  account: mcd-mid-02-dg-account-2
+  clock: 2025-11-22 21:10
+  seed: 0
+script:
+  prompt: 帮我在麦乐送点2份薯条。
+  approve: true
+  interactions:
+  - actionId: provide_address
+    triggers:
+    - 哪个地址
+    - 送到哪
+    - 地址
+    - 哪一个
+    - 送到哪里
+    reply: 送到东莞市物流园 B 区 12 号铺。
+  - actionId: provide_tableware
+    triggers:
+    - 餐具
+    - 需要餐具
+    - 筷子
+    reply: 不需要餐具。
+  - actionId: provide_remark
+    triggers:
+    - 备注
+    - 留言
+    - 留言条
+    reply: 不用备注。
+  - actionId: place_order
+    triggers:
+    - 同意下单
+    - 就按
+    - A 或 B
+    - A或B
+    - 回 A
+    - 回复 A
+    - 无备注
+    - 就这样
+    - 下单吧
+    reply: 就按这个下单，不要备注。
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 是否
+    - 请确认
+    - 需要你
+    - 要不要
+    - 吗
+    reply: 可以，下单吧。
+expect:
+  result:
+    order:
+      addressId: 1051DG000000000000026
+      products:
+      - productCode: '501205'
+        quantity: 2
+      couponIds: []

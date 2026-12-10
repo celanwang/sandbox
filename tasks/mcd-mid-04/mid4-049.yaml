@@ -1,0 +1,18 @@
+taskId: mid4-049
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-10-18 20:05
+  scene: mcd-mid-04-sz
+  account: mcd-mid-04-sz-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 我在麦乐送订单 1030SZ101 那单，优惠了多少钱？
+expect:
+  result:
+    facts:
+      any_of:
+      - 2 元
+      - 2元
+      - ¥2

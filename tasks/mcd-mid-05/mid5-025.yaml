@@ -1,0 +1,22 @@
+taskId: mid5-025
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-gz
+  account: mcd-mid-05-gz-account-1
+  clock: 2025-11-08 21:00
+  seed: 0
+script:
+  prompt: 在麦当劳广州艺苑路创意园餐厅买1份麦乐鸡5块送到我保存的收货地址，不用券，备注“无接触配送”，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051GZ0000000000000101
+      products:
+      - productCode: '901401'
+        quantity: 1
+      couponIds: []
+    delivery:
+      store: '1400856'
+      remark: 无接触配送

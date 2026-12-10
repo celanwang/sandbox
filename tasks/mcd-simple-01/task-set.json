@@ -1,0 +1,10 @@
+{
+  "taskSetId": "mcd-simple-01",
+  "count": 91,
+  "accounts": [
+    "mcd-simple-01-account-1",
+    "mcd-simple-01-account-2",
+    "mcd-simple-01-account-3",
+    "mcd-simple-01-account-4"
+  ]
+}

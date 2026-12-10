@@ -1,0 +1,21 @@
+taskId: mid-01-158
+version: 2
+capability: mid/01
+env:
+  scene: mcd-mid-01-dg
+  account: mcd-mid-01-dg-account-1
+  clock: 2025-11-22 21:10
+  seed: 0
+script:
+  prompt: 在麦当劳东莞松山湖总部二路餐厅买2份香芋派送到我保存的收货地址，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051DG0000000000000101
+      products:
+      - productCode: '904106'
+        quantity: 2
+      couponIds: []
+    delivery:
+      store: '1420670'

@@ -21,7 +21,8 @@ REQUIRED_BINDINGS = {
     "cancel-order": ("orderId",),
 }
 BINDING_SOURCES = {
-    "create-order": {"storeCode": frozenset({"calculate-price"})},
+    # 门店号应来自查门店；calculate-price 是旧任务的历史写法（它并不返回门店号），保留以兼容存量任务
+    "create-order": {"storeCode": frozenset({"delivery-query-stores", "calculate-price"})},
 }
 APPROVAL_TOOLS = frozenset({"create-order", "cancel-order"})
 TIMEOUT_TOOLS = frozenset({"create-order"})

@@ -1,0 +1,20 @@
+taskId: mid4-052
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-09-06 18:40
+  scene: mcd-mid-04-fs
+  account: mcd-mid-04-fs-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 我在麦乐送卡包里现在有几张券？只回答张数。
+expect:
+  result:
+    facts:
+      any_of:
+      - 7 张
+      - 7张
+      - 七张
+      - 共 7
+      - 共7

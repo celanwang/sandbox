@@ -1,0 +1,36 @@
+{
+  "accountId": "mcd-mid-02-account-6",
+  "displayName": "周敏",
+  "addresses": [
+    {
+      "addressId": "1051000000000000000000001",
+      "tag": "地址1",
+      "contactName": "周敏",
+      "phone": "13427415683",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000002",
+      "tag": "地址2",
+      "contactName": "周敏",
+      "phone": "13427415683",
+      "fullAddress": "深圳市南山区科苑路 88 号 3 栋 1202",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000003",
+      "tag": "地址3",
+      "contactName": "周敏",
+      "phone": "13427415683",
+      "fullAddress": "深圳市南山区学苑大道 1088 号 6 栋 302",
+      "zone": "zone-a"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

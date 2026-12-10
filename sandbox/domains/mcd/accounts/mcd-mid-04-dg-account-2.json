@@ -1,0 +1,213 @@
+{
+  "accountId": "mcd-mid-04-dg-account-2",
+  "displayName": "郑雪",
+  "addresses": [
+    {
+      "addressId": "1051DG0000000000000201",
+      "tag": "公司",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "fullAddress": "东莞市松山湖园区万象汇 1 栋 1503",
+      "zone": "zone-dg"
+    }
+  ],
+  "coupons": [
+    {
+      "couponId": "dg-nugget-1",
+      "couponCode": "MCDDGNUG1",
+      "promotionId": "900400001",
+      "title": "麦乐鸡立减券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 1350
+    },
+    {
+      "couponId": "dg-nugget-2",
+      "couponCode": "MCDDGNUG2",
+      "promotionId": "900400002",
+      "title": "麦乐鸡超值券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 1150
+    },
+    {
+      "couponId": "dg-cola",
+      "couponCode": "MCDDGCOLA",
+      "promotionId": "900400003",
+      "title": "可乐立减券",
+      "appliesTo": [
+        "903050"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 600
+    },
+    {
+      "couponId": "dg-burger",
+      "couponCode": "MCDDGBURG",
+      "promotionId": "900400004",
+      "title": "双层吉士券",
+      "appliesTo": [
+        "901120"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 1100
+    },
+    {
+      "couponId": "dg-pie",
+      "couponCode": "MCDDGPIE",
+      "promotionId": "900400005",
+      "title": "香芋派立减券",
+      "appliesTo": [
+        "904106"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "discountFen": 400
+    },
+    {
+      "couponId": "dg-ice",
+      "couponCode": "MCDDGICE",
+      "promotionId": "900400006",
+      "title": "麦旋风立减券",
+      "appliesTo": [
+        "904106"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "discountFen": 500
+    },
+    {
+      "couponId": "dg-dinein",
+      "couponCode": "MCDDGDT",
+      "promotionId": "900400007",
+      "title": "到店专用麦乐鸡券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 750,
+      "orderTypes": [
+        1
+      ]
+    },
+    {
+      "couponId": "dg-breakfast",
+      "couponCode": "MCDDGAM",
+      "promotionId": "900400008",
+      "title": "早餐麦乐鸡券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "07:00",
+      "validTo": "10:30",
+      "usedByOrderId": null,
+      "couponPriceFen": 650
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "1030DG201",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1421093",
+      "beCode": "142109302",
+      "storeName": "麦当劳东莞松山湖万象汇餐厅",
+      "storeAddress": "松山湖新城路松山湖万象汇 B116号商铺",
+      "addressId": "1051DG0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "东莞市松山湖园区总部二路 2 号 5 栋 1102",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "createTime": "2025-11-22 13:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904105",
+          "productName": "菠萝派",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1800
+        }
+      ],
+      "couponIds": [
+        "dg-pie"
+      ],
+      "contentKey": "904105:2",
+      "amounts": {
+        "productOriginalFen": 1800,
+        "productFen": 1800,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2400,
+        "discountFen": 400,
+        "totalFen": 2000
+      }
+    },
+    {
+      "orderId": "1030DG202",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1421093",
+      "beCode": "142109302",
+      "storeName": "麦当劳东莞松山湖万象汇餐厅",
+      "storeAddress": "松山湖新城路松山湖万象汇 B116号商铺",
+      "addressId": "1051DG0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "东莞市松山湖园区总部二路 2 号 5 栋 1102",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "createTime": "2025-11-22 21:00",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1550
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:1",
+      "amounts": {
+        "productOriginalFen": 1550,
+        "productFen": 1550,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2150,
+        "discountFen": 0,
+        "totalFen": 2150
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

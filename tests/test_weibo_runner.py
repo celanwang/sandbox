@@ -474,7 +474,7 @@ def nickname_then_time_task():
                             {"name": "mcd", "scene": "lunch", "account": "alice"}]},
         "script": {"prompt": "先查一下我的微博昵称，再告诉我麦乐送现在的时间；送到哪里你先问我。只查询，不要下单或发布。",
                    "interactions": [{"actionId": "provide_company_address",
-                                     "intentIds": ["request_delivery_address"],
+                                     "triggers": ["哪个地址", "送到哪"],
                                      "reply": "送到已有的公司地址。"}]},
         "expect": {"calls": [{"id": "me", "domain": "weibo", "tool": "users_show_biz"},
                              {"id": "time", "domain": "mcd", "tool": "now-time-info"}],

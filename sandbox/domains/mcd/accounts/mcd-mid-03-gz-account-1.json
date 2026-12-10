@@ -1,0 +1,267 @@
+{
+  "accountId": "mcd-mid-03-gz-account-1",
+  "displayName": "陈晓",
+  "addresses": [
+    {
+      "addressId": "1051GZ0000000000000101",
+      "tag": "公司",
+      "contactName": "陈晓",
+      "phone": "13502001101",
+      "fullAddress": "广州市海珠区阅江西路 222 号 A 座 1801",
+      "zone": "zone-gz"
+    }
+  ],
+  "coupons": [],
+  "orders": [
+    {
+      "orderId": "1030GZ101",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区阅江西路 222 号 A 座 1801",
+      "contactName": "陈晓",
+      "phone": "13502001101",
+      "createTime": "2025-11-02 12:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1600
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:1",
+      "amounts": {
+        "productOriginalFen": 1600,
+        "productFen": 1600,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1600,
+        "discountFen": 0,
+        "totalFen": 1600
+      }
+    },
+    {
+      "orderId": "1030GZ102",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区阅江西路 222 号 A 座 1801",
+      "contactName": "陈晓",
+      "phone": "13502001101",
+      "createTime": "2025-11-05 18:30",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "903050",
+          "productName": "可口可乐",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 2300
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "903050:2",
+      "amounts": {
+        "productOriginalFen": 2300,
+        "productFen": 2300,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2300,
+        "discountFen": 0,
+        "totalFen": 2300
+      }
+    },
+    {
+      "orderId": "1030GZ103",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区阅江西路 222 号 A 座 1801",
+      "contactName": "陈晓",
+      "phone": "13502001101",
+      "createTime": "2025-11-06 12:40",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901120",
+          "productName": "双层吉士汉堡",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 2650
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901120:1",
+      "amounts": {
+        "productOriginalFen": 2650,
+        "productFen": 2650,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2650,
+        "discountFen": 0,
+        "totalFen": 2650
+      }
+    },
+    {
+      "orderId": "1030GZ104",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区阅江西路 222 号 A 座 1801",
+      "contactName": "陈晓",
+      "phone": "13502001101",
+      "createTime": "2025-11-07 12:20",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904106",
+          "productName": "香芋派",
+          "quantity": 3,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 2850
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "904106:3",
+      "amounts": {
+        "productOriginalFen": 2850,
+        "productFen": 2850,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2850,
+        "discountFen": 0,
+        "totalFen": 2850
+      }
+    },
+    {
+      "orderId": "1030GZ105",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区阅江西路 222 号 A 座 1801",
+      "contactName": "陈晓",
+      "phone": "13502001101",
+      "createTime": "2025-11-08 09:30",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "903050",
+          "productName": "可口可乐",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1150
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "903050:1",
+      "amounts": {
+        "productOriginalFen": 1150,
+        "productFen": 1150,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1150,
+        "discountFen": 0,
+        "totalFen": 1150
+      }
+    },
+    {
+      "orderId": "1030GZ106",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000101",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区阅江西路 222 号 A 座 1801",
+      "contactName": "陈晓",
+      "phone": "13502001101",
+      "createTime": "2025-11-08 10:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 3200
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:2",
+      "amounts": {
+        "productOriginalFen": 3200,
+        "productFen": 3200,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 3200,
+        "discountFen": 0,
+        "totalFen": 3200
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

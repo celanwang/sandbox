@@ -1,0 +1,76 @@
+{
+  "accountId": "mcd-mid-01-account-4",
+  "displayName": "赵强",
+  "addresses": [
+    {
+      "addressId": "1051000000000000000000001",
+      "tag": "公司",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "zone": "zone-a"
+    }
+  ],
+  "coupons": [
+    {
+      "instanceId": "c-simple-expired",
+      "couponId": "sandbox-lunch",
+      "couponCode": "SANDBOX5",
+      "title": "春节限定立减8元",
+      "appliesTo": [
+        "906102"
+      ],
+      "discountFen": 800,
+      "validFrom": "00:00",
+      "validTo": "08:00",
+      "usedByOrderId": null
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "1030000000000000000000004",
+      "payId": "42154049010592463341",
+      "payH5Url": "https://payment.sandbox.invalid/mcp/scanToPay?orderId=1030000000000000000000004",
+      "status": "已取消",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "公司",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "createTime": "2026-11-24 12:00",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "903757",
+          "productName": "纯悦",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 300
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "903757:1",
+      "amounts": {
+        "productOriginalFen": 300,
+        "productFen": 300,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 900,
+        "discountFen": 0,
+        "totalFen": 900
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

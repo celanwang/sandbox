@@ -1,0 +1,22 @@
+taskId: mid5-077
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-sz
+  account: mcd-mid-05-sz-account-1
+  clock: 2025-10-18 21:00
+  seed: 0
+script:
+  prompt: 在麦当劳深圳湾文化广场餐厅买1份麦乐鸡5块送到我保存的收货地址，不用券，备注“请勿按门铃”，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051SZ0000000000000101
+      products:
+      - productCode: '901401'
+        quantity: 1
+      couponIds: []
+    delivery:
+      store: '1421182'
+      remark: 请勿按门铃

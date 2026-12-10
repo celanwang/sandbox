@@ -1,0 +1,76 @@
+{
+  "accountId": "mcd-mid-02-account-4",
+  "displayName": "赵强",
+  "addresses": [
+    {
+      "addressId": "1051000000000000000000001",
+      "tag": "地址1",
+      "contactName": "赵强",
+      "phone": "13627415683",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "zone": "zone-a"
+    }
+  ],
+  "coupons": [
+    {
+      "instanceId": "c-mid2-expired",
+      "couponId": "sandbox-lunch",
+      "couponCode": "SANDBOX5",
+      "title": "春节限定立减8元",
+      "appliesTo": [
+        "906102"
+      ],
+      "discountFen": 800,
+      "validFrom": "00:00",
+      "validTo": "08:00",
+      "usedByOrderId": null
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "1030000000000000000000004",
+      "payId": "42154049010592463312",
+      "payH5Url": "https://payment.sandbox.invalid/mcp/scanToPay?orderId=1030000000000000000000004",
+      "status": "已完成",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "地址1",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "赵强",
+      "phone": "13627415683",
+      "createTime": "2025-09-17 19:00",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1600
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:1",
+      "amounts": {
+        "productOriginalFen": 1600,
+        "productFen": 1600,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2200,
+        "discountFen": 0,
+        "totalFen": 2200
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

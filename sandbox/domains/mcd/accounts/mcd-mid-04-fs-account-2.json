@@ -1,0 +1,213 @@
+{
+  "accountId": "mcd-mid-04-fs-account-2",
+  "displayName": "何静",
+  "addresses": [
+    {
+      "addressId": "1051FS0000000000000201",
+      "tag": "公司",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "fullAddress": "佛山市禅城区石湾镇街道雾岗路 8 号 601",
+      "zone": "zone-fs"
+    }
+  ],
+  "coupons": [
+    {
+      "couponId": "fs-nugget-1",
+      "couponCode": "MCDFSNUG1",
+      "promotionId": "900300001",
+      "title": "麦乐鸡立减券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 1350
+    },
+    {
+      "couponId": "fs-nugget-2",
+      "couponCode": "MCDFSNUG2",
+      "promotionId": "900300002",
+      "title": "麦乐鸡超值券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 1150
+    },
+    {
+      "couponId": "fs-cola",
+      "couponCode": "MCDFSCOLA",
+      "promotionId": "900300003",
+      "title": "可乐立减券",
+      "appliesTo": [
+        "903050"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 600
+    },
+    {
+      "couponId": "fs-burger",
+      "couponCode": "MCDFSBURG",
+      "promotionId": "900300004",
+      "title": "双层吉士券",
+      "appliesTo": [
+        "901120"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 1100
+    },
+    {
+      "couponId": "fs-pie",
+      "couponCode": "MCDFSPIE",
+      "promotionId": "900300005",
+      "title": "香芋派立减券",
+      "appliesTo": [
+        "904106"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "discountFen": 400
+    },
+    {
+      "couponId": "fs-ice",
+      "couponCode": "MCDFSICE",
+      "promotionId": "900300006",
+      "title": "麦旋风立减券",
+      "appliesTo": [
+        "902373"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "discountFen": 500
+    },
+    {
+      "couponId": "fs-dinein",
+      "couponCode": "MCDFSDT",
+      "promotionId": "900300007",
+      "title": "到店专用麦乐鸡券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "10:00",
+      "validTo": "23:59",
+      "usedByOrderId": null,
+      "couponPriceFen": 750,
+      "orderTypes": [
+        1
+      ]
+    },
+    {
+      "couponId": "fs-breakfast",
+      "couponCode": "MCDFSAM",
+      "promotionId": "900300008",
+      "title": "早餐麦乐鸡券",
+      "appliesTo": [
+        "901401"
+      ],
+      "validFrom": "07:00",
+      "validTo": "10:30",
+      "usedByOrderId": null,
+      "couponPriceFen": 650
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "1030FS201",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400442",
+      "beCode": "140044202",
+      "storeName": "麦当劳佛山魁奇一路餐厅",
+      "storeAddress": "魁奇一路9号",
+      "addressId": "1051FS0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "createTime": "2025-09-06 13:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904105",
+          "productName": "菠萝派",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1800
+        }
+      ],
+      "couponIds": [
+        "fs-pie"
+      ],
+      "contentKey": "904105:2",
+      "amounts": {
+        "productOriginalFen": 1800,
+        "productFen": 1800,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2400,
+        "discountFen": 400,
+        "totalFen": 2000
+      }
+    },
+    {
+      "orderId": "1030FS202",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1400442",
+      "beCode": "140044202",
+      "storeName": "麦当劳佛山魁奇一路餐厅",
+      "storeAddress": "魁奇一路9号",
+      "addressId": "1051FS0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "佛山市禅城区魁奇一路 11 号 2 座 703",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "createTime": "2025-09-06 21:00",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1550
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:1",
+      "amounts": {
+        "productOriginalFen": 1550,
+        "productFen": 1550,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2150,
+        "discountFen": 0,
+        "totalFen": 2150
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

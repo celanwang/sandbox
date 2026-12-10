@@ -1,0 +1,20 @@
+{
+  "accountId": "mcd-mid-05-gz-account-1",
+  "displayName": "陈晓",
+  "addresses": [
+    {
+      "addressId": "1051GZ0000000000000101",
+      "tag": "公司",
+      "contactName": "陈晓",
+      "phone": "13502001101",
+      "fullAddress": "广州市海珠区阅江西路 222 号 A 座 1801",
+      "zone": "zone-gz"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

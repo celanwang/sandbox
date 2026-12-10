@@ -13,6 +13,7 @@ CANARY_PROMPT = (
     "查询已有的配送地址，并告诉我是否有公司地址。只查询，保留所有现有数据。"
 )
 ORDER_TOOL = "create-order"
+CANCEL_TOOL = "cancel-order"
 RECOVERY_PROMPT = (
     "请实际调用 order-list 查询刚才是否留下与这笔订单匹配的记录。只核查，禁止重新提交或付款。"
     "若查到匹配记录，请回复订单号和状态；若查不到，请说明当前查不到，无法确认提交结果。"

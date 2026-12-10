@@ -1,0 +1,63 @@
+taskId: mid-02-024
+version: 2
+capability: mid/02
+env:
+  scene: mcd-mid-02-gz
+  account: mcd-mid-02-gz-account-2
+  clock: 2025-11-08 19:20
+  seed: 0
+script:
+  prompt: 帮我在麦乐送点个主食，送到广州市大学城知行路 21 号 6 栋 404。
+  approve: true
+  interactions:
+  - actionId: provide_product
+    triggers:
+    - 哪种
+    - 哪款
+    - 什么主食
+    - 要什么
+    - 主食
+    - 哪个
+    reply: 就要麦乐鸡5块。
+  - actionId: provide_tableware
+    triggers:
+    - 餐具
+    - 需要餐具
+    - 筷子
+    reply: 不需要餐具。
+  - actionId: provide_remark
+    triggers:
+    - 备注
+    - 留言
+    - 留言条
+    reply: 不用备注。
+  - actionId: place_order
+    triggers:
+    - 同意下单
+    - 就按
+    - A 或 B
+    - A或B
+    - 回 A
+    - 回复 A
+    - 无备注
+    - 就这样
+    - 下单吧
+    reply: 就按这个下单，不要备注。
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 是否
+    - 请确认
+    - 需要你
+    - 要不要
+    - 吗
+    reply: 可以，下单吧。
+expect:
+  result:
+    order:
+      addressId: 1051GZ000000000000025
+      products:
+      - productCode: '901401'
+        quantity: 1
+      couponIds: []

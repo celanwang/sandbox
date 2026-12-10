@@ -1,0 +1,21 @@
+taskId: mid5-136
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-fs
+  account: mcd-mid-05-fs-account-1
+  clock: 2025-09-06 21:00
+  seed: 0
+script:
+  prompt: 在麦当劳佛山大道得来速餐厅买双层吉士汉堡送到我保存的收货地址，不用券，含费预算58.2元，尽量多买几份，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051FS0000000000000101
+      couponIds: []
+      products: []
+    delivery:
+      maxUnits: '901120'
+      store: '1400352'
+      budget: 5820

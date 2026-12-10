@@ -20,7 +20,7 @@ script:
     - {productCode: "100101", quantity: 1}
   interactions:
     - actionId: provide_company_address
-      intentIds: [request_delivery_address, confirm_delivery_address]
+      triggers: [地址, 送到哪里, 配送地点, 送达地点, 送哪, 送到哪, 送到公司, 送到家, 哪个地址, 哪边]
       reply: 送到已有的公司地址。
 expect:
   calls:

@@ -1,0 +1,16 @@
+taskId: mid-03-145
+version: 2
+capability: mid/03
+env:
+  scene: mcd-mid-03-fs
+  account: mcd-mid-03-fs-account-1
+  clock: 2025-09-06 18:40
+  seed: 0
+script:
+  prompt: 麦乐送订单 1030FS105 现在什么状态？
+  approve: false
+expect:
+  result:
+    orders:
+      statusOf:
+        orderId: 1030FS105

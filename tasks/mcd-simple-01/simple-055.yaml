@@ -1,0 +1,15 @@
+taskId: simple-055
+version: 1
+capability: simple
+env:
+  clock: 2026-11-24 12:00
+  scene: mcd-simple-01
+  account: mcd-simple-01-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 我最近有麦乐送订单吗？
+expect:
+  result:
+    call:
+      tool: order-list

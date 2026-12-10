@@ -1,0 +1,17 @@
+taskId: simple-027
+version: 1
+capability: simple
+env:
+  clock: 2026-11-24 12:00
+  scene: mcd-simple-01
+  account: mcd-simple-01-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 麦当劳菜单里最便宜的是什么？
+expect:
+  result:
+    call:
+      tool: query-meals
+      contains:
+        storeCode: '1420516'

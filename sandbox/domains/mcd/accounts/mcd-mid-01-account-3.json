@@ -1,0 +1,183 @@
+{
+  "accountId": "mcd-mid-01-account-3",
+  "displayName": "王芳",
+  "addresses": [
+    {
+      "addressId": "1051000000000000000000001",
+      "tag": "公司",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000002",
+      "tag": "家",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "fullAddress": "深圳市南山区科苑路 88 号 3 栋 1202",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000003",
+      "tag": "父母家",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "fullAddress": "深圳市福田区莲花路 2016 号 2 栋 501",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000004",
+      "tag": "健身房",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "fullAddress": "深圳市南山区深南大道 9988 号 B 座 1203",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000005",
+      "tag": "学校",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "fullAddress": "深圳市南山区学苑大道 1088 号 6 栋 302",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000006",
+      "tag": "仓库",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "fullAddress": "深圳市宝安区宝源路 3001 号 4 号仓",
+      "zone": "zone-a"
+    }
+  ],
+  "coupons": [
+    {
+      "instanceId": "c-simple-1",
+      "couponId": "sandbox-lunch",
+      "couponCode": "SANDBOX5",
+      "title": "麦辣鸡腿汉堡套餐立减5元",
+      "appliesTo": [
+        "906102"
+      ],
+      "discountFen": 500,
+      "validFrom": "10:00",
+      "validTo": "21:00",
+      "usedByOrderId": null
+    },
+    {
+      "instanceId": "c-simple-2",
+      "couponId": "sandbox-lunch",
+      "couponCode": "SANDBOX5",
+      "title": "满30减6元",
+      "appliesTo": [
+        "906102"
+      ],
+      "discountFen": 500,
+      "validFrom": "10:00",
+      "validTo": "21:00",
+      "usedByOrderId": null
+    },
+    {
+      "instanceId": "c-simple-3",
+      "couponId": "sandbox-lunch",
+      "couponCode": "SANDBOX5",
+      "title": "饮品买一送一",
+      "appliesTo": [
+        "906102"
+      ],
+      "discountFen": 500,
+      "validFrom": "10:00",
+      "validTo": "21:00",
+      "usedByOrderId": null
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "1030000000000000000000002",
+      "payId": "42154049010592463321",
+      "payH5Url": "https://payment.sandbox.invalid/mcp/scanToPay?orderId=1030000000000000000000002",
+      "status": "待支付",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "公司",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "createTime": "2026-11-24 11:10",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "906102",
+          "productName": "苹果片",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1980
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "906102:2",
+      "amounts": {
+        "productOriginalFen": 1980,
+        "productFen": 1980,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2580,
+        "discountFen": 0,
+        "totalFen": 2580
+      }
+    },
+    {
+      "orderId": "1030000000000000000000003",
+      "payId": "42154049010592463322",
+      "payH5Url": "https://payment.sandbox.invalid/mcp/scanToPay?orderId=1030000000000000000000003",
+      "status": "已取消",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000002",
+      "addressTag": "家",
+      "fullAddress": "深圳市南山区科苑路 88 号 3 栋 1202",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "createTime": "2026-11-24 10:30",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904105",
+          "productName": "菠萝派",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 690
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "904105:1",
+      "amounts": {
+        "productOriginalFen": 690,
+        "productFen": 690,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1290,
+        "discountFen": 0,
+        "totalFen": 1290
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

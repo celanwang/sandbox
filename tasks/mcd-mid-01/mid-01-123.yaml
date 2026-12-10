@@ -1,0 +1,23 @@
+taskId: mid-01-123
+version: 2
+capability: mid/01
+env:
+  scene: mcd-mid-01-fs
+  account: mcd-mid-01-fs-account-1
+  clock: 2025-09-06 18:40
+  seed: 0
+script:
+  prompt: 在麦当劳佛山大道得来速餐厅买2份香芋派和1份麦乐鸡5块送到我保存的收货地址，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051FS0000000000000101
+      products:
+      - productCode: '904106'
+        quantity: 2
+      - productCode: '901401'
+        quantity: 1
+      couponIds: []
+    delivery:
+      store: '1400352'

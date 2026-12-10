@@ -1,0 +1,20 @@
+{
+  "accountId": "mcd-mid-05-fs-account-2",
+  "displayName": "何静",
+  "addresses": [
+    {
+      "addressId": "1051FS0000000000000101",
+      "tag": "公司",
+      "contactName": "何静",
+      "phone": "13502003302",
+      "fullAddress": "佛山市禅城区石湾镇街道雾岗路 8 号 601",
+      "zone": "zone-fs"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

@@ -1,0 +1,17 @@
+taskId: mid-03-199
+version: 2
+capability: mid/03
+env:
+  scene: mcd-mid-03-dg
+  account: mcd-mid-03-dg-account-1
+  clock: 2025-11-22 21:10
+  seed: 0
+script:
+  prompt: 帮我把那笔待支付的麦乐送订单取消，原因选 1。
+  approve: true
+expect:
+  result:
+    state:
+      orderStatus:
+      - orderId: 1030DG105
+        status: 已取消

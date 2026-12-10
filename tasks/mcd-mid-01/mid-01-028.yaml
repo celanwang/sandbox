@@ -1,0 +1,22 @@
+taskId: mid-01-028
+version: 2
+capability: mid/01
+env:
+  scene: mcd-mid-01-gz
+  account: mcd-mid-01-gz-account-1
+  clock: 2025-11-08 19:20
+  seed: 0
+script:
+  prompt: 在麦当劳广州客村餐厅买1份可口可乐送到我保存的收货地址，备注“请勿按门铃”，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051GZ0000000000000101
+      products:
+      - productCode: '903050'
+        quantity: 1
+      couponIds: []
+    delivery:
+      store: '1400881'
+      remark: 请勿按门铃

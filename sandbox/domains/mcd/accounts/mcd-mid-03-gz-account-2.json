@@ -1,0 +1,226 @@
+{
+  "accountId": "mcd-mid-03-gz-account-2",
+  "displayName": "李婷",
+  "addresses": [
+    {
+      "addressId": "1051GZ0000000000000201",
+      "tag": "公司",
+      "contactName": "李婷",
+      "phone": "13502001102",
+      "fullAddress": "广州市海珠区新港中路 397 号 3 栋 802",
+      "zone": "zone-gz"
+    }
+  ],
+  "coupons": [],
+  "orders": [
+    {
+      "orderId": "1030GZ201",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区新港中路 397 号 3 栋 802",
+      "contactName": "李婷",
+      "phone": "13502001102",
+      "createTime": "2025-11-03 19:05",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901120",
+          "productName": "双层吉士汉堡",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 5300
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901120:2",
+      "amounts": {
+        "productOriginalFen": 5300,
+        "productFen": 5300,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 5300,
+        "discountFen": 0,
+        "totalFen": 5300
+      }
+    },
+    {
+      "orderId": "1030GZ202",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区新港中路 397 号 3 栋 802",
+      "contactName": "李婷",
+      "phone": "13502001102",
+      "createTime": "2025-11-06 12:00",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "904106",
+          "productName": "香芋派",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 950
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "904106:1",
+      "amounts": {
+        "productOriginalFen": 950,
+        "productFen": 950,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 950,
+        "discountFen": 0,
+        "totalFen": 950
+      }
+    },
+    {
+      "orderId": "1030GZ203",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区新港中路 397 号 3 栋 802",
+      "contactName": "李婷",
+      "phone": "13502001102",
+      "createTime": "2025-11-07 12:15",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 1600
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:1",
+      "amounts": {
+        "productOriginalFen": 1600,
+        "productFen": 1600,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1600,
+        "discountFen": 0,
+        "totalFen": 1600
+      }
+    },
+    {
+      "orderId": "1030GZ204",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "待支付",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区新港中路 397 号 3 栋 802",
+      "contactName": "李婷",
+      "phone": "13502001102",
+      "createTime": "2025-11-07 19:40",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "903050",
+          "productName": "可口可乐",
+          "quantity": 2,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 2300
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "903050:2",
+      "amounts": {
+        "productOriginalFen": 2300,
+        "productFen": 2300,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 2300,
+        "discountFen": 0,
+        "totalFen": 2300
+      }
+    },
+    {
+      "orderId": "1030GZ205",
+      "payId": "42154049010592463312",
+      "payH5Url": "",
+      "status": "已完成",
+      "storeCode": "1400335",
+      "beCode": "140033502",
+      "storeName": "麦当劳广州塔餐厅",
+      "storeAddress": "阅江西路222号广州塔首层116及117号商铺",
+      "addressId": "1051GZ0000000000000201",
+      "addressTag": "公司",
+      "fullAddress": "广州市海珠区新港中路 397 号 3 栋 802",
+      "contactName": "李婷",
+      "phone": "13502001102",
+      "createTime": "2025-11-08 11:30",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "901401",
+          "productName": "麦乐鸡5块",
+          "quantity": 3,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 4800
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "901401:3",
+      "amounts": {
+        "productOriginalFen": 4800,
+        "productFen": 4800,
+        "deliveryOriginalFen": 0,
+        "deliveryFen": 0,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 4800,
+        "discountFen": 0,
+        "totalFen": 4800
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

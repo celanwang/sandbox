@@ -1,0 +1,19 @@
+taskId: mid4-133
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-10-18 20:05
+  scene: mcd-mid-04-sz
+  account: mcd-mid-04-sz-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 我在麦乐送那张到店专用麦乐鸡券，能外送用吗？
+expect:
+  result:
+    facts:
+      any_of:
+      - 只能到店
+      - 仅限到店
+      - 不支持外送
+      - 不能

@@ -4,7 +4,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from sandbox.domains.mcd.handlers import RawText, dispatch
+from sandbox.domains.mcd.handlers import RenderedResult, dispatch
 from sandbox.domains.mcd.world import list_scenes, load_scene
 from sandbox.domains.mcd.world.accounts import DEFAULT_ACCOUNT, list_accounts, load_account
 from sandbox.domains.mcd.world.variants import apply_account_variant, apply_variant
@@ -112,8 +112,8 @@ class McDelivery:
 
     def call(self, episode: Episode, tool: str, arguments: dict) -> Outcome:
         result = dispatch(episode, tool, arguments)
-        if isinstance(result, RawText):
-            return Outcome(result.success, result.text, result.text)
+        if isinstance(result, RenderedResult):
+            return Outcome(result.result["success"], result.result, result.text)
         return Outcome(result["success"], result, json.dumps(result, ensure_ascii=False, separators=(",", ":")))
 
     @staticmethod

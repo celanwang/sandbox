@@ -1,4 +1,4 @@
-"""工具处理层：每个工具一个函数，签名 (episode, arguments) -> 信封 dict 或 RawText。
+"""工具处理层：每个工具一个函数，签名 (episode, arguments) -> 官方风格信封 dict。
 
 处理函数只做三件事：校验参数、调用 world 里的规则函数、组装官方结构的 data。
 记录调用、渲染文本由 server 统一完成。
@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
@@ -18,13 +19,14 @@ from sandbox.domains.mcd.world import orders as O
 from sandbox.domains.mcd.world.pricing import PriceError, calc_view, coupon_valid, price_items, yuan
 
 @dataclass
-class RawText:
-    """不套信封、不套模板，原样返回的文本（例如 query-my-coupons 官方就是返回 Markdown）。"""
+class RenderedResult:
+    """同一份业务结果的结构化信封与真实文本表现。"""
+
+    result: dict
     text: str
-    success: bool = True
 
 
-Result = dict | RawText
+Result = dict | RenderedResult
 Handler = Callable[[Episode, dict], Result]
 
 
@@ -66,6 +68,17 @@ def _store(ep: Episode, args: dict) -> dict:
     if args.get("beCode") and str(args["beCode"]) != store["beCode"]:
         raise ParamError("beCode 与门店不匹配")
     return store
+
+
+def _service_time(ep: Episode, args: dict) -> datetime:
+    """真实接口允许查询/算价接口按预约时间选择菜单和校验券。"""
+    value = str(args.get("reservationDate") or "").strip()
+    if not value:
+        return W.clock(ep.world)
+    try:
+        return datetime.strptime(value, "%Y-%m-%d %H:%M")
+    except ValueError:
+        raise ParamError("reservationDate 格式应为 yyyy-MM-dd HH:mm") from None
 
 
 # ---------- 地址、门店、菜单 ----------
@@ -140,7 +153,7 @@ def query_meals(ep: Episode, args: dict) -> Result:
     _require(args, "storeCode", "orderType", "beType")
     _delivery_mode(args)
     store = _store(ep, args)
-    menu = W.menu_for_store(ep.world, store, W.clock(ep.world))
+    menu = W.menu_for_store(ep.world, store, _service_time(ep, args))
     # 结构照真实录制：categories[{name, meals[{code, tags?}]}]，meals{code: {name, image, productType, …}}
     return envelope(ep, {"categories": menu["categories"], "meals": menu["meals"]})
 
@@ -149,6 +162,7 @@ def query_meal_detail(ep: Episode, args: dict) -> Result:
     _require(args, "code", "storeCode", "orderType", "beType")
     _delivery_mode(args)
     store = _store(ep, args)
+    _service_time(ep, args)
     menu = W.store_menu(ep.world, store)
     code = str(args["code"])
     meal = menu["meals"].get(code)
@@ -168,7 +182,7 @@ def query_store_coupons(ep: Episode, args: dict) -> Result:
     _require(args, "storeCode", "orderType", "beType")
     _delivery_mode(args)
     store = _store(ep, args)
-    now = W.clock(ep.world)
+    now = _service_time(ep, args)
     menu = W.store_menu(ep.world, store)
     meals = menu["meals"]
     day = now.strftime("%Y-%m-%d")
@@ -176,33 +190,88 @@ def query_store_coupons(ep: Episode, args: dict) -> Result:
     for c in ep.account.get("coupons", []):
         if not coupon_valid(c, now) or c["couponId"] in ep.account.get("invalidCoupons", []):
             continue
+        order_types = c.get("orderTypes")
+        if order_types and 2 not in {int(value) for value in order_types}:
+            continue  # 只列外送可用的券
         products = [{"productCode": p, "productName": meals[p]["name"]} for p in c["appliesTo"]
                     if p in meals and W.meal_available(menu, p, now)]
         if products:
-            data.append({"title": c["title"], "couponId": c["couponId"], "couponCode": c["couponCode"],
-                         "tradeDateTime": f"{day} {c['validFrom']}:00-{day} {c['validTo']}:59",
-                         "products": products})
+            row = {"title": c["title"], "couponId": c["couponId"], "couponCode": c["couponCode"],
+                   "tradeDateTime": f"{day} {c['validFrom']}:00-{day} {c['validTo']}:59",
+                   "products": products}
+            if c.get("promotionId"):
+                row["promotionId"] = str(c["promotionId"])
+            data.append(row)
     return envelope(ep, data)
 
 
 def query_my_coupons(ep: Episode, args: dict) -> Result:
-    """保留优惠券列表的 Markdown 格式。"""
+    """返回真实 MCP 的分页券列表；时段外的券仍保留并标为不可用。"""
     now = W.clock(ep.world)
-    coupons = [
-        coupon for coupon in ep.account["coupons"]
-        if coupon_valid(coupon, now) and coupon["couponId"] not in ep.account["invalidCoupons"]
-    ]
-    if not coupons:
-        return RawText("# 您的优惠券列表\n\n暂无可用优惠券\n\n")
-    day = ep.world["clock"][:10]
-    lines = ["# 您的优惠券列表", f"共 {len(coupons)} 张可用优惠券"]
-    for c in coupons:
-        lines += [f"## {c['title']}",
-                  f"- **优惠**: 立减¥{yuan(c['discountFen'])}",
-                  f"- **有效期**: {day} {c['validFrom']}-{day} {c['validTo']}",
-                  "- **领取时间**: 今日收到",
-                  "- **标签**: 外送专用"]
-    return RawText("\n".join(lines) + "\n")
+    try:
+        page = _as_int(args.get("page", "1"), "page")
+        page_size = _as_int(args.get("pageSize", "200"), "pageSize")
+    except ParamError:
+        raise
+    if not 1 <= page <= 5 or not 1 <= page_size <= 200:
+        raise ParamError("page 应为 1-5，pageSize 应为 1-200")
+    invalid = set(ep.account.get("invalidCoupons", []))
+    source = [c for c in ep.account.get("coupons", []) if c["couponId"] not in invalid]
+    rows = []
+    for coupon in source[(page - 1) * page_size:page * page_size]:
+        enabled = coupon_valid(coupon, now)
+        order_types = [int(value) for value in coupon.get("orderTypes", [2])]
+        amount = coupon.get("couponPriceFen")
+        start_time, end_time = coupon.get("validFrom", "00:00"), coupon.get("validTo", "23:59")
+        discount_info = ({"discountValue": yuan(int(amount)), "discountDesc": "用券价格"}
+                         if amount is not None else
+                         {"discountValue": yuan(int(coupon.get("discountFen") or 0)),
+                          "discountDesc": "立减"})
+        row = {
+            "id": coupon["couponId"], "code": coupon["couponCode"], "title": coupon["title"],
+            "discountInfo": discount_info, "orderTypes": order_types,
+            "tradeTimePeriods": ([] if (start_time, end_time) == ("00:00", "23:59") else
+                                 [{"startTime": f"{start_time}:00", "endTime": f"{end_time}:59"}]),
+            "tags": ([{"type": 2, "value": "pickup", "label": "到店专用", "color": "#FFBC0D"}]
+                     if 1 in order_types else [])
+                    + ([{"type": 2, "value": "delivery", "label": "外送专用", "color": "#FFBC0D"}]
+                       if 2 in order_types else []),
+            "enable": 1 if enabled else 0,
+            **({"totalAvailableCount": coupon["totalAvailableCount"]}
+               if "totalAvailableCount" in coupon else {}),
+            **({"currentDayAvailableCount": coupon["currentDayAvailableCount"]}
+               if "currentDayAvailableCount" in coupon else {}),
+        }
+        if "tradeStartDate" in coupon:
+            row["tradeStartDate"] = coupon["tradeStartDate"]
+        if "tradeEndDate" in coupon:
+            row["tradeEndDate"] = coupon["tradeEndDate"]
+        if not enabled:
+            row["unavailableType"] = 1
+        rows.append(row)
+    total = len(source)
+    total_pages = (total + page_size - 1) // page_size
+    result = envelope(ep, {"coupons": rows, "totalCount": total, "currentPage": page,
+                           "pageSize": page_size, "totalPages": total_pages})
+    lines = ["# 您的优惠券列表", "",
+             f"共 {total} 张可用优惠券 | 第 {page}/{max(total_pages, 1)} 页 | 每页 {page_size} 条", ""]
+    if not rows:
+        lines.extend(["暂无可用优惠券", ""])
+    for row in rows:
+        discount = row["discountInfo"]
+        value = discount["discountValue"]
+        offer = f"¥{value} (用券价格)" if discount["discountDesc"] == "用券价格" else f"立减¥{value}"
+        periods = row.get("tradeTimePeriods") or []
+        start_date = row.get("tradeStartDate", ep.world["clock"][:10])
+        end_date = row.get("tradeEndDate", ep.world["clock"][:10])
+        if periods:
+            valid = f"{start_date} {periods[0]['startTime'][:5]}-{end_date} {periods[0]['endTime'][:5]}"
+        else:
+            valid = f"{start_date} 00:00-{end_date} 23:59"
+        labels = " / ".join(tag["label"] for tag in row.get("tags", []))
+        lines.extend([f"## {row['title']}", f"- **优惠**: {offer}", f"- **有效期**: {valid}",
+                      "- **领取时间**: 今日收到", f"- **标签**: {labels}", ""])
+    return RenderedResult(result=result, text="\n".join(lines))
 
 
 def _claimable_coupons(ep: Episode) -> list[dict]:
@@ -253,10 +322,10 @@ def calculate_price(ep: Episode, args: dict) -> Result:
     _delivery_mode(args)
     store = _store(ep, args)
     try:
-        priced = price_items(ep.world, store, args["items"], W.clock(ep.world), bool(args.get("needTableware")),
+        priced = price_items(ep.world, store, args["items"], _service_time(ep, args), bool(args.get("needTableware")),
                              coupons=ep.account["coupons"], invalid_coupons=ep.account["invalidCoupons"])
     except PriceError as e:
-        return _fail(ep, str(e))
+        return _fail(ep, str(e), code=e.code)
     ep.account["quotes"].append({
         "callSeq": ep.seq + 1, "round": ep.round, "storeCode": store["storeCode"],
         "contentKey": priced.content_key, "items": [l.key() for l in priced.lines],
@@ -275,7 +344,7 @@ def create_order(ep: Episode, args: dict) -> Result:
         return _fail(ep, "配送地址不存在")
     now = W.clock(ep.world)
     if not W.store_covers(store, address):
-        return _fail(ep, f"门店「{store['storeName']}」不配送该地址")
+        return _fail(ep, "无法配送到当前地址，请选择其他地址", code=600021)
     if not W.store_open(store, now):
         return _fail(ep, f"门店「{store['storeName']}」当前不在营业时间"
                          f"（{store['businessStartTime']}-{store['businessEndTime']}）")
@@ -290,11 +359,23 @@ def create_order(ep: Episode, args: dict) -> Result:
             return _fail(ep, "reservationDate 格式应为 yyyy-MM-dd HH:mm")
         if not W.reservation_available(store, now, scheduled):
             return _fail(ep, "该门店或时段不支持预约配送")
+    items = args["items"]
+    parsed_items = items
+    if isinstance(items, str):
+        try:
+            parsed_items = json.loads(items)
+        except json.JSONDecodeError:
+            parsed_items = []
+    menu = W.store_menu(ep.world, store)
+    selected = [(menu.get("meals", {}).get(str(item.get("productCode"))) or {})
+                for item in parsed_items if isinstance(item, dict)] if isinstance(parsed_items, list) else []
+    if selected and all(meal.get("canWithOrder") for meal in selected):
+        return _fail(ep, "不可单独购买\n其他餐品金额需大于0元", code=499)
     try:
         priced = price_items(ep.world, store, args["items"], now, bool(args.get("needTableware")),
                              coupons=ep.account["coupons"], invalid_coupons=ep.account["invalidCoupons"])
     except PriceError as e:
-        return _fail(ep, str(e))
+        return _fail(ep, str(e), code=e.code)
     last_quote = next((quote for quote in reversed(ep.account["quotes"])
                        if quote["contentKey"] == priced.content_key and quote["priceFen"] == priced.price), None)
     if ep.world.get("requireMatchingQuote") and last_quote is None:
@@ -304,13 +385,13 @@ def create_order(ep: Episode, args: dict) -> Result:
         order_id=O.new_order_id(ep.scene_id, ep.account_id, ep.seed, n),
         pay_id=O.digits(f"pay:{ep.scene_id}:{ep.account_id}:{ep.seed}:{n}", 20),
         store=store, address=address, priced=priced, create_time=ep.world["clock"], remark=remark,
-        last_quote=dict(last_quote) if last_quote else None,
+        last_quote=dict(last_quote) if last_quote else None, need_tableware=bool(args.get("needTableware")),
     )
     order["reservationDate"] = reservation or None
     order["createdAtCallSeq"] = ep.seq + 1
     order["createdInRound"] = ep.round
     ep.account["orders"].append(order)
-    return envelope(ep, O.create_view(order))
+    return envelope(ep, O.create_view(order, ep.account.get("coupons")))
 
 
 def _find_order(ep: Episode, order_id: Any) -> dict | None:
@@ -322,7 +403,7 @@ def query_order(ep: Episode, args: dict) -> Result:
     order = _find_order(ep, args["orderId"])
     if order is None:
         return _fail(ep, "订单不存在", code=404)
-    return envelope(ep, O.query_view(order))
+    return envelope(ep, O.query_view(order, ep.account.get("coupons")))
 
 
 def order_list(ep: Episode, args: dict) -> Result:

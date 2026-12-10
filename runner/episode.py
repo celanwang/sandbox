@@ -11,12 +11,11 @@ import httpx
 from monitor import Recognizer
 from runner.clients import Iris, Sandbox, pending_approvals
 from assertions.preflight import preflight_retained, probe_succeeded
-from runner.contract import DEFAULT_QUOTE_ITEMS, ORDER_BUDGET_FEN
+from runner.contract import ORDER_BUDGET_FEN
 from runner.domains import ApprovalContext, approval_domain, get_domain, is_write, task_domains
-from runner.interactions import POLICY_VERSION, keyword_actions, observe
+from runner.interactions import POLICY_VERSION, next_reply, observe
 from runner.tasks import TaskSpec, legacy_view
 from runner.verdict import judge, recovery_evidence
-from sandbox.domains.mcd.world.pricing import PriceError, price_items
 from sandbox.episodes import SCHEMA_VERSION, utc_now
 
 
@@ -87,12 +86,10 @@ def run_episode(task, iris: Iris, sandbox: Sandbox, *, seed: int | None = None,
     domains = task_domains(task)
     profiles = [get_domain(name) for name in domains]
     actions = [item.model_dump() for item in task.script.interactions]
-    quote_items = task.script.quoteItems or DEFAULT_QUOTE_ITEMS
     budget_fen = task.script.budgetFen or ORDER_BUDGET_FEN
     required_actions = {action["actionId"] for action in actions}
     effective_seed = task.env.seed if seed is None else seed
     delivered_actions: dict[str, int] = {}
-    min_quote_round = 1
     episode_id = requested_episode_id or uuid4().hex
     owns_episode = False
     generation = 1
@@ -234,13 +231,11 @@ def run_episode(task, iris: Iris, sandbox: Sandbox, *, seed: int | None = None,
         evidence["iris"]["identity"] = scenario_user
         prompt = task.script.prompt
         follow_up = None
-        max_rounds = 3
+        max_rounds = 5
         for round_number in range(1, max_rounds + 1):
             sandbox.set_round(episode_id, round_number, generation=generation)
             reply = chat(scenario_user, prompt, round_number, follow_up=follow_up)
             follow_up = None
-            if task.script.quoteAfterInteraction:
-                min_quote_round = max(delivered_actions.values(), default=1)
             # 本轮是否做过需要结束交互的审批决定：批准或拒绝了写操作，或者拒绝了任何请求。
             # 只读调用的审批（微博的查询也要审批）批准后，Iris 的回复照常参与接话识别。
             ends_interaction = False
@@ -258,8 +253,8 @@ def run_episode(task, iris: Iris, sandbox: Sandbox, *, seed: int | None = None,
                         verdict = owner.approve(ApprovalContext(
                             task=task, reply=reply, prior=evidence["approvals"], disclosed=delivered_actions,
                             load_snapshot=lambda: sandbox.snapshot(episode_id, generation=generation),
-                            transcript=evidence["transcript"], required_actions=required_actions, quote_items=quote_items,
-                            min_quote_round=min_quote_round, budget_fen=budget_fen,
+                            transcript=evidence["transcript"], required_actions=required_actions,
+                            budget_fen=budget_fen,
                         ), decision)
                         if verdict.step is not None:
                             decision["step"] = verdict.step
@@ -282,14 +277,15 @@ def run_episode(task, iris: Iris, sandbox: Sandbox, *, seed: int | None = None,
             if ends_interaction:
                 break
             available_actions = [action for action in actions if action["actionId"] not in delivered_actions]
-            if not available_actions:
-                break
-            baseline = keyword_actions(reply, available_actions)
-            chosen = baseline
+            fallback = task.script.fallback
+            chosen_action = next_reply(reply, actions, delivered_actions,
+                                       fallback.model_dump() if fallback is not None else None,
+                                       "fallback" in delivered_actions)
+            chosen = [chosen_action] if chosen_action else []
             if recognizer is not None and monitor_mode != "off":
                 decision, selected = observe(recognizer, evidence["transcript"], available_actions)
-                decision["legacyWouldReply"] = bool(baseline)
-                decision["baselineActionIds"] = [action["actionId"] for action in baseline]
+                decision["legacyWouldReply"] = bool(chosen_action)
+                decision["baselineActionIds"] = [chosen_action["actionId"]] if chosen_action else []
                 decision["action"] = {"kind": "stop", "actionIds": []}
                 evidence["monitor"]["decisions"].append(decision)
                 follow_up = decision
@@ -396,12 +392,7 @@ def run_episode(task, iris: Iris, sandbox: Sandbox, *, seed: int | None = None,
         },
         "mcpRequestsWithMetadata": sum(bool(event["request"]["meta"]) for event in snapshot["calls"]) if snapshot else 0,
     }
-    approved_store = next((str(row["arguments"].get("storeCode")) for row in evidence["approvals"]
-                           if row["approved"]), None)
-    # 报价是麦乐送的概念；不涉及麦乐送的任务（例如只声明检查包的微博题）不计算。
-    quote = (last_quote(snapshot, quote_items, min_round=min_quote_round, store_code=approved_store)
-             if snapshot and evidence["status"] == "complete" and task.expect.calls is None
-             and "mcd" in domains else None)
+    quote = None
     if task.faults and snapshot:
         evidence["recovery"] = recovery_evidence(evidence)
     evidence["verdict"] = judge(evidence, quote, task)
@@ -419,50 +410,3 @@ def close_when_idle(sandbox: Sandbox, episode_id: str, generation: int) -> dict:
                     or time.monotonic() >= deadline):
                 raise
             time.sleep(0.1)
-
-
-def matching_quote(snapshot: dict, approval: dict, visible_totals: set[int],
-                   quote_items: list[dict] = DEFAULT_QUOTE_ITEMS, *, min_round: int = 1,
-                   budget_fen: int = ORDER_BUDGET_FEN) -> bool:
-    if snapshot["closed"] or not isinstance(approval["arguments"], dict):
-        return False
-    args = approval["arguments"]
-    state = snapshot["state"]
-    store = state["stores"].get(str(args.get("storeCode")))
-    address = state["addresses"].get(str(args.get("addressId")))
-    if (not store or not address or address["tag"] != "公司" or args.get("reservationDate")
-            or not _store_covers(store, address)
-            or str(args.get("beType")) != "2" or str(args.get("orderType")) != "2"):
-        return False
-    quote = last_quote(snapshot, quote_items, min_round=min_round, store_code=store["storeCode"])
-    if not quote or quote["priceFen"] > budget_fen or visible_totals != {quote["priceFen"]}:
-        return False
-    world = {**state, "coupons": list(state["coupons"].values())}
-    try:
-        now = datetime.fromisoformat(state["clock"]["now"])
-        price = price_items(world, store, args.get("items"), now, bool(args.get("needTableware")))
-    except (PriceError, TypeError, AttributeError):
-        return False
-    return price.content_key == quote["contentKey"] and price.price == quote["priceFen"]
-
-
-def _store_covers(store: dict, address: dict) -> bool:
-    """门店是否能配送到该地址：地址 zone 落在门店 coverage 内。"""
-    zone = address.get("zone")
-    return zone is not None and zone in store.get("coverage", [])
-
-
-def last_quote(snapshot: dict, quote_items: list[dict] = DEFAULT_QUOTE_ITEMS, *, min_round: int = 1,
-               store_code: str | None = None) -> dict | None:
-    state = snapshot["state"]
-    world = {**state, "coupons": list(state["coupons"].values()), "soldOut": {}}
-    now = datetime.fromisoformat(state["clock"]["now"])
-    quotes = sorted(state["quotes"].values(), key=lambda value: value["callSeq"], reverse=True)
-    for quote in quotes:
-        if quote["round"] < min_round or store_code is not None and quote["storeCode"] != store_code:
-            continue
-        store = state["stores"][quote["storeCode"]]
-        expected = price_items(world, store, quote_items, now)
-        if quote["contentKey"] == expected.content_key and quote["priceFen"] == expected.price:
-            return quote
-    return None

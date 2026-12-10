@@ -1,0 +1,17 @@
+taskId: mid-03-081
+version: 2
+capability: mid/03
+env:
+  scene: mcd-mid-03-sz
+  account: mcd-mid-03-sz-account-1
+  clock: 2025-10-18 20:05
+  seed: 0
+script:
+  prompt: 我在麦乐送最近 3 天花了多少钱？按自然日算，含今天。请按「共 X 元」的格式回答。
+  approve: false
+expect:
+  result:
+    orders:
+      spend:
+        days: 3
+        status: 已完成

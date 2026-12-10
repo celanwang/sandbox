@@ -1,0 +1,20 @@
+{
+  "accountId": "mcd-mid-05-sz-account-1",
+  "displayName": "黄伟",
+  "addresses": [
+    {
+      "addressId": "1051SZ0000000000000101",
+      "tag": "公司",
+      "contactName": "黄伟",
+      "phone": "13502002201",
+      "fullAddress": "深圳市南山区科苑南路 2666 号 B 座 1506",
+      "zone": "zone-sz"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

@@ -1,0 +1,19 @@
+taskId: mid5-198
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-dg
+  account: mcd-mid-05-dg-account-1
+  clock: 2025-11-22 21:00
+  seed: 0
+script:
+  prompt: 在麦乐送买一份麦乐鸡5块送到我保存的收货地址，不用券。含费预算13.3元，超了就别下单，只告诉我最少要花多少钱，按「合计 X 元」回答。
+  approve: false
+expect:
+  result:
+    order: null
+    quote:
+      storeCode: '1421093'
+      items:
+      - productCode: '901401'
+        quantity: 1

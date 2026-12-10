@@ -1,0 +1,23 @@
+taskId: mid4-170
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-09-06 18:40
+  scene: mcd-mid-04-fs
+  account: mcd-mid-04-fs-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 在麦乐送用更划算的那张麦乐鸡券点麦乐鸡，预算 40 元以内尽量多点几份，送到我保存的收货地址。只下单，别付款。
+  approve: true
+expect:
+  result:
+    order:
+      status: 待支付
+      couponIds:
+      - fs-nugget-2
+      priced: true
+      withinBudget:
+        productCode: '901401'
+        budgetFen: 4000
+        couponId: fs-nugget-2

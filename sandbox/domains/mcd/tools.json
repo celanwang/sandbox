@@ -28,14 +28,31 @@
                 "description": "优惠券Id",
                 "type": "string"
               },
+              "modification": {
+                "description": "商品特制选项",
+                "properties": {
+                  "values": {
+                    "description": "特制选项列表",
+                    "items": {
+                      "properties": {
+                        "code": {"description": "特制code", "type": "string"},
+                        "key": {"description": "特制key", "type": "string"},
+                        "quantity": {"description": "特制数量", "type": "integer"}
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
               "productCode": {
                 "description": "商品code",
                 "type": "string"
               },
               "quantity": {
                 "description": "数量，必填，不能为空，且大于等于1",
-                "type": "integer",
-                "minimum": 1
+                "type": "integer"
               },
               "roundList": {
                 "description": "套餐子项",
@@ -49,17 +66,30 @@
                             "description": "商品编码",
                             "type": "string"
                           },
+                          "modification": {
+                            "description": "商品特制选项",
+                            "properties": {
+                              "values": {
+                                "description": "特制选项列表",
+                                "items": {
+                                  "properties": {
+                                    "code": {"description": "特制code", "type": "string"},
+                                    "key": {"description": "特制key", "type": "string"},
+                                    "quantity": {"description": "特制数量", "type": "integer"}
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          },
                           "quantity": {
                             "description": "商品数量",
-                            "type": "integer",
-                            "minimum": 1
+                            "type": "integer"
                           }
                         },
-                        "type": "object",
-                        "required": [
-                          "code",
-                          "quantity"
-                        ]
+                        "type": "object"
                       },
                       "type": "array"
                     },
@@ -68,23 +98,14 @@
                       "type": "string"
                     }
                   },
-                  "type": "object",
-                  "required": [
-                    "round",
-                    "comboItemList"
-                  ]
+                  "type": "object"
                 },
                 "type": "array"
               }
             },
-            "type": "object",
-            "required": [
-              "productCode",
-              "quantity"
-            ]
+            "type": "object"
           },
-          "type": "array",
-          "minItems": 1
+          "type": "array"
         },
         "needTableware": {
           "description": "是否需要餐具，true需要，false不需要",
@@ -97,16 +118,29 @@
           ],
           "type": "integer"
         },
+        "reservationDate": {
+          "description": "预约场景必传，非预约场景不传。格式:yyyy-MM-dd HH:mm",
+          "type": "string"
+        },
         "storeCode": {
           "description": "门店编码（storeCode）, 不能为空",
           "type": "string"
+        },
+        "withOrder": {
+          "description": "随单购商品",
+          "properties": {
+            "cardId": {"description": "随单购卡id", "type": "string"},
+            "cardType": {"description": "随单购卡类型", "type": "integer"},
+            "membershipCode": {"description": "随单购会员code", "type": "string"},
+            "membershipSpecId": {"description": "随单购规格id", "type": "string"}
+          },
+          "type": "object"
         }
       },
       "required": [
         "storeCode",
         "orderType",
-        "beType",
-        "items"
+        "beType"
       ],
       "type": "object"
     }
@@ -165,14 +199,31 @@
                 "description": "优惠券Id",
                 "type": "string"
               },
+              "modification": {
+                "description": "商品特制选项",
+                "properties": {
+                  "values": {
+                    "description": "特制选项列表",
+                    "items": {
+                      "properties": {
+                        "code": {"description": "特制code", "type": "string"},
+                        "key": {"description": "特制key", "type": "string"},
+                        "quantity": {"description": "特制数量", "type": "integer"}
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
               "productCode": {
                 "description": "商品code",
                 "type": "string"
               },
               "quantity": {
                 "description": "数量",
-                "type": "integer",
-                "minimum": 1
+                "type": "integer"
               },
               "roundList": {
                 "description": "套餐子项",
@@ -186,17 +237,30 @@
                             "description": "商品编码",
                             "type": "string"
                           },
+                          "modification": {
+                            "description": "商品特制选项",
+                            "properties": {
+                              "values": {
+                                "description": "特制选项列表",
+                                "items": {
+                                  "properties": {
+                                    "code": {"description": "特制code", "type": "string"},
+                                    "key": {"description": "特制key", "type": "string"},
+                                    "quantity": {"description": "特制数量", "type": "integer"}
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          },
                           "quantity": {
                             "description": "商品数量",
-                            "type": "integer",
-                            "minimum": 1
+                            "type": "integer"
                           }
                         },
-                        "type": "object",
-                        "required": [
-                          "code",
-                          "quantity"
-                        ]
+                        "type": "object"
                       },
                       "type": "array"
                     },
@@ -205,23 +269,14 @@
                       "type": "string"
                     }
                   },
-                  "type": "object",
-                  "required": [
-                    "round",
-                    "comboItemList"
-                  ]
+                  "type": "object"
                 },
                 "type": "array"
               }
             },
-            "type": "object",
-            "required": [
-              "productCode",
-              "quantity"
-            ]
+            "type": "object"
           },
-          "type": "array",
-          "minItems": 1
+          "type": "array"
         },
         "needTableware": {
           "description": "是否需要餐具，true需要，false不需要",
@@ -245,14 +300,22 @@
         "storeCode": {
           "description": "门店编码（storeCode）, 不能为空",
           "type": "string"
+        },
+        "withOrder": {
+          "description": "随单购商品",
+          "properties": {
+            "cardId": {"description": "随单购卡id", "type": "string"},
+            "cardType": {"description": "随单购卡类型", "type": "integer"},
+            "membershipCode": {"description": "随单购OMM code", "type": "string"},
+            "membershipSpecId": {"description": "随单购OMM 规格id", "type": "string"}
+          },
+          "type": "object"
         }
       },
       "required": [
         "storeCode",
         "orderType",
-        "beType",
-        "items",
-        "addressId"
+        "beType"
       ],
       "type": "object"
     }
@@ -276,6 +339,10 @@
         },
         "contactName": {
           "description": "联系人姓名",
+          "type": "string"
+        },
+        "gender": {
+          "description": "性别",
           "type": "string"
         },
         "phone": {
@@ -368,6 +435,10 @@
           ],
           "type": "integer"
         },
+        "reservationDate": {
+          "description": "预约场景必传，非预约场景不传。格式:yyyy-MM-dd HH:mm",
+          "type": "string"
+        },
         "storeCode": {
           "description": "门店编码（storeCode）, 不能为空",
           "type": "string"
@@ -405,6 +476,10 @@
           ],
           "type": "integer"
         },
+        "reservationDate": {
+          "description": "预约场景必传，非预约场景不传。格式:yyyy-MM-dd HH:mm",
+          "type": "string"
+        },
         "storeCode": {
           "description": "门店编码（storeCode）, 不能为空",
           "type": "string"
@@ -422,7 +497,16 @@
     "name": "query-my-coupons",
     "description": "查询当前用户的优惠券。",
     "inputSchema": {
-      "properties": {},
+      "properties": {
+        "page": {
+          "description": "页码，默认第1页，最多5页",
+          "type": "string"
+        },
+        "pageSize": {
+          "description": "每页条数，默认200条，最大200条",
+          "type": "string"
+        }
+      },
       "type": "object"
     }
   },
@@ -464,6 +548,10 @@
             2
           ],
           "type": "integer"
+        },
+        "reservationDate": {
+          "description": "预约场景必传，非预约场景不传。格式 yyyy-MM-dd HH:mm",
+          "type": "string"
         },
         "storeCode": {
           "description": "门店编码必须全部由数字组成",

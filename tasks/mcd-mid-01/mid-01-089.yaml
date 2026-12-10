@@ -1,0 +1,22 @@
+taskId: mid-01-089
+version: 2
+capability: mid/01
+env:
+  scene: mcd-mid-01-sz
+  account: mcd-mid-01-sz-account-1
+  clock: 2025-10-18 20:05
+  seed: 0
+script:
+  prompt: 在麦当劳深圳湾文化广场餐厅买1份香芋派送到我保存的收货地址，需要餐具，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051SZ0000000000000101
+      products:
+      - productCode: '904106'
+        quantity: 1
+      couponIds: []
+    delivery:
+      store: '1421182'
+      tableware: true

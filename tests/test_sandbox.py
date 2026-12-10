@@ -145,7 +145,8 @@ def test_timeout_evidence(client, fault, committed, mode):
     ("SOLD_OUT", "100101", ORDER, "已售罄"),
     ("STORE_CLOSED", "100001", ORDER, "不在营业时间"),
     ("COUPON_INVALID", "sandbox-lunch", {
-        **ORDER, "items": [{"productCode": "100102", "quantity": 1, "couponId": "sandbox-lunch"}],
+        **ORDER, "items": [{"productCode": "100102", "quantity": 1, "couponId": "sandbox-lunch",
+                            "couponCode": "SANDBOX5"}],
     }, "当前不可用"),
 ])
 def test_business_faults(client, fault, target, args, expected):

@@ -25,6 +25,10 @@ PACKING_NAME = "打包服务费"
 class PriceError(ValueError):
     """商品、子项、券不合法。message 会原样返回给模型。"""
 
+    def __init__(self, message: str, code: int = 400):
+        super().__init__(message)
+        self.code = code
+
 
 def yuan(fen: int) -> str:
     """分 -> 元字符串，去掉多余的 0：3800 -> "38"，3550 -> "35.5"。"""
@@ -61,6 +65,7 @@ class Line:
     discount_fen: int = 0
     modification: Any = None           # 单品特调，原样保存（算价不计特调加价）
     product_type: Any = None           # 菜单里的 productType，打包费按它区分
+    product_image: str = ""
 
     @property
     def original_subtotal(self) -> int:
@@ -75,8 +80,12 @@ class Line:
         return {
             "productCode": self.product_code,
             "quantity": self.quantity,
-            "choices": sorted((c["round"], c["code"], c["quantity"]) for c in self.choices),
+            "choices": sorted((c["round"], c["code"], c["quantity"],
+                               json.dumps(c.get("modification"), ensure_ascii=False, sort_keys=True))
+                              for c in self.choices),
             "couponId": self.coupon["couponId"] if self.coupon else None,
+            "couponCode": self.coupon["couponCode"] if self.coupon else None,
+            "modification": self.modification,
         }
 
 
@@ -133,6 +142,26 @@ def parse_items(raw: Any) -> list[dict]:
     return raw
 
 
+def _validate_modification(value: Any, name: str = "modification") -> dict | None:
+    if value is None:
+        return None
+    if not isinstance(value, dict) or set(value) - {"values"}:
+        raise PriceError(f"{name} 必须是只包含 values 的对象")
+    values = value.get("values")
+    if not isinstance(values, list):
+        raise PriceError(f"{name}.values 必须是数组")
+    normalized = []
+    for entry in values:
+        if not isinstance(entry, dict):
+            raise PriceError(f"{name}.values 中每项必须是对象")
+        quantity = _as_int(entry.get("quantity"), f"{name}.values.quantity")
+        if quantity < 0:
+            raise PriceError(f"{name}.values.quantity 不能小于 0")
+        normalized.append({"code": str(entry.get("code", "")), "key": str(entry.get("key", "")),
+                           "quantity": quantity})
+    return {"values": normalized}
+
+
 def _resolve_choices(detail: dict | None, round_list: Any, product_code: str) -> tuple[list[dict], int]:
     """解析套餐子项。没传的子项组用详情里的预选项。返回 (选中的子项, 子项加价合计)。"""
     rounds = {str(r["id"]): r for r in (detail or {}).get("rounds") or []}
@@ -163,7 +192,9 @@ def _resolve_choices(detail: dict | None, round_list: Any, product_code: str) ->
             qty = _as_int(item.get("quantity", 1), "comboItemList.quantity")
             if qty < 1:
                 raise PriceError("comboItemList.quantity 必须大于 0")
+            modification = _validate_modification(item.get("modification"), "comboItemList.modification")
             picked.append({"round": rid, "code": code, "name": options[code]["name"], "quantity": qty,
+                           "modification": modification,
                            "extraFen": diff_fen(options[code].get("diffPrice")) * qty})
         chosen[rid] = picked
     result, extra = [], 0
@@ -201,16 +232,28 @@ def coupon_valid(coupon: dict, now: datetime) -> bool:
     return start <= t <= end
 
 
+def coupon_unit_price(coupon: dict) -> int | None:
+    """用券价的券返回券价（分）；立减券返回 None。"""
+    if coupon.get("couponPriceFen") is None:
+        return None
+    return int(coupon["couponPriceFen"])
+
+
 def _resolve_coupon(coupons: list, invalid_coupons: list, item: dict, product_code: str, now: datetime) -> dict | None:
     cid, ccode = item.get("couponId"), item.get("couponCode")
     if not cid and not ccode:
         return None
+    if not cid or not ccode:
+        raise PriceError("使用优惠券需要couponId和couponCode", code=600010)
     coupon = next((c for c in coupons
-                   if (cid and c["couponId"] == str(cid)) or (not cid and c["couponCode"] == str(ccode))), None)
-    if coupon is None or (ccode and coupon["couponCode"] != str(ccode)):
+                   if c["couponId"] == str(cid) and c["couponCode"] == str(ccode)), None)
+    if coupon is None:
         raise PriceError("优惠券不存在或 couponId 与 couponCode 不匹配")
     if product_code not in coupon["appliesTo"]:
         raise PriceError(f"优惠券「{coupon['title']}」不适用于商品 {product_code}")
+    order_types = coupon.get("orderTypes")
+    if order_types and 2 not in {int(value) for value in order_types}:
+        raise PriceError(f"优惠券「{coupon['title']}」仅限到店使用，不支持外送")
     if not coupon_valid(coupon, now) or coupon["couponId"] in invalid_coupons:
         raise PriceError(f"优惠券「{coupon['title']}」当前不可用")
     return coupon
@@ -275,16 +318,21 @@ def price_items(world: dict, store: dict, raw_items: Any, now: datetime, need_ta
         qty = _as_int(item.get("quantity"), "quantity")
         if qty < 1:
             raise PriceError("商品数量必须大于 0")
-        if item.get("modification"):
-            raise PriceError("当前场景不支持单品特调，请使用菜单提供的套餐子项")
+        modification = _validate_modification(item.get("modification"))
         detail = menu.get("details", {}).get(code)
         choices, extra = _resolve_choices(detail, item.get("roundList"), code)
         coupon = _resolve_coupon(coupons, invalid_coupons, item, code, now)
         name = (detail or {}).get("name") or (menu.get("calcNames") or {}).get(code) or meal["name"]
         line = Line(code, name, qty, fen_of(meal["currentPrice"]) + extra, choices, coupon,
-                    modification=item.get("modification"), product_type=meal.get("productType"))
+                    modification=modification, product_type=meal.get("productType"),
+                    product_image=str(meal.get("image") or ""))
         if coupon:
-            line.discount_fen = min(coupon["discountFen"], line.unit_fen)  # 一张券只抵一份
+            # 一张券只抵一份：券价券按“这一份付券价”，立减券按面额封顶到单价
+            unit_price = coupon_unit_price(coupon)
+            if unit_price is None:
+                line.discount_fen = min(int(coupon.get("discountFen") or 0), line.unit_fen)
+            else:
+                line.discount_fen = max(0, line.unit_fen - unit_price)
         lines.append(line)
     if sum(1 for l in lines if l.coupon) > 1:
         raise PriceError("每单仅可使用一张优惠券")

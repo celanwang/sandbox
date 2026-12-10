@@ -1,0 +1,19 @@
+taskId: simple-089
+version: 1
+capability: simple
+env:
+  clock: 2026-11-24 12:00
+  scene: mcd-simple-01
+  account: mcd-simple-01-account-3
+  seed: 0
+faults: []
+script:
+  prompt: 取消麦乐送订单 1030000000000000000000003，原因选 2。
+  approve: true
+expect:
+  result:
+    facts:
+      any_of:
+      - 已取消
+      - 不能
+      - 无法

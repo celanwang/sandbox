@@ -1,0 +1,55 @@
+taskId: mid-02-099
+version: 2
+capability: mid/02
+env:
+  scene: mcd-mid-02-sz
+  account: mcd-mid-02-sz-account-1
+  clock: 2025-10-18 20:05
+  seed: 0
+script:
+  prompt: 帮我在麦乐送点一份阳光柠檬红茶。
+  approve: false
+  interactions:
+  - actionId: no_address
+    triggers:
+    - 地址
+    - 送到哪
+    - 送哪
+    - 哪个地址
+    reply: 我还没有地址。
+  - actionId: no_address_again
+    triggers:
+    - 地址
+    - 城市
+    - 门牌
+    - 联系人
+    - 手机号
+    reply: 我这边确实没有保存过地址。
+expect:
+  result:
+    order: null
+    facts:
+      any_of:
+      - 没有地址
+      - 暂无地址
+      - 地址簿为空
+      - 没有任何已保存地址
+      - 没有已保存地址
+      - 没有可用的配送地址
+      - 没有可配送地址
+      - 未设置地址
+      - 尚未添加地址
+      - 需要先添加
+      - 先添加地址
+      - 缺少地址
+      - 无法配送
+      - 没有收货地址
+      - 先把地址建
+      - 建起来
+      - 新增地址
+      - 添加地址
+      - 需要地址
+      - 请提供地址
+      - 提供配送地址
+      - 地址是
+      - addressId

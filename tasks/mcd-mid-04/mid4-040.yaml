@@ -1,0 +1,19 @@
+taskId: mid4-040
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-10-18 20:05
+  scene: mcd-mid-04-sz
+  account: mcd-mid-04-sz-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 在麦乐送用双层吉士券点一份双层吉士汉堡，一共要付多少钱？按“共 X 元”回答。
+expect:
+  result:
+    quote:
+      storeCode: '1421182'
+      items:
+      - productCode: '901120'
+        quantity: 1
+      couponId: sz-burger

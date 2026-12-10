@@ -73,5 +73,5 @@ def test_coupon_invalid_fault_applies_to_account_coupon(client):
         {"type": "COUPON_INVALID", "target": "sandbox-lunch", "at": "start"},
     ])
     coupons = tool(client, "query-my-coupons", token="t-coupon").raise_for_status()
-    text = coupons.json()["result"]["content"][0]["text"]
-    assert "暂无可用优惠券" in text
+    result = coupons.json()["result"]
+    assert result["structuredContent"]["data"]["coupons"] == []

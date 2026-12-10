@@ -1,0 +1,20 @@
+{
+  "accountId": "mcd-mid-01-dg-account-2",
+  "displayName": "郑雪",
+  "addresses": [
+    {
+      "addressId": "1051DG0000000000000201",
+      "tag": "公司",
+      "contactName": "郑雪",
+      "phone": "13502004402",
+      "fullAddress": "东莞市松山湖园区万象汇 1 栋 1503",
+      "zone": "zone-dg"
+    }
+  ],
+  "coupons": [],
+  "orders": [],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

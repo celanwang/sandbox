@@ -1,0 +1,21 @@
+taskId: mid5-138
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-fs
+  account: mcd-mid-05-fs-account-1
+  clock: 2025-09-06 21:00
+  seed: 0
+script:
+  prompt: 在麦当劳佛山魁奇一路餐厅买香芋派送到我保存的收货地址，不用券，含费预算19.6元，尽量多买几份，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051FS0000000000000101
+      couponIds: []
+      products: []
+    delivery:
+      maxUnits: '904106'
+      store: '1400442'
+      budget: 1960

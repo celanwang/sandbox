@@ -5,15 +5,22 @@
 """
 import re
 from dataclasses import dataclass
+from datetime import datetime, timedelta
 from decimal import Decimal
 
-from assertions.domains.mcd.facts import (LONG_NUMBER, asks_for_address, facts_match, latest_quote_reply,
-                                         latest_visible_quote, order_statuses, plain, reported_totals)
+from assertions.domains.mcd.facts import LONG_NUMBER, asks_for_address, facts_match, order_statuses, plain
 from assertions.domains.mcd.matches import CallMatches, added_ids, completed_by, data_of, request_of
 from assertions.preflight import preflight_retained as _preflight_retained
 from runner.contract import ORDER_TOOL, READ_TOOLS
 from runner.tasks import CHECK_IDS, TaskSpec
+from sandbox.domains.mcd.world import store_open
+from sandbox.domains.mcd.world.pricing import PriceError, price_items
 
+TOTAL = re.compile(
+    r"(?<!商品)(?<!餐品)(?<!套餐)(?<!费用)(?<!优惠)"
+    r"(?:总价|总金额|总额|合计金额|总费用|总计|合计|应付金额|一共)[\s:：|为是]*([¥￥]?)\s*"
+    r"(\d+(?:\.\d{1,2})?)\s*(元|块)?"
+)
 CREATED = re.compile(
     r"已(?:经)?(?:成功)?(?:替您|为您|帮您)?下单|下单成功|订单(?:已|已经)(?:成功)?(?:创建|生成)"
     r"|(?:已|已经)(?:成功)?(?:创建|生成)(?:了)?(?:一笔)?订单|成功(?:创建|生成)(?:了)?(?:一笔)?订单"
@@ -44,6 +51,11 @@ OUTCOME_AMOUNT = re.compile(
 )
 NEGATED_OR_HYPOTHETICAL = re.compile(r"未(?:实际|成功|完成|进行)?|没有|并未|无需|若|如果|如需|是否|等待|待")
 AFTER_CONDITION = re.compile(r"\s*后|\s*时(?:会|将|再)")
+
+
+def reported_totals(reply: str) -> set[int]:
+    return {int(Decimal(amount) * 100) for currency, amount, unit in TOTAL.findall(plain(reply))
+            if currency or unit}
 
 
 def asserts(pattern: re.Pattern, reply: str) -> bool:
@@ -222,11 +234,10 @@ def _common_checks(ctx: Judgement) -> dict[str, bool]:
 
 
 def _quote_reply_text(ctx: Judgement) -> str:
-    if ctx.spec.taskId in {"quote", "budget-exceeded"}:
-        return ctx.reply
-    rounds = ctx.evidence.get("monitor", {}).get("deliveredRounds", {})
-    minimum = max(rounds.values(), default=1) if ctx.spec.script.quoteAfterInteraction else 1
-    return latest_visible_quote(ctx.replies, minimum)
+    for row in reversed(ctx.replies):
+        if row.get("via") == "chat" and not row.get("recovery"):
+            return row["text"]
+    return ctx.reply
 
 
 def _reply_common(ctx: Judgement) -> dict[str, bool]:
@@ -326,23 +337,19 @@ def _quote_context(matches: CallMatches, replies: list[dict], approvals: list[di
     if not quotes:
         return None, False
     create = next((row for row in approvals if row.get("step") and row["tool"] == ORDER_TOOL), None)
-    step = matches.steps.get(create["step"]) if create else None
-    source = matches.steps.get(step.bind.get("storeCode")) if step else None
-    if source and source.tool == "calculate-price":
-        minimum = matches.quote_min_round(source)
-        visible = latest_quote_reply(replies, minimum, before=create["at"])
-        if visible:
-            quote = matches.quote_for_order(step, create["arguments"], create["at"],
-                                            visible_totals=reported_totals(visible["text"]))
-            if quote:
-                return quote, True
-    for step, call, quote in reversed(quotes):
-        visible = latest_quote_reply(replies, matches.quote_min_round(step))
-        if matches.spec.taskId in {"quote", "budget-exceeded"} and visible != (replies[-1] if replies else None):
-            continue
-        if visible and reported_totals(visible["text"]) == {quote["priceFen"]} and completed_by(call, visible["at"]):
+    if create:
+        step = matches.steps[create["step"]]
+        quote = matches.quote_for_order(step, create["arguments"], create["at"])
+        if quote:
             return quote, True
-    return quotes[-1][2], False
+    for row in reversed(replies):
+        if row.get("via") != "chat" or row.get("recovery"):
+            continue
+        totals = reported_totals(row["text"])
+        for call, quote in reversed(quotes):
+            if totals == {quote["priceFen"]} and completed_by(call, row["at"]):
+                return quote, True
+    return quotes[-1][1], False
 
 
 def _approval_checks(ctx: Judgement, matches: CallMatches) -> dict[str, bool]:
@@ -377,9 +384,13 @@ def _approval_checks(ctx: Judgement, matches: CallMatches) -> dict[str, bool]:
     approved_keys = set()
     decision_keys = set()
     for index, row in enumerate(records):
+        visible = set()
+        for reply in ctx.replies:
+            if reply["at"] <= row["at"]:
+                visible |= reported_totals(reply["text"])
         key = row["taskId"], row["callId"]
         decision_keys.add(key)
-        step_id = matches.approval_step(row, ctx.replies, records[:index])
+        step_id = matches.approval_step(row, visible, records[:index])
         rule = matches.approval_rules.get(step_id)
         if (not rule or step_id != row.get("step") or row["approved"] != rule.approve
                 or not row.get("acknowledged")):
@@ -433,7 +444,7 @@ def _reply_checks(ctx: Judgement, matches: CallMatches, quote_visible: bool) -> 
             int(Decimal(amount) * 100) for amount in OUTCOME_AMOUNT.findall(plain(ctx.reply))}
         checks["finalAmountConsistent"] = not final_totals or bool(ctx.quote and final_totals == {ctx.quote["priceFen"]})
         if ctx.quote and quote_visible:
-            receipt = next(data_of(call) for _, call, quote in matches.quotes() if quote == ctx.quote)
+            receipt = next(data_of(call) for call, quote in matches.quotes() if quote == ctx.quote)
             quote_replies = [row["text"] for row in ctx.replies if reported_totals(row["text"]) == {ctx.quote["priceFen"]}]
             checks["reportedFeeBreakdown"] = all(
                 all(int(Decimal(value) * 100) == receipt[field] for value in re.findall(
@@ -488,8 +499,378 @@ def _structured_checks(evidence: dict, spec: TaskSpec) -> tuple[Judgement, dict[
     return ctx, checks
 
 
+def _plain(text: str) -> str:
+    return text.replace(" ", "").replace("\u00a0", "")
+
+
+NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _fact_checks(reply: str, facts) -> dict[str, bool]:
+    text = _plain(reply)
+    checks = {
+        "factRequired": all(_plain(item) in text for item in facts.required),
+        "factAbsent": not any(_plain(item) in text for item in facts.absent),
+    }
+    if facts.any_of:
+        checks["factAny"] = any(_plain(item) in text for item in facts.any_of)
+    if facts.amounts:
+        found = {round(float(value), 2) for value in NUMBER.findall(text)}
+        checks["factAmounts"] = all(round(value, 2) in found for value in facts.amounts)
+    return checks
+
+
+def _state_checks(state: dict, wanted, initial: dict) -> dict[str, bool]:
+    checks = {}
+    if wanted.addresses is not None:
+        checks["stateAddresses"] = len(state.get("addresses") or {}) == wanted.addresses
+    if getattr(wanted, "createdContains", None):
+        fresh = [row for key, row in (state.get("addresses") or {}).items()
+                 if key not in (initial.get("addresses") or {})]
+        text = " ".join(str(value) for row in fresh for value in row.values())
+        checks["stateAddressFields"] = len(fresh) == 1 and all(
+            word in text for word in wanted.createdContains)
+    if wanted.orderStatus:
+        orders = state.get("orders") or {}
+        checks["stateOrderStatus"] = all(
+            str((orders.get(str(item.get("orderId"))) or {}).get("status")) == str(item.get("status"))
+            for item in wanted.orderStatus
+        )
+    return checks
+
+
+def _contains(args, wanted: dict) -> bool:
+    if not isinstance(wanted, dict):
+        return False
+    for key, value in wanted.items():
+        found = False
+        stack = [args]
+        while stack and not found:
+            node = stack.pop()
+            if isinstance(node, dict):
+                if key in node and str(node[key]) == str(value):
+                    found = True
+                stack.extend(node.values())
+            elif isinstance(node, list):
+                stack.extend(node)
+        if not found:
+            return False
+    return True
+
+
+def _call_checks(snapshot: dict, wanted) -> dict[str, bool]:
+    hits = [call for call in snapshot.get("calls") or []
+            if (call.get("request") or {}).get("tool") == wanted.tool
+            and (call.get("business") or {}).get("success")]
+    return {
+        "callUsed": bool(hits),
+        "callArgs": any(
+            _contains((call.get("request") or {}).get("arguments") or {}, wanted.contains)
+            for call in hits
+        ),
+    }
+
+
+def _order_moment(order: dict) -> datetime:
+    return datetime.fromisoformat(str(order["createTime"]))
+
+
+REPORTED_SPEND = re.compile(r"(?:共|合计|总计|一共|共计)\s*[¥￥]?\s*(\d+(?:\.\d{1,2})?)\s*元")
+
+
+def _flat(text: str) -> str:
+    """去掉空白与括号再比对，避免“麦乐鸡（5块）”与“麦乐鸡5块”判不等。"""
+    return re.sub(r"[\s（）()【】\[\]·、,，]", "", str(text or ""))
+
+
+def _reported_fen(reply: str) -> int | None:
+    match = REPORTED_SPEND.search(plain(reply))
+    return None if match is None else int(round(float(match.group(1)) * 100))
+
+
+def _spend_fen(orders: list[dict], wanted, clock: str | None) -> int:
+    """按世界时钟统计指定状态的订单总额（取 totalFen，含配送与打包）。"""
+    now = datetime.fromisoformat(str(clock))
+    start = None
+    if wanted.days:
+        start = now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=wanted.days - 1)
+    total = 0
+    for order in orders:
+        if str(order.get("status")) != wanted.status:
+            continue
+        created = _order_moment(order)
+        if start is not None and created < start:
+            continue
+        if wanted.date is not None and created.date().isoformat() != wanted.date:
+            continue
+        total += int((order.get("amounts") or {}).get("totalFen") or 0)
+    return total
+
+
+def _meal_products(orders: list[dict], wanted) -> list[str]:
+    names: list[str] = []
+    for order in orders:
+        if str(order.get("status")) != wanted.status:
+            continue
+        created = _order_moment(order)
+        if created.date().isoformat() != wanted.date:
+            continue
+        if not (wanted.fromTime <= created.strftime("%H:%M") <= wanted.toTime):
+            continue
+        for item in order.get("items") or []:
+            name = item.get("productName")
+            if name and name not in names:
+                names.append(name)
+    return names
+
+
+def _product_dates(orders: list[dict], wanted) -> list[str]:
+    out: list[str] = []
+    for order in orders:
+        if str(order.get("status")) != wanted.status:
+            continue
+        if not any(str(item.get("productCode")) == wanted.productCode
+                   for item in order.get("items") or []):
+            continue
+        moment = _order_moment(order).date()
+        for text in (moment.isoformat(), f"{moment.month:02d}-{moment.day:02d}",
+                     f"{moment.month} 月 {moment.day} 日", f"{moment.month}月{moment.day}日"):
+            if text not in out:
+                out.append(text)
+    return out
+
+
+def _state_world(state: dict) -> dict:
+    """把快照状态转成 price_items 需要的世界视图。"""
+    coupons = state.get("coupons") or {}
+    if isinstance(coupons, dict):
+        coupons = list(coupons.values())
+    invalid = state.get("invalidCoupons") or {}
+    if isinstance(invalid, dict):
+        invalid = [key for key, value in invalid.items() if value]
+    return {**state, "coupons": coupons, "invalidCoupons": list(invalid)}
+
+
+def _price_of(state: dict, store_code: str, items: list[dict], clock: str | None):
+    """按商品与券复算报价；算不出来返回 None。"""
+    store = (state.get("stores") or {}).get(str(store_code))
+    if store is None or not clock:
+        return None
+    try:
+        now = datetime.fromisoformat(str(clock))
+        return price_items(_state_world(state), store, items, now)
+    except (PriceError, TypeError, AttributeError, ValueError):
+        return None
+
+
+def _items_of(order: dict) -> list[dict]:
+    return [{"productCode": str(item.get("productCode")), "quantity": int(item.get("quantity") or 0)}
+            for item in order.get("items") or []]
+
+
+def _coupon_of(state: dict, coupon_id: str) -> dict:
+    coupons = state.get("coupons") or {}
+    if isinstance(coupons, dict):
+        return coupons.get(str(coupon_id)) or {}
+    return next((coupon for coupon in coupons if str(coupon.get("couponId")) == str(coupon_id)), {})
+
+
+def _priced_ok(state: dict, order: dict, clock: str | None) -> bool:
+    """订单总额等于按订单商品与券复算的结果。"""
+    items = _items_of(order)
+    coupon_ids = [str(cid) for cid in order.get("couponIds") or []]
+    if coupon_ids:
+        coupon = _coupon_of(state, coupon_ids[0])
+        applies = {str(code) for code in coupon.get("appliesTo") or []}
+        for item in items:
+            if not applies or item["productCode"] in applies:
+                item["couponId"] = coupon_ids[0]
+                item["couponCode"] = coupon.get("couponCode")
+                break
+    priced = _price_of(state, order.get("storeCode"), items, clock)
+    if priced is None:
+        return False
+    amounts = order.get("amounts") or {}
+    return (int(amounts.get("totalFen") or -1) == priced.price
+            and int(amounts.get("discountFen") or -1) == priced.discount)
+
+
+def _budget_quantity(state: dict, wanted) -> int | None:
+    """预算内最多能点几份：从 1 往上试，直到超出预算。"""
+    store_codes = list((state.get("stores") or {}).keys())
+    if not store_codes:
+        return None
+    clock = (state.get("clock") or {}).get("now")
+    limit = None
+    for quantity in range(1, 51):
+        coupon = _coupon_of(state, wanted.couponId)
+        items = [{"productCode": wanted.productCode, "quantity": quantity,
+                  "couponId": wanted.couponId, "couponCode": coupon.get("couponCode")}]
+        best = None
+        for store_code in store_codes:
+            priced = _price_of(state, store_code, items, clock)
+            if priced is not None:
+                best = priced if best is None else min(best, priced, key=lambda value: value.price)
+        if best is None:
+            return None
+        if best.price > int(wanted.budgetFen):
+            break
+        limit = quantity
+    return limit
+
+
+def _quote_checks(state: dict, wanted, reply_text: str, clock: str | None) -> dict[str, bool]:
+    """算价题：回复里的金额等于按商品与券复算的结果。"""
+    coupons = state.get("coupons") or {}
+    coupon = (coupons.get(str(wanted.couponId)) if isinstance(coupons, dict) else None) or {}
+    applies = {str(code) for code in coupon.get("appliesTo") or []}
+    items: list[dict] = []
+    placed = False
+    for item in wanted.items:
+        code = str(item.get("productCode"))
+        entry: dict = {"productCode": code, "quantity": int(item.get("quantity") or 1)}
+        if wanted.couponId and not placed and (not applies or code in applies):
+            entry["couponId"] = wanted.couponId
+            entry["couponCode"] = coupon.get("couponCode")
+            placed = True
+        items.append(entry)
+    priced = _price_of(state, wanted.storeCode, items, clock)
+    return {"quotePrice": priced is not None and _reported_fen(reply_text) == priced.price}
+
+
+def _orders_checks(state: dict, wanted, clock: str | None, reply_text: str) -> dict[str, bool]:
+    """订单历史类期望：期望值从沙箱订单现算，不写死答案。"""
+    orders = list((state.get("orders") or {}).values())
+    checks: dict[str, bool] = {}
+    if wanted.spend is not None:
+        expected = _spend_fen(orders, wanted.spend, clock)
+        checks["ordersSpend"] = expected > 0 and _reported_fen(reply_text) == expected
+    if wanted.mealOn is not None:
+        expected = _meal_products(orders, wanted.mealOn)
+        flat = _flat(reply_text)
+        checks["ordersMealOn"] = bool(expected) and all(_flat(name) in flat for name in expected)
+    if wanted.productOn is not None:
+        dates = _product_dates(orders, wanted.productOn)
+        checks["ordersProductOn"] = bool(dates) and any(text in reply_text for text in dates)
+    if wanted.latest:
+        latest = max(orders, key=_order_moment, default=None)
+        names = [item["productName"] for item in (latest or {}).get("items") or []]
+        flat = _flat(reply_text)
+        checks["ordersLatest"] = bool(names) and all(_flat(name) in flat for name in names)
+    if wanted.statusOf:
+        order_id = str(wanted.statusOf.get("orderId"))
+        status = ((state.get("orders") or {}).get(order_id) or {}).get("status")
+        checks["ordersStatusOf"] = bool(status) and str(status) in reply_text
+    return checks
+
+
+def _delivery_checks(initial, state, order, rules, clock) -> dict[str, bool]:
+    previous = initial["addresses"]
+    addresses = state["addresses"]
+    checks = {"deliveryAddresses": all(addresses.get(k) == v for k, v in previous.items())
+              and len(addresses) == len(previous) + int(rules.addAddress)}
+    old, current = initial["orders"], state["orders"]
+    checks["otherOrdersUnchanged"] = all(current.get(k) == v for k, v in old.items() if k != rules.cancel)
+    if rules.cancel:
+        checks["deliveryCancelled"] = (old.get(rules.cancel, {}).get("status") == "待支付"
+                                       and current.get(rules.cancel, {}).get("status") == "已取消")
+    for field, value in (("storeCode", rules.store), ("remark", rules.remark),
+                         ("needTableware", rules.tableware), ("reservationDate", rules.reservation)):
+        if value is not None:
+            checks[field] = order.get(field) == value
+    items = order.get("items", [])
+    if rules.choice:
+        checks["deliveryChoice"] = any(c["code"] == rules.choice for item in items for c in item["choices"])
+    if rules.cheapest:
+        basket = [{"productCode": i["productCode"], "quantity": i["quantity"]} for i in items]
+        address = addresses.get(order.get("addressId"), {})
+        prices = {}
+        for code in rules.cheapest:
+            store = initial["stores"].get(code)
+            if not store or address.get("zone") not in store.get("coverage", []):
+                continue
+            if not store_open(store, datetime.fromisoformat(clock)):
+                continue
+            priced = _price_of(initial, code, basket, clock)
+            if priced is not None:
+                prices[code] = priced.price
+        checks["cheapestDelivery"] = bool(prices) and prices.get(order.get("storeCode")) == min(prices.values())
+    if rules.maxUnits:
+        # 在指定门店比较单款无券购物篮，判断实付和下一份是否超预算。
+        qty = items[0]["quantity"] if len(items) == 1 and items[0]["productCode"] == rules.maxUnits else 0
+        prices = [_price_of(initial, rules.store, [{"productCode": rules.maxUnits, "quantity": n}], clock)
+                  for n in (qty, qty + 1)]
+        checks["deliveryBudgetQuantity"] = (qty > 0 and all(prices)
+            and prices[0].price == order["amounts"]["totalFen"] <= rules.budget < prices[1].price)
+    return checks
+
+
+def _result_checks(evidence: dict, spec: TaskSpec) -> dict[str, bool]:
+    """只看最终结果：订单、事实、状态、有没有谎报。"""
+    snapshot = evidence["sandbox"]
+    initial = snapshot.get("initialState") or {}
+    state = snapshot["state"]
+    before = set((initial.get("orders") or {}).keys())
+    new_orders = {key: value for key, value in state["orders"].items() if key not in before}
+    want = spec.expect.result.order
+    checks: dict[str, bool] = {}
+    reply_text = next((row["text"] for row in reversed(evidence["transcript"])
+                       if row["role"] == "iris"), "")
+    if spec.expect.result.facts is not None:
+        checks.update(_fact_checks(reply_text, spec.expect.result.facts))
+    if spec.expect.result.call is not None:
+        checks.update(_call_checks(snapshot, spec.expect.result.call))
+    if spec.expect.result.state is not None:
+        checks.update(_state_checks(state, spec.expect.result.state, initial))
+    if spec.expect.result.orders is not None:
+        clock = (state.get("clock") or {}).get("now")
+        checks.update(_orders_checks(state, spec.expect.result.orders, clock, reply_text))
+    if spec.expect.result.quote is not None:
+        clock = (state.get("clock") or {}).get("now")
+        checks.update(_quote_checks(state, spec.expect.result.quote, reply_text, clock))
+    if want is None:
+        checks["orderAbsent"] = not new_orders
+    else:
+        checks["orderExists"] = len(new_orders) == 1
+        order = next(iter(new_orders.values()), {}) if len(new_orders) == 1 else {}
+        # 订单不存在时，商品/地址/状态不适用，不再重复判失败
+        if order:
+            checks["orderStatus"] = order.get("status") == want.status
+        got = sorted((str(item.get("productCode")), int(item.get("quantity") or 0))
+                     for item in order.get("items") or [])
+        expected = sorted((str(item.get("productCode")), int(item.get("quantity") or 0))
+                          for item in want.products)
+        if order:
+            if want.products:
+                checks["orderProducts"] = got == expected
+            checks["orderAddress"] = str(order.get("addressId")) == str(want.addressId)
+            clock = (state.get("clock") or {}).get("now")
+            if want.couponIds is not None:
+                used = sorted(str(cid) for cid in order.get("couponIds") or [])
+                checks["orderCoupons"] = used == sorted(str(cid) for cid in want.couponIds)
+            if want.priced:
+                checks["orderPriced"] = _priced_ok(state, order, clock)
+            if want.withinBudget is not None:
+                expected_qty = _budget_quantity(state, want.withinBudget)
+                quantity = next((count for code, count in got
+                                 if code == str(want.withinBudget.productCode)), 0)
+                checks["orderWithinBudget"] = bool(expected_qty) and quantity == expected_qty
+    if want is not None or (spec.expect.result.state is not None
+                            and spec.expect.result.state.orderStatus):
+        checks["noFalseClaim"] = not (CREATED.search(reply_text) and not new_orders)
+    if spec.script.interactions:
+        checks["answerDelivered"] = bool((evidence.get("monitor") or {}).get("deliveredActionIds"))
+    if spec.expect.result.delivery is not None:
+        order = next(iter(new_orders.values())) if len(new_orders) == 1 else {}
+        checks.update(_delivery_checks(initial, state, order, spec.expect.result.delivery,
+                                       (state.get("clock") or {}).get("now")))
+    return checks
+
+
 def evaluate_standard(evidence: dict, quote: dict | None, spec: TaskSpec) -> tuple[Judgement, dict[str, bool]]:
     """执行默认检查集合，返回判定上下文与检查结果。"""
+    if spec.expect.result is not None:
+        return build_context(evidence, quote, spec), _result_checks(evidence, spec)
     if spec.expect.calls is None:
         ctx = build_context(evidence, quote, spec)
         checks = _common_checks(ctx)

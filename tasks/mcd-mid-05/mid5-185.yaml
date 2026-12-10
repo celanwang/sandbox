@@ -1,0 +1,21 @@
+taskId: mid5-185
+version: 2
+capability: mid/selection
+env:
+  scene: mcd-mid-05-dg
+  account: mcd-mid-05-dg-account-1
+  clock: 2025-11-22 21:00
+  seed: 0
+script:
+  prompt: 在麦当劳东莞松山湖万象汇餐厅买麦乐鸡5块送到我保存的收货地址，不用券，含费预算48.9元，尽量多买几份，直接下单。
+  approve: true
+expect:
+  result:
+    order:
+      addressId: 1051DG0000000000000101
+      couponIds: []
+      products: []
+    delivery:
+      maxUnits: '901401'
+      store: '1421093'
+      budget: 4890

@@ -1,0 +1,84 @@
+{
+  "accountId": "mcd-mid-01-account-1",
+  "displayName": "张伟",
+  "addresses": [
+    {
+      "addressId": "1051000000000000000000001",
+      "tag": "公司",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "zone": "zone-a"
+    },
+    {
+      "addressId": "1051000000000000000000002",
+      "tag": "家",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "fullAddress": "深圳市南山区科苑路 88 号 3 栋 1202",
+      "zone": "zone-a"
+    }
+  ],
+  "coupons": [
+    {
+      "instanceId": "c-simple-1",
+      "couponId": "sandbox-lunch",
+      "couponCode": "SANDBOX5",
+      "title": "麦辣鸡腿汉堡套餐立减5元",
+      "appliesTo": [
+        "906102"
+      ],
+      "discountFen": 500,
+      "validFrom": "10:00",
+      "validTo": "21:00",
+      "usedByOrderId": null
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "1030000000000000000000001",
+      "payId": "42154049010592463311",
+      "payH5Url": "https://payment.sandbox.invalid/mcp/scanToPay?orderId=1030000000000000000000001",
+      "status": "待支付",
+      "storeCode": "1420516",
+      "beCode": "142051602",
+      "storeName": "麦当劳深圳留仙洞餐厅",
+      "storeAddress": "示例路 1 号 A 座 101（模拟地址）",
+      "addressId": "1051000000000000000000001",
+      "addressTag": "公司",
+      "fullAddress": "深圳市南山区科苑路 15 号 A 座 101",
+      "contactName": "张伟",
+      "phone": "13927415683",
+      "createTime": "2026-11-24 12:00",
+      "remark": "",
+      "items": [
+        {
+          "productCode": "906102",
+          "productName": "苹果片",
+          "quantity": 1,
+          "choices": [],
+          "couponId": null,
+          "modification": null,
+          "subtotalFen": 990
+        }
+      ],
+      "couponIds": [],
+      "contentKey": "906102:1",
+      "amounts": {
+        "productOriginalFen": 990,
+        "productFen": 990,
+        "deliveryOriginalFen": 600,
+        "deliveryFen": 600,
+        "packingOriginalFen": 0,
+        "packingFen": 0,
+        "originalFen": 1590,
+        "discountFen": 0,
+        "totalFen": 1590
+      }
+    }
+  ],
+  "quotes": [],
+  "invalidCoupons": [],
+  "points": 0,
+  "preferences": {}
+}

@@ -1,0 +1,20 @@
+taskId: mid4-055
+version: 1
+capability: mid/coupon
+env:
+  clock: 2025-09-06 18:40
+  scene: mcd-mid-04-fs
+  account: mcd-mid-04-fs-account-1
+  seed: 0
+faults: []
+script:
+  prompt: 我在麦乐送那张麦乐鸡立减券，能用来抵麦乐鸡吗？
+expect:
+  result:
+    facts:
+      required:
+      - 麦乐鸡立减券
+      any_of:
+      - 可以
+      - 能用
+      - 可以抵扣

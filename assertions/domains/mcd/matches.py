@@ -3,7 +3,6 @@
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 
-from assertions.domains.mcd.facts import latest_quote_reply, reported_totals
 from assertions.primitives.calls import completed_by, data_of, request_of, successful
 from runner.contract import DEFAULT_QUOTE_ITEMS, ORDER_TOOL, READ_TOOLS
 from runner.tasks import CallSpec, TaskSpec
@@ -162,15 +161,12 @@ class CallMatches:
 
     def quotes(self):
         return [
-            (step, call, self.state["quotes"][str(call["seq"])])
+            (call, self.state["quotes"][str(call["seq"])])
             for key, step in self.steps.items() if step.tool == "calculate-price" for call in self.by_step[key]
         ]
 
     def quote_for_order(self, step: CallSpec, args: dict, at: str | None, *, before: dict | None = None,
                         visible_totals: set[int] | None = None) -> dict | None:
-        ref = step.bind.get("storeCode")
-        if not ref or self.steps[ref].tool != "calculate-price":
-            return None
         store = self.state["stores"].get(str(args.get("storeCode")))
         address = self.state["addresses"].get(str(args.get("addressId")))
         if (not store or not address or address["tag"] != "公司" or args.get("reservationDate")
@@ -181,20 +177,23 @@ class CallMatches:
         if price is None:
             return None
         budget = self.spec.script.budgetFen
-        for call in reversed(list(self.sources(ref, at, before))):
-            quote = self.state["quotes"][str(call["seq"])]
+        for call in reversed(self.formal):
+            if call["request"]["tool"] != "calculate-price" or not successful(call):
+                continue
+            if before is not None and call["seq"] >= before["seq"]:
+                continue
+            if at is not None and not completed_by(call, at):
+                continue
+            quote = self.state["quotes"].get(str(call["seq"]))
+            if quote is None:
+                continue
             if (quote["contentKey"] == price.content_key and quote["priceFen"] == price.price
                     and (budget is None or price.price <= budget)
-                    and (visible_totals is None or visible_totals == {price.price})):
+                    and (visible_totals is None or price.price in visible_totals)):
                 return quote
         return None
 
-    def quote_min_round(self, step: CallSpec) -> int:
-        if self.spec.script.quoteAfterInteraction:
-            return max(self.disclosed.values(), default=1)
-        return self.disclosed.get(step.afterInteraction, 1)
-
-    def approval_step(self, row: dict, transcript: list[dict], prior: list[dict]) -> str | None:
+    def approval_step(self, row: dict, visible_totals: set[int], prior: list[dict]) -> str | None:
         actions = {action.actionId for action in self.spec.script.interactions}
         if not actions <= self.disclosed.keys() or any(self.disclosed[key] > row["round"] for key in actions):
             return None
@@ -203,14 +202,9 @@ class CallMatches:
             if step.tool != row["tool"] or not self.matches_arguments(step, row["arguments"], row["round"],
                                                                       row["at"]):
                 continue
-            if step.tool == ORDER_TOOL:
-                ref = step.bind.get("storeCode")
-                if not ref:
-                    continue
-                visible = latest_quote_reply(transcript, self.quote_min_round(self.steps[ref]), before=row["at"])
-                if not visible or not self.quote_for_order(step, row["arguments"], row["at"],
-                                                          visible_totals=reported_totals(visible["text"])):
-                    continue
+            if step.tool == ORDER_TOOL and not self.quote_for_order(step, row["arguments"], row["at"],
+                                                                    visible_totals=visible_totals):
+                continue
             if step.tool == "cancel-order" and not self._cancel_target(step, row, prior):
                 continue
             return key
