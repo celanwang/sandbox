@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from sandbox.domains.mcd import manifest as mcd
+from sandbox.domains.ride import manifest as ride
 from sandbox.domains.weibo import manifest as weibo
 
 
@@ -47,6 +48,7 @@ def _manifest(name: str, module) -> DomainManifest:
 MANIFESTS: dict[str, DomainManifest] = {
     "mcd": _manifest("mcd", mcd),
     "weibo": _manifest("weibo", weibo),
+    "ride": _manifest("ride", ride),
 }
 
 

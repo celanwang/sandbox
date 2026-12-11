@@ -53,8 +53,8 @@ class ApprovalContext:
 
     def prior_for(self, name: str) -> list[dict]:
         """只属于本领域的审批决定；其他领域的决定不影响本领域“是否已经批过”的判断。"""
-        tools = manifest_for(name).tools
-        return [row for row in self.prior if row.get("tool") in tools]
+        manifest = manifest_for(name)
+        return [row for row in self.prior if owns_approval(manifest, row.get("tool"))]
 
     def view(self, name: str) -> tuple[object, dict]:
         """本领域的任务和快照视图。单领域任务原样返回；多领域任务与判分一样切出本领域。"""
@@ -125,9 +125,10 @@ DISABLED_URL = "http://127.0.0.1:9/disabled"    # 本机 9 端口没有服务，
 
 
 from runner.domains.mcd import McDelivery  # noqa: E402
+from runner.domains.ride import Ride  # noqa: E402
 from runner.domains.weibo import Weibo  # noqa: E402
 
-DOMAINS: dict[str, RunnerDomain] = {domain.name: domain for domain in (McDelivery(), Weibo())}
+DOMAINS: dict[str, RunnerDomain] = {domain.name: domain for domain in (McDelivery(), Weibo(), Ride())}
 
 
 def get_domain(name: str) -> RunnerDomain:
@@ -165,11 +166,14 @@ def iris_connection(task, sandbox_url: str, episode_id: str, token: str, workdir
     回归模式与 runner.connect 共用这一处，启用、禁用和局号只在这里决定。
     """
     names = task_domains(task)
+    entries = {entry.name: entry for entry in task.env.domains or []}
     env: dict[str, str] = {}
     for name, domain in DOMAINS.items():
         if name in names:
+            # 要在 Iris 本机预置数据的领域（打车的常用地址）需要知道本局用的场景和账户
+            extra = {"entry": entries.get(name)} if getattr(domain, "uses_task_entry", False) else {}
             env.update(domain.connect_iris(sandbox_url.rstrip("/"), episode_id, token, Path(workdir),
-                                           scoped=len(names) > 1))
+                                           scoped=len(names) > 1, **extra))
         else:
             env.update(domain.disconnect_iris(Path(workdir)))
     return env

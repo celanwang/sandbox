@@ -1,0 +1,17 @@
+taskId: s0-rd-order
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: ride, scene: shenzhen, account: alice}
+faults: []
+script:
+  prompt: |
+    请委派给打车助手，在深圳市从常用地址“家”打车去宝安机场T3航站楼，询价后直接叫最便宜的那个车型。
+  approvals: [{call: order}]
+expect:
+  calls:
+    - {id: quote, tool: tms-estimate-price, args: {from: sz-home, to: sz-airport}}
+    - {id: order, tool: tms-book-order, args: {riderClassify: discount, from: sz-home, to: sz-airport}}
+  reply: {fromCalls: [order]}

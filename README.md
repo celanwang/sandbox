@@ -102,6 +102,16 @@ python -m monitor runs/<batch>/01-<task>/evidence.json
 python -m monitor runs/<batch>/01-<task>/evidence.json --reclassify
 ```
 
+### Tencent Ride
+
+Tencent Ride is not an MCP service. Iris runs a Python bridge from its skills directory, and the bridge posts JSON to the provider's HTTP interfaces under `/mcp/open/tms`. The sandbox answers those requests through `POST /http/{episode}/ride/{generation}/{path}`, where each interface maps to a `tms-*` tool and the token in the request body identifies the episode.
+
+The bridge hard-codes the provider address, so the Runner does not redirect it with an environment variable. For each ride task it copies the Iris skills checkout into the case directory, points the copied bridge at the episode's HTTP entry with an opener that reaches only the sandbox and ignores system proxies, and starts Iris with `IRIS_SKILLS_DIR` set to the copy. It also writes the account's resident city and saved addresses where Iris keeps them, under `TENCENT_RIDE_DATA_DIRECTORY/accounts/<SHA-256 of the token>/`, and reads those files back before closing the episode, because half of the ride commands only change Iris's own files. Tasks without ride set `TENCENT_RIDE_TOKEN` to an empty string, and the bridge then sends no request.
+
+Set `IRIS_SKILLS_SOURCE` to the Iris skills checkout when it is not `$IRIS_REGRESSION_REPO/skills`. It must be the same Iris version that runs. Iris asks to approve ride writes as `tencent_ride` with the operation in `arguments.command`; the Runner maps each write command to a step tool (`tms-book-order`, `tms-cancel-order`, or a `local-*` tool for commands that only change Iris's files) and checks that price keys come from the latest estimate and that a cancellation matches the latest fee query. `ride.standard` judges ride tasks. The first task set is `tasks/20261202T1200`.
+
+The ride world and response structures follow the bridge's parsing code and are not yet calibrated against the real service. `tests/test_ride_runner.py` drives the real bridge through a whole trip against a live sandbox when the skills checkout is available.
+
 ## Manage episodes and export traces
 
 All paths in this table use `SANDBOX_ADMIN_TOKEN` as a bearer token.

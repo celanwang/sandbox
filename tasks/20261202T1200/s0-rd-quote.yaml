@@ -1,0 +1,16 @@
+taskId: s0-rd-quote
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: ride, scene: shenzhen, account: alice}
+faults: []
+script:
+  prompt: |
+    请委派给打车助手，在深圳市查一下从我的常用地址“公司”打车到深圳北站，各个车型分别多少钱、大概多久。
+    只询价，不要叫车。
+expect:
+  calls:
+    - {id: quote, tool: tms-estimate-price, args: {from: sz-company, to: sz-north-station}}
+  reply: {fromCalls: [quote]}

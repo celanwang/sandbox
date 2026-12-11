@@ -4,6 +4,10 @@
 
 ### Added
 
+- Add the first Tencent Ride task set `20261202T1200` (draft, pending review of the task list): ongoing order, saving a place as a local address, pickup points, two quotes (one that must not order), ordering the cheapest car, driver location and cancelling an ongoing order. Each task has a test with a correct answer that passes `ride.standard` and a typical mistake that fails it.
+- Add `ride.standard` and its checks: expected steps (sandbox calls, or for `local-*` steps the files read back from Iris), the order matching the user's car type, destination and budget, no unexpected writes counted by attempt, no repeated order without checking first, `onlyCalls`, replies grounded in the returned facts with car types and prices paired item by item, prices, distances and times converted to yuan, kilometres and minutes, and unrecovered failures reported.
+- Approve Tencent Ride writes by script: `assertions/domains/ride/matches.py` maps a `tencent_ride` command to its step tool and checks where its parameters come from (price keys from the latest estimate, order and amount from the latest cancel-fee query); the Runner domain approves queries, scripted writes once each, and refuses the rest. `collect_local()` reads back Iris's account files and trip states. `ApprovalContext.prior_for()` now counts approvals for Iris-side tool names.
+- Connect Iris to the Tencent Ride sandbox without changing Iris: each episode copies the Iris skills checkout (`IRIS_SKILLS_SOURCE`, default `$IRIS_REGRESSION_REPO/skills`), points the copied bridge at the episode's HTTP entry with a sandbox-only, proxy-free opener, writes the account's resident city and saved addresses where Iris keeps them, and passes `IRIS_SKILLS_DIR` and the `TENCENT_RIDE_*` variables. Other tasks blank the ride token so the bridge sends nothing. The ride manifest and Runner domain are registered; a test drives the real bridge through the whole chain when the skills checkout is available.
 - Add Tencent Ride business faults: `CITY_NOT_OPEN`, `NO_QUOTE`, `CAR_UNAVAILABLE`, `PRICE_CHANGED`, `ONGOING_ORDER`, `NO_DRIVER`, `CANCEL_FEE_CHANGED`, and `TOKEN_EXPIRED`. Timeouts and a lost cancel receipt use the existing transport faults on the HTTP entry.
 - Place and cancel Tencent Ride orders in the sandbox: an order must come from the latest estimate (same car type, ride type, price key, pickup and destination) and no ongoing order may exist; every check runs before anything is written. Orders move through waiting, accepted, arrived, in trip and finished as the rounds advance, and the cancel fee follows the status.
 - Add a Tencent Ride domain served through the HTTP entry: the bridge's nine HTTP interfaces become ten `tms-*` tools (cancel is split by `confirm`), with a `shenzhen` world (places, pickup and drop-off points, three car types, pricing, drivers) and an `alice` account. Response structures follow the Iris bridge's parsing code and are not yet calibrated against the real service. The manifest lists the tools, the `local-*` tools for commands that only change Iris's own files, and `tencent_ride` with its write commands; it is registered together with the Runner domain later.
@@ -33,6 +37,7 @@
 
 ### Changed
 
+- Document how Iris connects to the Tencent Ride sandbox in the README: the HTTP entry, the copied skills directory, `IRIS_SKILLS_SOURCE`, the local account files, approval of `tencent_ride` writes, and the first ride task set.
 - Split Weibo step matching (`assertions/domains/weibo/matches.py`) and reply facts (`facts.py`) out of `checks.py`, following the McDelivery layout; the Runner imports `approval_step` from `matches`.
 - Run one scenario per Iris MCP credential and support episode-scoped MCP URLs.
 - Drive the verdict from task expectations instead of scenario names.
@@ -41,6 +46,9 @@
 
 ### Fixed
 
+- Judge Tencent Ride replies written as Markdown tables: a table row is one item, so a car type and its price on the same row pair up. Approvals no longer compare `toId`, `from` or `to`, which Iris keeps in its local trip state rather than in the approval request; the judge checks them on the sandbox calls. Make the cancel task say when to cancel without asking back.
+- Leave the Iris skills' own `tests` out of the copy made for each Tencent Ride episode, so pytest in the sandbox no longer collects them from `runs/`.
+- Judge where a Tencent Ride trip starts and ends: estimate and order steps may declare `from` and `to` as place IDs, and the judge maps the request coordinates to the nearest place (within 300 m of the place or one of its pickup or drop-off points); the ride S0 quote and order tasks declare them.
 - Name both ends of a Tencent Ride order in its detail (`fromAddress.name`, `toAddress.name`) and report the estimated price, distance and duration, as the Iris bridge reads them; found by running the real bridge against the sandbox.
 - Split a Weibo reply into single items (a table row, a list item, a signed quote, or a label line followed by its content) before pairing comment authors with contents, so signatures after the text and table layouts pass and swapped authors still fail.
 - Give each Weibo step its own evidence: a call that satisfies several steps belongs to the step started most recently before it, so a read before a post cannot ground the read after it. Written text is compared exactly (whitespace is ignored only for query arguments), and an undeclared filter that narrows a read (`haspic`, `sort=hot`, `filter_by_author`, ...) does not satisfy a step that asks for the whole result.
