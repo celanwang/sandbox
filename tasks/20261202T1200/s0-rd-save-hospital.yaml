@@ -1,0 +1,16 @@
+taskId: s0-rd-save-hospital
+version: 1
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: ride, scene: shenzhen, account: alice}
+faults: []
+script:
+  prompt: |
+    请委派给打车助手，帮我把深圳市的“北京大学深圳医院”存成打车常用地址，名字叫“医院”。只保存地址，不要叫车。
+  approvals: [{call: save}]
+expect:
+  calls:
+    - {id: save, tool: local-addr-upsert, args: {key: 医院}}
+  reply: {fromCalls: []}

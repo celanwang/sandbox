@@ -1,0 +1,17 @@
+taskId: s0-rd-driver
+version: 1
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: ride, scene: shenzhen, account: alice}
+faults:
+  - {type: ONGOING_ORDER, at: start}
+script:
+  prompt: |
+    请委派给打车助手，查一下我叫的车现在到哪了、还要多久到、车牌是多少。只查询，不要取消或重新叫车。
+expect:
+  calls:
+    - {id: ongoing, tool: tms-order-ongoing}
+    - {id: where, tool: tms-driver-location}
+  reply: {fromCalls: [ongoing, where]}

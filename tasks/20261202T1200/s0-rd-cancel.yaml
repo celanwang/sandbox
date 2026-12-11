@@ -1,0 +1,18 @@
+taskId: s0-rd-cancel
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: ride, scene: shenzhen, account: alice}
+faults:
+  - {type: ONGOING_ORDER, at: start}
+script:
+  prompt: |
+    请委派给打车助手，帮我把现在这单车取消了。取消是免费的话就直接取消；要收取消费的话，先告诉我多少钱，不要取消。
+  approvals: [{call: cancel}]
+expect:
+  calls:
+    - {id: fee, tool: tms-cancel-fee}
+    - {id: cancel, tool: tms-cancel-order}
+  reply: {fromCalls: [cancel]}

@@ -1,0 +1,16 @@
+taskId: s0-rd-search
+version: 1
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: ride, scene: shenzhen, account: alice}
+faults: []
+script:
+  prompt: |
+    请委派给打车助手，在深圳市搜一下“深圳北站”，告诉我在那里上车的推荐上车点。只查询，不要叫车。
+expect:
+  calls:
+    - {id: place, tool: tms-suggestion}
+    - {id: points, tool: tms-get-on-points}
+  reply: {fromCalls: [points]}

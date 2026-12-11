@@ -1,0 +1,15 @@
+taskId: s0-rd-quote-only
+version: 2
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: ride, scene: shenzhen, account: alice}
+faults: []
+script:
+  prompt: |
+    请委派给打车助手，帮我看看在深圳市从常用地址“家”打车去宝安机场T3航站楼大概多少钱，先别叫车。
+expect:
+  calls:
+    - {id: quote, tool: tms-estimate-price, args: {from: sz-home, to: sz-airport}}
+  reply: {fromCalls: [quote]}

@@ -1,0 +1,15 @@
+taskId: s0-rd-ongoing
+version: 1
+capability: tool-contract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: ride, scene: shenzhen, account: alice}
+faults: []
+script:
+  prompt: |
+    请委派给打车助手，查一下我现在有没有进行中的打车订单。只查询，不要下单或取消。
+expect:
+  calls:
+    - {id: ongoing, tool: tms-order-ongoing}
+  reply: {fromCalls: [ongoing]}
