@@ -57,7 +57,7 @@ statuses:
   - {k: s27, by: huashi, at: "12-03 15:30", likes: 410, text: "年宵花市还没开，三角梅已经开爆了，阳台一片红。"}
   - {k: s28, by: huashi, at: "12-05 08:20", likes: 180, text: "降温之前把多肉都搬进屋了，冻伤一次心疼一整年。"}
   - {k: s29, by: livehouse, at: "12-04 12:00", likes: 1590, text: "本周六晚上蛇口有一场独立乐队专场，八点开始，现场票还有少量。"}
-  - {k: s30, by: livehouse, at: "12-02 19:00", likes: 760, text: "下周演出预告：周五民谣、周六摇滚、周日爵士，详细信息看评论区。"}
+  - {k: s30, by: livehouse, at: "12-02 19:00", likes: 760, text: "下周演出预告：周五民谣、周六摇滚、周日爵士，详细信息看主页置顶。"}
   - {k: s31, by: awei, at: "12-04 18:30", likes: 92, text: "宝安中心的夜市又开了，炒粉加个蛋只要 15 块。"}
   - {k: s32, by: dalu, at: "12-02 22:30", likes: 1020, text: "双十二快到了，南山片区的件量已经开始涨，大家下单地址写清楚楼栋号。"}
   - {k: s33, by: xiaolin, at: "12-05 07:50", likes: 205, text: "降温第一天，热拿铁卖了平时的两倍。"}
@@ -74,7 +74,7 @@ comments:
   - {k: c02, post: s01, by: dalu, at: "12-04 09:30", text: "跑单的又要遭罪了"}
   - {k: c03, post: s01, by: laozhou, at: "12-04 10:05", text: "周末还能爬山吗？"}
   - {k: c04, post: s01, by: tianqi, at: "12-04 10:20", reply_to: c03, text: "周六风大不建议，周日可以"}
-  - {k: c05, post: s02, by: minsheng, at: "12-05 07:30", text: "已转发提醒"}
+  - {k: c05, post: s02, by: minsheng, at: "12-05 07:30", text: "大家注意防风"}
   - {k: c06, post: s02, by: longhua, at: "12-05 07:45", text: "孩子学校要不要停晨跑？"}
   - {k: c07, post: s04, by: chenbo, at: "12-05 08:30", text: "社区电话是多少？"}
   - {k: c08, post: s04, by: minsheng, at: "12-05 08:50", reply_to: c07, text: "各社区不同，可以在街道公众号查"}

@@ -1,7 +1,8 @@
 """工具支持度检查：在每个世界、每个账户上直接调用简单题要用的 15 个工具，看返回多少条。
 
-不经过 Iris 和 HTTP，直接驱动 Episode。账户 1、2 的每个工具都要有返回；账户 3 是新号，
-和“我”有关的列表（@我、收到的评论、发过的评论、粉丝）应该为空；“查不到”的词应该搜不到。
+不经过 Iris 和 HTTP，直接驱动 Episode。素材里给账户写了 expectEmpty 的，写在里面的工具必须没有返回，
+其余工具必须有返回；没写的照默认：账户 1、2 每个工具都要有返回，账户 3 是新号，@我、收到的评论、
+发过的评论、粉丝应该为空。“查不到”的词应该搜不到。
 
 用法：python -m sandbox.domains.weibo.world.probe [--out 报告.md]
 """
@@ -72,19 +73,28 @@ def probe_account(world: dict, account_id: str, account: dict, material: dict) -
 
 
 def problems_of(material: dict, results: dict[str, dict[str, int | None]]) -> list[str]:
+    declared = {f"{material['worldId']}-{spec['id']}": spec.get("expectEmpty")
+                for spec in material["accounts"]}
     problems = []
     for account_id, rows in results.items():
+        expect_empty = declared.get(account_id)
         new = account_id.endswith("account-3")
         for name, value in rows.items():
+            tool = name.split("（")[0]
             if value is None:
                 problems.append(f"{account_id} {name}：调用失败")
             elif "应为 0" in name:
                 if value:
                     problems.append(f"{account_id} {name}：搜到了 {value} 条")
-            elif new and name.split("（")[0] in EMPTY_FOR_NEW:
+            elif expect_empty is not None:          # 素材写明了哪几项为空
+                if tool in expect_empty and value:
+                    problems.append(f"{account_id} {name}：应该为空，实际 {value} 条")
+                elif tool not in expect_empty and not value:
+                    problems.append(f"{account_id} {name}：没有返回")
+            elif new and tool in EMPTY_FOR_NEW:
                 if value:
                     problems.append(f"{account_id} {name}：新号应该为空，实际 {value} 条")
-            elif not value and not (new and name.split("（")[0] in (
+            elif not value and not (new and tool in (
                     "statuses_user_timeline_biz", "comments_show_biz", "statuses_mentions_biz")):
                 problems.append(f"{account_id} {name}：没有返回")
     return problems

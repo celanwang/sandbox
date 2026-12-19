@@ -4,17 +4,38 @@
     "uid": "20043",
     "screen_name": "用户3348",
     "description": "",
-    "followers_count": 0,
+    "followers_count": 1,
     "friends_count": 2
   },
-  "statuses": [],
+  "statuses": [
+    {
+      "idstr": "5200000000004056",
+      "uid": "20043",
+      "created_at": "2026-12-15T09:40:00+08:00",
+      "text": "第一次发微博，就从吃开始。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 0,
+      "featured": false
+    }
+  ],
   "mentions": [],
-  "comments": [],
+  "comments": [
+    {
+      "idstr": "4900000000004045",
+      "status_id": "5200000000004056",
+      "uid": "10402",
+      "created_at": "2026-12-15T09:50:00+08:00",
+      "text": "欢迎来糖水铺坐坐"
+    }
+  ],
   "attitudes": [],
   "myComments": [],
   "following": [
     "10415",
     "10401"
   ],
-  "followers": []
+  "followers": [
+    "10402"
+  ]
 }

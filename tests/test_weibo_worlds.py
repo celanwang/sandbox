@@ -95,3 +95,21 @@ def test_rule_no_preset_likes_by_me():
         row["idstr"] = str(int(row["idstr"]) + 100)
         account["attitudes"].append(row)
     assert any("只预置别人给本人微博的点赞" in p for p in broken(change))
+
+
+def test_probe_follows_each_accounts_declared_empties():
+    from sandbox.domains.weibo.world.probe import problems_of
+    food = load_material(next(path for path in MATERIALS if path.stem == "weibo-simple-01-food"))
+    rows = {"statuses_mentions_biz": 1, "comments_by_me_biz": 0, "comments_to_me_biz": 0}
+    problems = problems_of(food, {"weibo-simple-01-food-account-3": rows})
+    assert any("statuses_mentions_biz：应该为空" in p for p in problems)
+    assert any("comments_to_me_biz：没有返回" in p for p in problems)
+    assert not any("comments_by_me_biz" in p for p in problems)
+
+
+def test_exam_world_accounts_differ_from_the_practice_pattern():
+    """考试世界的账户数量故意和练习世界不同：活跃号没发过评论、普通号没人@、新号有粉丝和评论。"""
+    _, accounts = build(load_material(next(path for path in MATERIALS if path.stem == "weibo-simple-01-food")))
+    active, ordinary, new = (accounts[f"weibo-simple-01-food-account-{n}"] for n in (1, 2, 3))
+    assert active["myComments"] == [] and ordinary["mentions"] == []
+    assert new["followers"] and new["comments"]

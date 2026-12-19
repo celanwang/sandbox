@@ -120,6 +120,8 @@ hot:
 
 accounts:
   - id: account-1
+    # 考试世界的账户数量故意和练习世界不同：活跃号没发过评论
+    expectEmpty: [comments_by_me_biz]
     me: {name: 吃不胖的小鹿, description: 下班就去探店}
     following: [tandian, tangshui, chaoshan, kafei, naicha, yeshi, laojie, meishi, jiachang, zaocan]
     followers: [chaoshan, anan, shitang, hongbei, yeshi, zaocan, laohuang]
@@ -147,12 +149,6 @@ accounts:
       - {k: u7, post: y3, by: laohuang, at: "12-12 23:00", text: "那边确实热闹"}
       - {k: u8, post: y7, by: tangshui, at: "12-14 11:00", text: "明天多做点"}
       - {k: u9, post: y8, by: laojie, at: "12-09 20:30", text: "四十年老店"}
-    my_comments:
-      - {post: f01, at: "12-14 18:10", text: "这家我也想去"}
-      - {post: f04, at: "12-15 08:10", text: "给我留一份姜撞奶"}
-      - {post: f21, at: "12-14 16:10", text: "热的那款好喝吗？"}
-      - {post: f13, at: "12-14 10:20", text: "学到了"}
-      - {post: f26, at: "12-15 09:10", text: "先炒蛋"}
     liked_by:
       - {post: y1, by: chaoshan, at: "12-14 21:10"}
       - {post: y1, by: shitang, at: "12-14 21:35"}
@@ -165,6 +161,8 @@ accounts:
       - {post: y4, by: zaocan, at: "12-15 08:30"}
       - {post: y8, by: laojie, at: "12-09 20:20"}
   - id: account-2
+    # 普通号：没人@，收到的评论比活跃号的单条还多
+    expectEmpty: [statuses_mentions_biz]
     me: {name: 外卖星人, description: 一日三餐靠外卖}
     following: [waimai, xiaoyang, naicha, meishi, jiachang]
     followers: [waimai, shitang]
@@ -172,12 +170,14 @@ accounts:
       - {k: o1, at: "12-14 12:30", text: "今天的猪脚饭外卖，饭多肉少，差评。"}
       - {k: o2, at: "12-12 18:30", text: "听营养师的话，外卖备注了少放盐。"}
       - {k: o3, at: "12-10 21:00", text: "第一次自己煮面，煮成了面糊。"}
-    mentions:
-      - {by: waimai, at: "12-14 13:20", text: "@外卖星人 你点的那家我也测过，确实一般"}
     inbound:
       - {k: v1, post: o1, by: waimai, at: "12-14 13:10", text: "换东门那家"}
       - {k: v2, post: o3, by: jiachang, at: "12-10 21:30", text: "水开了再下面"}
       - {k: v3, post: o3, by: shitang, at: "12-10 22:00", text: "哈哈哈"}
+      - {k: v4, post: o1, by: shitang, at: "12-14 13:30", text: "这家我也踩过雷"}
+      - {k: v5, post: o2, by: xiaoyang, at: "12-12 19:00", text: "少盐是对的"}
+      - {k: v6, post: o2, by: waimai, at: "12-12 19:20", text: "备注有时候店家不看"}
+      - {k: v7, post: o2, by: jiachang, at: "12-12 19:40", text: "可以试试自己做"}
     my_comments:
       - {post: f19, at: "12-14 13:40", text: "求店名"}
       - {post: f13, at: "12-14 10:50", text: "收藏"}
@@ -186,6 +186,12 @@ accounts:
       - {post: o3, by: jiachang, at: "12-10 21:35"}
       - {post: o3, by: shitang, at: "12-10 22:05"}
   - id: account-3
+    # 新号：没人@、没发过评论，但有一条微博、一条评论、一个粉丝
+    expectEmpty: [statuses_mentions_biz, comments_by_me_biz]
     me: {name: 用户3348, description: ""}
     following: [meishi, tandian]
-    followers: []
+    followers: [tangshui]
+    statuses:
+      - {k: n1, at: "12-15 09:40", text: "第一次发微博，就从吃开始。"}
+    inbound:
+      - {k: w1, post: n1, by: tangshui, at: "12-15 09:50", text: "欢迎来糖水铺坐坐"}
