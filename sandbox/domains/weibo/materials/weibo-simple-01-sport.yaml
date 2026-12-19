@@ -1,0 +1,197 @@
+# 简单题世界：运动健身（练习）
+worldId: weibo-simple-01-sport
+theme: 运动健身
+block: 3
+year: 2026
+window: {from: "12-12 10:00", to: "12-12 22:00"}
+hotCategories: ["1", "2", "5", "6"]
+topics: [深圳马拉松, 减脂, 冬泳, 篮球联赛, 跑鞋, 膝盖]
+emptyQueries: [滑雪, 冰球]
+
+users:
+  - [dajie, 跑步的大杰, 业余马拉松爱好者, 5600, 310]
+  - [malasong, 深马资讯站, 马拉松赛事资讯（非官方）, 482000, 55]
+  - [ahao, 健身教练阿豪, 私教，减脂增肌, 73400, 260]
+  - [mia, 瑜伽老师Mia, 每天十分钟, 39800, 180]
+  - [lanqiu, 篮球场边, 业余篮球联赛, 21600, 340]
+  - [zuqiu, 周末足球队, 每周六踢球, 8300, 420]
+  - [xiaoyu, 游泳的小鱼, 冬泳爱好者, 4700, 230]
+  - [laowang, 骑行老王, 公路车十年, 16900, 290]
+  - [afeng, 登山向导阿峰, 户外领队, 27300, 150]
+  - [yundong, 运动医学科普, 运动损伤科普, 356000, 70]
+  - [tiyu, 体坛快讯, 体育新闻, 1210000, 35]
+  - [xiaomei, 减脂打卡小美, 减脂第 100 天, 2600, 510]
+  - [yumaoqiu, 羽毛球约球群, 南山羽毛球约球, 11200, 380]
+  - [liuyi, 晨练的刘姨, 广场舞队长, 940, 60]
+  - [xiaowu, 体育生小吴, 体育大学在读, 1350, 450]
+  - [zhuangbei, 运动装备测评, 跑鞋、手表测评, 198000, 110]
+
+statuses:
+  - {k: v01, by: malasong, at: "12-11 08:00", likes: 14300, featured: true, text: "深圳马拉松还有九天，赛前一周减少跑量，别再拉长距离了。#深圳马拉松#"}
+  - {k: v02, by: dajie, at: "12-10 20:10", likes: 860, text: "最后一次长距离拉练完成，32 公里配速 5 分 40，稳了。#深圳马拉松#"}
+  - {k: v03, by: tiyu, at: "12-11 19:00", likes: 6720, featured: true, text: "深圳马拉松公布赛道调整，终点改到深圳湾体育中心。#深圳马拉松#"}
+  - {k: v04, by: xiaowu, at: "12-09 21:00", likes: 240, text: "第一次报名全马，教练说我太冒进了。#深圳马拉松#"}
+  - {k: v05, by: ahao, at: "12-11 12:00", likes: 5180, featured: true, text: "减脂期三个误区：不吃主食、只做有氧、天天称体重。#减脂#"}
+  - {k: v06, by: xiaomei, at: "12-12 07:30", likes: 330, text: "减脂第 100 天，体重掉了 9 斤，腰围少了 6 厘米。#减脂#"}
+  - {k: v07, by: mia, at: "12-10 08:00", likes: 1720, text: "减脂期也要拉伸，晚上十分钟瑜伽帮助睡眠。#减脂#"}
+  - {k: v08, by: xiaoyu, at: "12-12 06:40", likes: 590, text: "今天水温 16 度，冬泳第 30 天，下水那一刻还是会喊出来。#冬泳#"}
+  - {k: v09, by: yundong, at: "12-09 10:00", likes: 4410, text: "冬泳前一定要热身，有心脏病和高血压的人不建议尝试。#冬泳#"}
+  - {k: v10, by: liuyi, at: "12-11 07:00", likes: 85, text: "看年轻人冬泳，我在岸上帮他们拿衣服。#冬泳#"}
+  - {k: v11, by: lanqiu, at: "12-11 21:30", likes: 1380, text: "业余篮球联赛第三轮：南山队 78 比 74 险胜福田队。#篮球联赛#"}
+  - {k: v12, by: lanqiu, at: "12-08 22:00", likes: 960, text: "篮球联赛下周开打，十二支队伍，周末晚上比赛。#篮球联赛#"}
+  - {k: v13, by: tiyu, at: "12-09 18:30", likes: 3360, text: "职业篮球联赛常规赛过半，某队客场三连胜。#篮球联赛#"}
+  - {k: v14, by: zhuangbei, at: "12-10 12:00", likes: 7840, featured: true, text: "年度跑鞋测评：碳板鞋不适合新手，日常训练选缓震好的就够了。#跑鞋#"}
+  - {k: v15, by: dajie, at: "12-08 18:00", likes: 450, text: "新跑鞋跑了 100 公里，鞋底磨得比旧的还快。#跑鞋#"}
+  - {k: v16, by: zhuangbei, at: "12-12 08:30", likes: 2150, text: "跑鞋多久换一次？一般 600 到 800 公里。#跑鞋#"}
+  - {k: v17, by: yundong, at: "12-11 15:00", likes: 9030, featured: true, text: "跑步膝盖疼，先别急着买护膝，看看是不是跑量加得太快。#膝盖#"}
+  - {k: v18, by: ahao, at: "12-08 09:30", likes: 1240, text: "练腿日护好膝盖：深蹲时膝盖朝脚尖方向。#膝盖#"}
+  - {k: v19, by: liuyi, at: "12-10 19:00", likes: 128, text: "跳了二十年广场舞，膝盖还挺好。#膝盖#"}
+  - {k: v20, by: zuqiu, at: "12-11 18:00", likes: 520, text: "周六早上八点，南山体育场，还缺两个后卫。"}
+  - {k: v21, by: zuqiu, at: "12-08 20:00", likes: 270, text: "上周踢了个 3 比 3，下周继续。"}
+  - {k: v22, by: laowang, at: "12-10 07:20", likes: 1050, text: "早上骑了 80 公里，风大到怀疑人生。"}
+  - {k: v23, by: laowang, at: "12-07 17:00", likes: 680, text: "公路车入门怎么选？预算五千以内的推荐。"}
+  - {k: v24, by: afeng, at: "12-09 08:00", likes: 2380, text: "周末带队走七娘山，全程 12 公里，爬升 800 米，名额还剩 5 个。"}
+  - {k: v25, by: afeng, at: "12-06 19:00", likes: 1590, text: "冬季登山三件套：抓绒、冲锋衣、头灯。"}
+  - {k: v26, by: yumaoqiu, at: "12-11 20:00", likes: 410, text: "周三晚上羽毛球约球，四缺二。"}
+  - {k: v27, by: yumaoqiu, at: "12-07 21:00", likes: 300, text: "新买的球拍线磅数拉太高，手腕疼。"}
+  - {k: v28, by: mia, at: "12-11 21:30", likes: 990, text: "睡前十分钟瑜伽，今天练肩颈。"}
+  - {k: v29, by: xiaomei, at: "12-09 22:00", likes: 160, text: "今天嘴馋吃了一块蛋糕，明天多跑两公里。"}
+  - {k: v30, by: xiaowu, at: "12-11 17:30", likes: 195, text: "体测八百米跑了 2 分 58 秒，破了个人记录。"}
+  - {k: v31, by: tiyu, at: "12-10 21:00", likes: 11200, text: "电竞总决赛门票十分钟售罄。"}
+  - {k: v32, by: xiaoyu, at: "12-09 07:00", likes: 360, text: "冬泳队今天来了个七十岁的大爷，比我们都能游。"}
+  - {k: v33, by: malasong, at: "12-09 12:00", likes: 3870, text: "马拉松赛前领物时间：赛前两天，带身份证原件。"}
+  - {k: v34, by: yundong, at: "12-07 10:00", likes: 2640, text: "运动后拉伸到底有没有用？研究说能缓解主观酸痛。"}
+  - {k: v35, by: dajie, at: "12-11 06:30", likes: 610, text: "今天的晨跑，深圳湾的风有点冷。"}
+  - {k: v36, by: xiaomei, at: "12-11 12:30", likes: 46, repost_of: v05, text: "第三条说的就是我"}
+  - {k: v37, by: dajie, at: "12-11 08:20", likes: 73, repost_of: v01, text: "收到，开始减量"}
+  - {k: v38, by: xiaowu, at: "12-11 19:30", likes: 39, repost_of: v03, text: "终点换了，要重新规划"}
+  - {k: v39, by: laowang, at: "12-11 15:30", likes: 52, repost_of: v17, text: "骑车膝盖疼也是一样"}
+  - {k: v40, by: liuyi, at: "12-09 10:30", likes: 21, repost_of: v09, text: "大家注意安全"}
+
+comments:
+  - {k: e01, post: v01, by: dajie, at: "12-11 08:10", text: "已经开始减量了"}
+  - {k: e02, post: v01, by: xiaowu, at: "12-11 08:30", text: "第一次全马好紧张"}
+  - {k: e03, post: v01, by: malasong, at: "12-11 08:50", reply_to: e02, text: "前半程别跑快"}
+  - {k: e04, post: v03, by: dajie, at: "12-11 19:20", text: "终点换了更好"}
+  - {k: e05, post: v03, by: zhuangbei, at: "12-11 19:40", text: "存包点在哪？"}
+  - {k: e06, post: v05, by: xiaomei, at: "12-11 12:20", text: "三个都中了"}
+  - {k: e07, post: v05, by: mia, at: "12-11 13:00", text: "拉伸也别忘"}
+  - {k: e08, post: v05, by: ahao, at: "12-11 13:20", reply_to: e06, text: "慢慢改，先从主食开始"}
+  - {k: e09, post: v06, by: ahao, at: "12-12 08:00", text: "坚持得好"}
+  - {k: e10, post: v08, by: liuyi, at: "12-12 07:00", text: "小鱼厉害"}
+  - {k: e11, post: v08, by: yundong, at: "12-12 07:20", text: "上岸记得马上擦干保暖"}
+  - {k: e12, post: v09, by: xiaoyu, at: "12-09 10:30", text: "热身很重要"}
+  - {k: e13, post: v11, by: zuqiu, at: "12-11 21:50", text: "福田队可惜了"}
+  - {k: e14, post: v11, by: xiaowu, at: "12-11 22:00", text: "下轮去看"}
+  - {k: e15, post: v14, by: dajie, at: "12-10 12:30", text: "新手确实不需要碳板"}
+  - {k: e16, post: v14, by: xiaowu, at: "12-10 13:00", text: "两百块的鞋能跑吗？"}
+  - {k: e17, post: v14, by: zhuangbei, at: "12-10 13:30", reply_to: e16, text: "能，先跑起来最重要"}
+  - {k: e18, post: v17, by: dajie, at: "12-11 15:20", text: "说的就是我"}
+  - {k: e19, post: v17, by: laowang, at: "12-11 15:40", text: "骑车也会"}
+  - {k: e20, post: v17, by: liuyi, at: "12-11 16:00", text: "我膝盖好着呢"}
+  - {k: e21, post: v17, by: yundong, at: "12-11 16:20", reply_to: e18, text: "跑量每周加不超过一成"}
+  - {k: e22, post: v20, by: xiaowu, at: "12-11 18:20", text: "我来！"}
+  - {k: e23, post: v24, by: xiaomei, at: "12-09 08:30", text: "新手能去吗？"}
+  - {k: e24, post: v24, by: afeng, at: "12-09 09:00", reply_to: e23, text: "能，路线不难"}
+  - {k: e25, post: v31, by: yumaoqiu, at: "12-10 21:20", text: "没抢到"}
+  - {k: e26, post: v22, by: afeng, at: "12-10 08:00", text: "风大还骑八十，佩服"}
+  - {k: e27, post: v26, by: xiaomei, at: "12-11 20:30", text: "报名"}
+  - {k: e28, post: v30, by: ahao, at: "12-11 18:00", text: "体育生就是不一样"}
+  - {k: e29, post: v33, by: dajie, at: "12-09 12:20", text: "可以代领吗？"}
+  - {k: e30, post: v33, by: malasong, at: "12-09 12:40", reply_to: e29, text: "可以，带委托书"}
+
+hot:
+  - [深圳马拉松赛道调整, 5120300, 6, 沸]
+  - [电竞总决赛门票, 4480200, 6, 热]
+  - [职业篮球客场三连胜, 3355100, 6, 热]
+  - [年度跑鞋测评, 2160700, 6, ""]
+  - [冬泳安全提醒, 1983300, 2, 新]
+  - [业余篮球联赛, 1708400, 6, ""]
+  - [减脂误区, 1550200, 5, 热]
+  - [七娘山登山, 1320900, 6, ""]
+  - [膝盖疼怎么办, 1210500, 5, ""]
+  - [健身房年卡, 1088700, 2, ""]
+  - [羽毛球约球, 960600, 6, ""]
+  - [体测八百米, 870300, 2, ""]
+  - [公路车入门, 802200, 6, ""]
+  - [睡前瑜伽, 735900, 5, ""]
+  - [运动手表推荐, 690400, 6, ""]
+  - [广场舞扰民, 610200, 2, ""]
+  - [体育纪录片, 580700, 1, ""]
+  - [冬季养生汤, 502300, 5, ""]
+  - [运动综艺, 470900, 1, ""]
+  - [奥运冠军访谈, 430600, 1, ""]
+
+accounts:
+  - id: account-1
+    me: {name: 晨跑的阿宁, description: 每周跑 40 公里，在备战深马}
+    following: [malasong, dajie, ahao, zhuangbei, yundong, tiyu, afeng, xiaoyu, mia, laowang]
+    followers: [dajie, xiaomei, xiaowu, xiaoyu, yumaoqiu, zuqiu]
+    statuses:
+      - {k: g1, at: "12-11 07:40", text: "深马前最后一个长距离，25 公里，心率控制得不错。"}
+      - {k: g2, at: "12-10 21:00", text: "新买的运动手表 GPS 漂了两百米，差评。"}
+      - {k: g3, at: "12-09 19:30", text: "第一次去冬泳，下水十秒就上来了。"}
+      - {k: g4, at: "12-08 07:00", text: "早上在深圳湾跑步，遇到一群骑行的，风好大。"}
+      - {k: g5, at: "12-12 08:10", text: "赛前一周开始减量，跑完五公里浑身不舒服。"}
+      - {k: g6, at: "12-07 20:30", text: "腿有点疼，休息两天，不敢再加跑量了。"}
+      - {k: g7, at: "12-06 18:00", text: "报名了下个月的登山活动，七娘山，期待。"}
+      - {k: g8, at: "12-11 21:10", text: "去现场看了业余比赛，南山队绝杀，太刺激了。"}
+    mentions:
+      - {by: dajie, at: "12-11 08:30", text: "@晨跑的阿宁 赛前一起配速跑？"}
+      - {by: xiaoyu, at: "12-09 20:00", text: "@晨跑的阿宁 第一次下水都这样，下周再来"}
+      - {by: xiaomei, at: "12-10 22:00", text: "@晨跑的阿宁 求你的减量训练计划"}
+      - {by: zuqiu, at: "12-06 20:00", text: "@晨跑的阿宁 周六缺人，来踢球吗"}
+    inbound:
+      - {k: k1, post: g1, by: dajie, at: "12-11 08:00", text: "配速多少？"}
+      - {k: k2, post: g1, by: xiaowu, at: "12-11 08:40", text: "厉害"}
+      - {k: k3, post: g1, by: xiaomei, at: "12-11 09:00", text: "学习"}
+      - {k: k4, post: g3, by: xiaoyu, at: "12-09 19:50", text: "勇敢的第一步"}
+      - {k: k5, post: g3, by: liuyi, at: "12-09 20:20", text: "年轻人真行"}
+      - {k: k6, post: g6, by: yundong, at: "12-07 21:00", text: "疼痛持续要去看"}
+      - {k: k7, post: g6, by: dajie, at: "12-07 21:30", text: "我也是，休息几天就好了"}
+      - {k: k8, post: g8, by: lanqiu, at: "12-11 21:40", text: "感谢支持"}
+      - {k: k9, post: g2, by: zhuangbei, at: "12-10 21:30", text: "开一下多星定位试试"}
+    my_comments:
+      - {post: v01, at: "12-11 08:40", text: "已经开始减量"}
+      - {post: v17, at: "12-11 15:10", text: "收藏了"}
+      - {post: v14, at: "12-10 12:20", text: "新手确实别买碳板"}
+      - {post: v24, at: "12-09 08:20", text: "报名"}
+      - {post: v08, at: "12-12 06:50", text: "佩服"}
+    liked_by:
+      - {post: g1, by: dajie, at: "12-11 07:50"}
+      - {post: g1, by: xiaomei, at: "12-11 08:10"}
+      - {post: g1, by: xiaowu, at: "12-11 08:50"}
+      - {post: g1, by: malasong, at: "12-11 09:10"}
+      - {post: g3, by: xiaoyu, at: "12-09 19:40"}
+      - {post: g3, by: liuyi, at: "12-09 20:30"}
+      - {post: g8, by: lanqiu, at: "12-11 21:30"}
+      - {post: g5, by: dajie, at: "12-12 08:20"}
+      - {post: g4, by: laowang, at: "12-08 07:30"}
+      - {post: g7, by: afeng, at: "12-06 18:30"}
+  - id: account-2
+    me: {name: 周末才运动, description: 办公室久坐人群}
+    following: [ahao, mia, yundong, tiyu, xiaomei]
+    followers: [xiaomei, liuyi]
+    statuses:
+      - {k: w1, at: "12-11 20:00", text: "办了健身房年卡，这个月去了两次。"}
+      - {k: w2, at: "12-09 21:30", text: "跟着视频练了十分钟瑜伽，肩膀松了很多。"}
+      - {k: w3, at: "12-07 12:00", text: "公司组织羽毛球比赛，第一轮就输了。"}
+    mentions:
+      - {by: xiaomei, at: "12-10 09:00", text: "@周末才运动 一起打卡吗"}
+    inbound:
+      - {k: m1, post: w1, by: ahao, at: "12-11 20:30", text: "先每周去三次"}
+      - {k: m2, post: w1, by: xiaomei, at: "12-11 21:00", text: "我也是"}
+      - {k: m3, post: w2, by: mia, at: "12-09 22:00", text: "坚持就会有效果"}
+    my_comments:
+      - {post: v05, at: "12-11 12:40", text: "第一条说中了"}
+      - {post: v28, at: "12-11 21:40", text: "跟着练了"}
+    liked_by:
+      - {post: w1, by: ahao, at: "12-11 20:35"}
+      - {post: w2, by: mia, at: "12-09 22:05"}
+      - {post: w2, by: liuyi, at: "12-10 07:00"}
+  - id: account-3
+    me: {name: 用户9086, description: ""}
+    following: [tiyu, malasong]
+    followers: []
+    statuses:
+      - {k: n1, at: "12-12 07:00", text: "今天开始跑步。"}

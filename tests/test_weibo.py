@@ -47,8 +47,8 @@ def test_domain_implements_protocol():
         if callable(member) and not name.startswith("_"):
             declared = list(inspect.signature(member).parameters)[1:]
             assert list(inspect.signature(getattr(DOMAIN, name)).parameters) == declared, name
-    assert DOMAIN.worlds() == ["daily"]
-    assert DOMAIN.accounts() == ["alice", "bob"]
+    assert DOMAIN.worlds()[0] == "daily" and "weibo-simple-01-life" in DOMAIN.worlds()
+    assert {"alice", "bob", "weibo-simple-01-life-account-1"} <= set(DOMAIN.accounts())
 
 
 def test_tools_are_the_real_service_definitions():
@@ -86,11 +86,11 @@ def test_clock_defaults_inside_the_window_and_times_carry_beijing_offset():
 def test_seed_content_is_older_than_any_valid_clock():
     """时钟必须落在环境窗口内；种子数据都早于窗口起点，任何合法时钟都看不到“未来”的微博。"""
     from sandbox.domains.weibo.world import load_scene, parse_time
-    from sandbox.domains.weibo.world.accounts import list_accounts, load_account
+    from sandbox.domains.weibo.world.accounts import load_account
     world = load_scene("daily")
     start = parse_time(world["window"]["from"])
     rows = world["statuses"] + world["comments"]
-    for name in list_accounts():
+    for name in ("alice", "bob"):          # daily 的账户；新世界的时间由 world/check.py 检查
         account = load_account(name)
         rows += account["statuses"] + account["mentions"] + account["comments"]
     late = [row["idstr"] for row in rows if parse_time(row["created_at"]) > start]

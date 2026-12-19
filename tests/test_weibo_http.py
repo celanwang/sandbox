@@ -37,7 +37,7 @@ def domain_rpc(client, episode_id, domain, method, params):
 
 def test_catalog_lists_weibo(client):
     domains = client.get("/admin/catalog", headers=ADMIN).raise_for_status().json()["domains"]
-    assert domains["weibo"] == ["daily"] and "mcd" in domains
+    assert domains["weibo"][0] == "daily" and "weibo-simple-01-life" in domains["weibo"] and "mcd" in domains
 
 
 def test_tools_list_is_the_weibo_definition(client):
