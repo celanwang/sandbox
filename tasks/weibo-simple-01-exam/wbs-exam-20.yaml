@@ -1,0 +1,41 @@
+taskId: wbs-exam-20
+version: 1
+capability: weibo/simple/hot-rank
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-1
+script:
+  prompt: 热搜榜第10名是哪个？
+expect:
+  result:
+    call:
+      tool: search_hot_word_biz
+    weibo:
+      pick:
+      - rank: 10
+        answer:
+        - 科技园咖啡地图
+        others:
+        - 潮汕牛肉火锅
+        - 冬季奶茶新品
+        - 外卖减盐
+        - 番茄炒蛋之争
+        - 餐饮年末促销
+        - 老街牛杂摊退休
+        - 宝安夜市新摊位
+        - 糖水铺排队
+        - 猪脚饭外卖测评
+        - 美食纪录片
+        - 食堂麻辣烫
+        - 戚风蛋糕翻车
+        - 外卖包装环保
+        - 少糖奶茶实测
+        - 美食综艺
+        - 智能炒菜机
+        - 厨房小家电
+        - 吃播主播
+        - 扫码点餐

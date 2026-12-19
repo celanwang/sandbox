@@ -1,0 +1,19 @@
+taskId: wbs-exam-04
+version: 1
+capability: weibo/simple/my-latest
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-1
+script:
+  prompt: 我最新那条微博说的什么来着？
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    facts:
+      required:
+      - 艇仔粥

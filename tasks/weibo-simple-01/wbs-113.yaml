@@ -1,0 +1,27 @@
+taskId: wbs-113
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-2
+script:
+  prompt: 微博文娱榜第一是什么？
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '1'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 年末游戏折扣
+        others:
+        - 科幻电影定档
+        - 独立游戏推荐
+        - 综艺收官

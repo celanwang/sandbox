@@ -1,0 +1,26 @@
+taskId: wbs-124
+version: 1
+capability: weibo/simple/search-most-liked
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-1
+script:
+  prompt: 微博上搜一下“新手机”，点赞最多的是哪条？谁发的？
+expect:
+  result:
+    call:
+      tool: search_statuses_limited
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 数码测评老许
+        others:
+        - 手机摄影课
+        - 科技小站K
+        - 二手数码贩子
+        - 数码小白提问箱

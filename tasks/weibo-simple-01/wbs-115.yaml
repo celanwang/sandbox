@@ -1,0 +1,27 @@
+taskId: wbs-115
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-1
+script:
+  prompt: 微博生活榜第一是什么？
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '5'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 减脂误区
+        others:
+        - 膝盖疼怎么办
+        - 睡前瑜伽
+        - 冬季养生汤

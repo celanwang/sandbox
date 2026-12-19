@@ -1,0 +1,31 @@
+taskId: wbs-exam-23
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-2
+script:
+  prompt: 生活热搜榜现在第一是哪个？
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '5'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 潮汕牛肉火锅
+        others:
+        - 冬季奶茶新品
+        - 番茄炒蛋之争
+        - 宝安夜市新摊位
+        - 糖水铺排队
+        - 猪脚饭外卖测评
+        - 科技园咖啡地图
+        - 戚风蛋糕翻车

@@ -1,0 +1,26 @@
+taskId: wbs-121
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-3
+script:
+  prompt: 微博体育榜第一是什么？
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '6'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 电竞总决赛
+        others:
+        - 篮球联赛揭幕
+        - 马拉松报名

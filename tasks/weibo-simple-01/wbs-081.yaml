@@ -1,0 +1,28 @@
+taskId: wbs-081
+version: 1
+capability: weibo/simple/following
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-1
+script:
+  prompt: 我微博关注了哪些人？
+expect:
+  result:
+    call:
+      tool: friendships_friends_biz
+    facts:
+      required:
+      - 鹏城天气台
+      - 深圳地铁观察
+      - 南山吃喝玩乐
+      - 爬山的老周
+      - 咖啡师小林
+      - 深圳湾骑行团
+      - 租房避坑指南
+      - 社康王医生
+      - 快递员大刘
+      - 周末演出速递

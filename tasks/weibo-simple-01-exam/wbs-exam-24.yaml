@@ -1,0 +1,29 @@
+taskId: wbs-exam-24
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-1
+script:
+  prompt: 微博社会榜第一是什么？
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '2'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 外卖减盐
+        others:
+        - 餐饮年末促销
+        - 老街牛杂摊退休
+        - 食堂麻辣烫
+        - 外卖包装环保
+        - 少糖奶茶实测

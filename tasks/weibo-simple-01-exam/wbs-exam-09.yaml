@@ -1,0 +1,20 @@
+taskId: wbs-exam-09
+version: 1
+capability: weibo/simple/mentions
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-1
+script:
+  prompt: 最近一次是谁在微博上@了我？说了什么？
+expect:
+  result:
+    call:
+      tool: statuses_mentions_biz
+    facts:
+      required:
+      - 牛肉火锅控
+      - 不用排队

@@ -1,0 +1,17 @@
+taskId: wbs-143
+version: 1
+capability: weibo/simple/user-followers
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-2
+script:
+  prompt: 微博上“AI研究员小周”有多少粉丝？
+expect:
+  result:
+    weibo:
+      numbers:
+        粉丝: 66100

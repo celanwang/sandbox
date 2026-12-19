@@ -1,0 +1,29 @@
+taskId: wbs-027
+version: 1
+capability: weibo/simple/my-most-liked
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-1
+script:
+  prompt: 看看我哪条微博赞最多。
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 家用服务器
+        others:
+        - 夜景
+        - 屏幕共享
+        - 键盘
+        - 线下聚会
+        - 牛肉面
+        - 改需求
+        - 二手平板

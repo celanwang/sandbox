@@ -1,0 +1,17 @@
+taskId: wbs-exam-01
+version: 1
+capability: weibo/simple/profile
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-2
+script:
+  prompt: 我现在微博关注了几个人？
+expect:
+  result:
+    weibo:
+      numbers:
+        关注: 5

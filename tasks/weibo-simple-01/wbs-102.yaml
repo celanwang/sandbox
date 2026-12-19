@@ -1,0 +1,41 @@
+taskId: wbs-102
+version: 1
+capability: weibo/simple/hot-rank
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-3
+script:
+  prompt: 微博热搜第1是什么？
+expect:
+  result:
+    call:
+      tool: search_hot_word_biz
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 深圳降温
+        others:
+        - 地铁新线试运营
+        - 跨年晚会阵容
+        - 手机新品发布会
+        - 姜撞奶
+        - 蛇口乐队专场
+        - 马拉松报名
+        - 电动车冬季续航
+        - 某球队三连胜
+        - 社区取暖点
+        - 双十二快递
+        - 深圳湾骑行
+        - 租房押金纠纷
+        - 端侧小模型
+        - 早茶老字号
+        - 梧桐山登山
+        - 冬季养生汤
+        - 年末片单
+        - 独立乐队巡演
+        - 三角梅花期

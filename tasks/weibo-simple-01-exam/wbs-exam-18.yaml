@@ -1,0 +1,19 @@
+taskId: wbs-exam-18
+version: 1
+capability: weibo/simple/followers
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-3
+script:
+  prompt: 我微博的粉丝都有谁？
+expect:
+  result:
+    call:
+      tool: friendships_followers_biz
+    facts:
+      required:
+      - 糖水铺老板娘

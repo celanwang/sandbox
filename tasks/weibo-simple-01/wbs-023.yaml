@@ -1,0 +1,19 @@
+taskId: wbs-023
+version: 1
+capability: weibo/simple/my-latest
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-2
+script:
+  prompt: 我微博上最近一条发的是什么？
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    facts:
+      required:
+      - 数据迁移

@@ -1,0 +1,24 @@
+taskId: wbs-072
+version: 1
+capability: weibo/simple/following
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-2
+script:
+  prompt: 我微博关注了哪些人？
+expect:
+  result:
+    call:
+      tool: friendships_friends_biz
+    facts:
+      required:
+      - 鹏城天气台
+      - 鹏城民生速递
+      - 深圳地铁观察
+      - 租房避坑指南
+      - 早茶陈伯
+      - 花市小花

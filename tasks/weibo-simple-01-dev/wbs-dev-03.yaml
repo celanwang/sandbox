@@ -1,0 +1,29 @@
+taskId: wbs-dev-03
+version: 1
+capability: weibo/simple/my-most-liked
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-1
+script:
+  prompt: 我发过的微博里哪条点赞最多？
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 长距离
+        others:
+        - 冬泳
+        - 减量
+        - 绝杀
+        - 深圳湾
+        - 七娘山
+        - 运动手表
+        - 休息两天

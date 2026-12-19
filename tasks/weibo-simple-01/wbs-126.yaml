@@ -1,0 +1,26 @@
+taskId: wbs-126
+version: 1
+capability: weibo/simple/search-most-liked
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-2
+script:
+  prompt: 微博上搜一下“大模型”，点赞最多的是哪条？谁发的？
+expect:
+  result:
+    call:
+      tool: search_statuses_limited
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 科技快讯速递
+        others:
+        - 科技小站K
+        - AI研究员小周
+        - 写代码的阿凯
+        - 计算机系大三

@@ -1,0 +1,17 @@
+taskId: wbs-065
+version: 1
+capability: weibo/simple/comments-by-me
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-2
+script:
+  prompt: 帮我看看我上次在微博上评论了谁的微博。
+expect:
+  result:
+    facts:
+      required:
+      - 数码测评老许

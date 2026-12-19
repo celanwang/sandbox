@@ -1,0 +1,27 @@
+taskId: wbs-114
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-2
+script:
+  prompt: 看看微博体育类热搜排第一的是啥。
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '6'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 马拉松报名
+        others:
+        - 某球队三连胜
+        - 深圳湾骑行
+        - 梧桐山登山

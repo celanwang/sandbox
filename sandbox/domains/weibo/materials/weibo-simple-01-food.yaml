@@ -6,7 +6,7 @@ year: 2026
 window: {from: "12-15 10:00", to: "12-15 22:00"}
 hotCategories: ["1", "2", "3", "5"]
 topics: [潮汕牛肉火锅, 糖水, 咖啡, 夜市, 减盐, 早餐]
-emptyQueries: [米其林三星, 分子料理]
+emptyQueries: [星砂私房宴, 分子料理]
 
 users:
   - [tandian, 吃货探店小分队, 深圳探店, 312000, 180]

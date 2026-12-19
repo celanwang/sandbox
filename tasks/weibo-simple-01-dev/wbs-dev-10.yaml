@@ -1,0 +1,27 @@
+taskId: wbs-dev-10
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-3
+script:
+  prompt: 微博文娱榜第一是什么？
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '1'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 跨年晚会阵容
+        others:
+        - 蛇口乐队专场
+        - 年末片单
+        - 独立乐队巡演

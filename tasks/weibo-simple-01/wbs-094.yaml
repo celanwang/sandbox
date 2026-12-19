@@ -1,0 +1,25 @@
+taskId: wbs-094
+version: 1
+capability: weibo/simple/followers
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-1
+script:
+  prompt: 我微博的粉丝都有谁？
+expect:
+  result:
+    call:
+      tool: friendships_followers_biz
+    facts:
+      required:
+      - 写代码的阿凯
+      - 数码小白提问箱
+      - 计算机系大三
+      - 产品经理Lily
+      - 硬件发烧友
+      - 二手数码贩子
+      - 创业的老林

@@ -1,0 +1,25 @@
+taskId: wbs-133
+version: 1
+capability: weibo/simple/search-most-liked
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-1
+script:
+  prompt: 微博上搜一下“鹏城马拉松”，点赞最多的是哪条？谁发的？
+expect:
+  result:
+    call:
+      tool: search_statuses_limited
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 鹏马资讯站
+        others:
+        - 体育速递站
+        - 跑步的大杰
+        - 体育生小吴

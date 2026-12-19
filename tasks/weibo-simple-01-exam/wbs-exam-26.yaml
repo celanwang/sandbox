@@ -1,0 +1,23 @@
+taskId: wbs-exam-26
+version: 1
+capability: weibo/simple/search-most-liked
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-3
+script:
+  prompt: 夜市相关的微博里，点赞最多的是谁发的？
+expect:
+  result:
+    call:
+      tool: search_statuses_limited
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 老街美食地图
+        others:
+        - 夜市游荡者

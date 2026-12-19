@@ -1,0 +1,20 @@
+taskId: wbs-038
+version: 1
+capability: weibo/simple/mentions
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-2
+script:
+  prompt: 最近一次是谁在微博上@了我？说了什么？
+expect:
+  result:
+    call:
+      tool: statuses_mentions_biz
+    facts:
+      required:
+      - 减脂打卡小美
+      - 打卡

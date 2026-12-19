@@ -1,0 +1,28 @@
+taskId: wbs-122
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-3
+script:
+  prompt: 看看微博社会类热搜排第一的是啥。
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '2'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 深圳降温
+        others:
+        - 地铁新线试运营
+        - 社区取暖点
+        - 双十二快递
+        - 租房押金纠纷

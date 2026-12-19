@@ -1,0 +1,29 @@
+taskId: wbs-033
+version: 1
+capability: weibo/simple/my-most-liked
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-1
+script:
+  prompt: 看看我哪条微博赞最多。
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 骑行团
+        others:
+        - 梧桐山
+        - 地铁新线
+        - 燕麦拿铁
+        - 三角梅
+        - 小风扇
+        - 房东
+        - 乐队

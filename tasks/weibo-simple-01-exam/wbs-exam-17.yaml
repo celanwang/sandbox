@@ -1,0 +1,20 @@
+taskId: wbs-exam-17
+version: 1
+capability: weibo/simple/followers
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-2
+script:
+  prompt: 谁关注了我的微博？
+expect:
+  result:
+    call:
+      tool: friendships_followers_biz
+    facts:
+      required:
+      - 外卖测评君
+      - 大学食堂观察员

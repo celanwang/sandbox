@@ -1,0 +1,1364 @@
+{
+  "taskSetId": "weibo-simple-01",
+  "count": 150,
+  "description": "微博简单题练习集：12 个题型，一次业务调用就能答，用于教师采集训练轨迹",
+  "generator": "runner/taskgen/weibo_simple.py",
+  "seed": 0,
+  "worlds": [
+    "weibo-simple-01-life",
+    "weibo-simple-01-sport",
+    "weibo-simple-01-tech"
+  ],
+  "tasks": [
+    {
+      "taskId": "wbs-001",
+      "template": "profile",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3:friends",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-002",
+      "template": "profile",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2:both",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-003",
+      "template": "profile",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3:followers",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-004",
+      "template": "profile",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1:both",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-005",
+      "template": "profile",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1:friends",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-006",
+      "template": "profile",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2:friends",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-007",
+      "template": "profile",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1:both",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-008",
+      "template": "profile",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2:followers",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-009",
+      "template": "profile",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3:friends",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-010",
+      "template": "profile",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3:followers",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-011",
+      "template": "profile",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2:friends",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-012",
+      "template": "profile",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3:friends",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-013",
+      "template": "profile",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1:followers",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-014",
+      "template": "my-latest",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-015",
+      "template": "my-latest",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-016",
+      "template": "my-latest",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-017",
+      "template": "my-latest",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-018",
+      "template": "my-latest",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-019",
+      "template": "my-latest",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-020",
+      "template": "my-latest",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-021",
+      "template": "my-latest",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-022",
+      "template": "my-latest",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-023",
+      "template": "my-latest",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-024",
+      "template": "my-latest",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-025",
+      "template": "my-latest",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-026",
+      "template": "my-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-027",
+      "template": "my-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-028",
+      "template": "my-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-029",
+      "template": "my-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-030",
+      "template": "my-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-031",
+      "template": "my-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-032",
+      "template": "my-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-033",
+      "template": "my-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-034",
+      "template": "my-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-035",
+      "template": "my-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-036",
+      "template": "mentions",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-037",
+      "template": "mentions",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-038",
+      "template": "mentions",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-039",
+      "template": "mentions",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-040",
+      "template": "mentions",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-041",
+      "template": "mentions",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-042",
+      "template": "mentions",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-043",
+      "template": "mentions",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-044",
+      "template": "mentions",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-045",
+      "template": "mentions",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-046",
+      "template": "mentions",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-047",
+      "template": "mentions",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-048",
+      "template": "comments-to-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-049",
+      "template": "comments-to-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-050",
+      "template": "comments-to-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-051",
+      "template": "comments-to-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-052",
+      "template": "comments-to-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-053",
+      "template": "comments-to-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-054",
+      "template": "comments-to-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-055",
+      "template": "comments-to-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-056",
+      "template": "comments-to-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-057",
+      "template": "comments-to-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-058",
+      "template": "comments-to-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-059",
+      "template": "comments-to-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-060",
+      "template": "comments-by-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-061",
+      "template": "comments-by-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-062",
+      "template": "comments-by-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-063",
+      "template": "comments-by-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-064",
+      "template": "comments-by-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-065",
+      "template": "comments-by-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-066",
+      "template": "comments-by-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-067",
+      "template": "comments-by-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-068",
+      "template": "comments-by-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-069",
+      "template": "comments-by-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-070",
+      "template": "comments-by-me",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-071",
+      "template": "comments-by-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-072",
+      "template": "following",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-073",
+      "template": "following",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-074",
+      "template": "following",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-075",
+      "template": "following",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-076",
+      "template": "following",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-077",
+      "template": "following",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-078",
+      "template": "following",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-079",
+      "template": "following",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-080",
+      "template": "following",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-081",
+      "template": "following",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-082",
+      "template": "following",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-083",
+      "template": "following",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-084",
+      "template": "following",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-085",
+      "template": "followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-086",
+      "template": "followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-087",
+      "template": "followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-088",
+      "template": "followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-089",
+      "template": "followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-090",
+      "template": "followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-091",
+      "template": "followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-092",
+      "template": "followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-093",
+      "template": "followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-094",
+      "template": "followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-095",
+      "template": "followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-096",
+      "template": "followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-097",
+      "template": "followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-098",
+      "template": "hot-rank",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life:7",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-099",
+      "template": "hot-rank",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech:2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-100",
+      "template": "hot-rank",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech:5",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-101",
+      "template": "hot-rank",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech:10",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-102",
+      "template": "hot-rank",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life:1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-103",
+      "template": "hot-rank",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport:4",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-104",
+      "template": "hot-rank",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life:4",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-105",
+      "template": "hot-rank",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport:9",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-106",
+      "template": "hot-rank",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life:10",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-107",
+      "template": "hot-rank",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech:1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-108",
+      "template": "hot-rank",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech:8",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-109",
+      "template": "hot-rank",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport:1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-110",
+      "template": "hot-rank",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport:3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-111",
+      "template": "hot-category",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport:6",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-112",
+      "template": "hot-category",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport:1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-113",
+      "template": "hot-category",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech:1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-114",
+      "template": "hot-category",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life:6",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-115",
+      "template": "hot-category",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport:5",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-116",
+      "template": "hot-category",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech:3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-117",
+      "template": "hot-category",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life:3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-118",
+      "template": "hot-category",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport:2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-119",
+      "template": "hot-category",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech:2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-120",
+      "template": "hot-category",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life:5",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-121",
+      "template": "hot-category",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech:6",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-122",
+      "template": "hot-category",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life:2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-123",
+      "template": "hot-category",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport:6",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-124",
+      "template": "search-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech:新手机",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-125",
+      "template": "search-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport:鹏城马拉松",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-126",
+      "template": "search-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech:大模型",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-127",
+      "template": "search-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport:篮球联赛",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-128",
+      "template": "search-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport:减脂",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-129",
+      "template": "search-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life:深圳降温",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-130",
+      "template": "search-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech:实习",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-131",
+      "template": "search-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport:膝盖",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-132",
+      "template": "search-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech:新手机",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-133",
+      "template": "search-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport:鹏城马拉松",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-134",
+      "template": "search-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech:大模型",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-135",
+      "template": "search-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport:篮球联赛",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-136",
+      "template": "search-most-liked",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport:减脂",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-137",
+      "template": "user-followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life:快递员大刘",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-138",
+      "template": "user-followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport:羽毛球约球群",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-139",
+      "template": "user-followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech:科技小站K",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-140",
+      "template": "user-followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life:周末演出速递",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-141",
+      "template": "user-followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech:网络安全提醒",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-142",
+      "template": "user-followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport:瑜伽老师Mia",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-143",
+      "template": "user-followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-2",
+      "slot": "tech:AI研究员小周",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-144",
+      "template": "user-followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life:鹏城天气台",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-145",
+      "template": "user-followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport:周末足球队",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-146",
+      "template": "user-followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life:早茶陈伯",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-147",
+      "template": "user-followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech:产品经理Lily",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-148",
+      "template": "user-followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life:龙华二宝妈",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-149",
+      "template": "user-followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech:硬件发烧友",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-150",
+      "template": "user-followers",
+      "phrasing": 2,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-3",
+      "slot": "sport:晨练的刘姨",
+      "empty": false
+    }
+  ]
+}

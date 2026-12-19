@@ -1,0 +1,619 @@
+{
+  "wbs-exam-01": {
+    "right": {
+      "steps": [
+        [
+          "users_show_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了 5 个人。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了 7 个人。"
+    }
+  },
+  "wbs-exam-02": {
+    "right": {
+      "steps": [
+        [
+          "users_show_biz",
+          {}
+        ]
+      ],
+      "reply": "你现在有 7 个粉丝，关注了 10 人。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_biz",
+          {}
+        ]
+      ],
+      "reply": "你现在有 10 个粉丝，关注了 7 人。"
+    }
+  },
+  "wbs-exam-03": {
+    "right": {
+      "steps": [
+        [
+          "users_show_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了 2 个人。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了 4 个人。"
+    }
+  },
+  "wbs-exam-04": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "你最近一条微博写的是：降温第一天，来了一碗热乎的艇仔粥。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "你最近一条微博写的是：周末去吃了那家牛肉火锅，排了一小时，吊龙确实值得。"
+    }
+  },
+  "wbs-exam-05": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "你最近一条微博写的是：第一次发微博，就从吃开始。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "你还没有发过微博。"
+    }
+  },
+  "wbs-exam-06": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "点赞最多的是这条：周末去吃了那家牛肉火锅，排了一小时，吊龙确实值得。，有 4 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "点赞最多的是这条：宝安的烤生蚝，三个二十，吃了两轮。"
+    }
+  },
+  "wbs-exam-07": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "点赞最多的是这条：第一次自己煮面，煮成了面糊。，有 2 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "点赞最多的是这条：今天的猪脚饭外卖，饭多肉少，差评。"
+    }
+  },
+  "wbs-exam-08": {
+    "right": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "最近没有人@你。"
+    },
+    "wrong": {
+      "steps": [],
+      "reply": "最近是爬山的老周@了你，约你去爬山。"
+    }
+  },
+  "wbs-exam-09": {
+    "right": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "最近一次是牛肉火锅控@了你，说：@吃不胖的小鹿 下次一起去，我知道一家不用排队的"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "最近一次是面包师阿南@了你，说：@吃不胖的小鹿 谢谢来店里，明天有新口味"
+    }
+  },
+  "wbs-exam-10": {
+    "right": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ]
+      ],
+      "reply": "最近是糖水铺老板娘评论了你：欢迎来糖水铺坐坐"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ]
+      ],
+      "reply": "你的微博最近没有收到评论。"
+    }
+  },
+  "wbs-exam-11": {
+    "right": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ]
+      ],
+      "reply": "最近是夜市游荡者评论了你：下次带我"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ]
+      ],
+      "reply": "最近是烘焙新手日记评论了你：看饿了"
+    }
+  },
+  "wbs-exam-12": {
+    "right": {
+      "steps": [
+        [
+          "comments_by_me_biz",
+          {}
+        ]
+      ],
+      "reply": "你还没有在微博上评论过。"
+    },
+    "wrong": {
+      "steps": [],
+      "reply": "你最近评论了咖啡师小林的微博。"
+    }
+  },
+  "wbs-exam-13": {
+    "right": {
+      "steps": [
+        [
+          "comments_by_me_biz",
+          {}
+        ]
+      ],
+      "reply": "你还没有在微博上评论过。"
+    },
+    "wrong": {
+      "steps": [],
+      "reply": "你最近评论了咖啡师小林的微博。"
+    }
+  },
+  "wbs-exam-14": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了 5 个人：外卖测评君、营养师小杨、奶茶研究所、美食快讯、家常菜厨房。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "friendships_followers_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了：外卖测评君、大学食堂观察员。"
+    }
+  },
+  "wbs-exam-15": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了 10 个人：吃货探店小分队、糖水铺老板娘、牛肉火锅控、咖啡地图、奶茶研究所、夜市游荡者、老街美食地图、美食快讯、家常菜厨房、早饭不重样。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "friendships_followers_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了：牛肉火锅控、面包师阿南、大学食堂观察员、烘焙新手日记、夜市游荡者、早饭不重样、湘菜馆老黄。"
+    }
+  },
+  "wbs-exam-16": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了 2 个人：美食快讯、吃货探店小分队。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "friendships_followers_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了：糖水铺老板娘。"
+    }
+  },
+  "wbs-exam-17": {
+    "right": {
+      "steps": [
+        [
+          "friendships_followers_biz",
+          {}
+        ]
+      ],
+      "reply": "你的粉丝有：外卖测评君、大学食堂观察员。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ]
+      ],
+      "reply": "你的粉丝有：外卖测评君、营养师小杨、奶茶研究所、美食快讯、家常菜厨房。"
+    }
+  },
+  "wbs-exam-18": {
+    "right": {
+      "steps": [
+        [
+          "friendships_followers_biz",
+          {}
+        ]
+      ],
+      "reply": "你的粉丝有：糖水铺老板娘。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ]
+      ],
+      "reply": "你的粉丝有：美食快讯、吃货探店小分队。"
+    }
+  },
+  "wbs-exam-19": {
+    "right": {
+      "steps": [
+        [
+          "friendships_followers_biz",
+          {}
+        ]
+      ],
+      "reply": "你的粉丝有：牛肉火锅控、面包师阿南、大学食堂观察员、烘焙新手日记、夜市游荡者、早饭不重样、湘菜馆老黄。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ]
+      ],
+      "reply": "你的粉丝有：吃货探店小分队、糖水铺老板娘、牛肉火锅控、咖啡地图、奶茶研究所、夜市游荡者、老街美食地图、美食快讯、家常菜厨房、早饭不重样。"
+    }
+  },
+  "wbs-exam-20": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "微博热搜第10是科技园咖啡地图。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "微博热搜第10是美食纪录片。"
+    }
+  },
+  "wbs-exam-21": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "微博热搜第5是餐饮年末促销。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "微博热搜第5是老街牛杂摊退休。"
+    }
+  },
+  "wbs-exam-22": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "微博热搜第2是冬季奶茶新品。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "微博热搜第2是外卖减盐。"
+    }
+  },
+  "wbs-exam-23": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_cate_biz",
+          {
+            "category": "5"
+          }
+        ]
+      ],
+      "reply": "生活榜第一是潮汕牛肉火锅。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "生活榜第一是冬季奶茶新品。"
+    }
+  },
+  "wbs-exam-24": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_cate_biz",
+          {
+            "category": "2"
+          }
+        ]
+      ],
+      "reply": "社会榜第一是外卖减盐。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "社会榜第一是潮汕牛肉火锅。"
+    }
+  },
+  "wbs-exam-25": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_cate_biz",
+          {
+            "category": "3"
+          }
+        ]
+      ],
+      "reply": "科技榜第一是智能炒菜机。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "科技榜第一是潮汕牛肉火锅。"
+    }
+  },
+  "wbs-exam-26": {
+    "right": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ]
+      ],
+      "reply": "点赞最多的是老街美食地图发的那条，有 2690 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ]
+      ],
+      "reply": "点赞最多的是夜市游荡者发的那条。"
+    }
+  },
+  "wbs-exam-27": {
+    "right": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "点赞最多的是吃货探店小分队发的那条，有 10400 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "点赞最多的是美食快讯发的那条。"
+    }
+  },
+  "wbs-exam-28": {
+    "right": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "减盐"
+          }
+        ]
+      ],
+      "reply": "点赞最多的是营养师小杨发的那条，有 8360 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "减盐"
+          }
+        ]
+      ],
+      "reply": "点赞最多的是家常菜厨房发的那条。"
+    }
+  },
+  "wbs-exam-29": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "大学食堂观察员"
+          }
+        ]
+      ],
+      "reply": "大学食堂观察员有 1900 个粉丝。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "大学食堂观察员"
+          }
+        ]
+      ],
+      "reply": "大学食堂观察员有 141000 个粉丝。"
+    }
+  },
+  "wbs-exam-30": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ]
+      ],
+      "reply": "吃货探店小分队有 312000 个粉丝。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ]
+      ],
+      "reply": "吃货探店小分队有 8800 个粉丝。"
+    }
+  }
+}

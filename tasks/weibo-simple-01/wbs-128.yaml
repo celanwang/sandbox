@@ -1,0 +1,24 @@
+taskId: wbs-128
+version: 1
+capability: weibo/simple/search-most-liked
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-2
+script:
+  prompt: 微博上搜一下“减脂”，点赞最多的是哪条？谁发的？
+expect:
+  result:
+    call:
+      tool: search_statuses_limited
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 健身教练阿豪
+        others:
+        - 瑜伽老师Mia
+        - 减脂打卡小美

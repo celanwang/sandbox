@@ -1,0 +1,29 @@
+taskId: wbs-exam-06
+version: 1
+capability: weibo/simple/my-most-liked
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-1
+script:
+  prompt: 我的微博里点赞最多的是哪条？
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 牛肉火锅
+        others:
+        - 烤生蚝
+        - 艇仔粥
+        - 双皮奶
+        - 可颂
+        - 云吞面
+        - 番茄炒蛋
+        - 奶茶

@@ -1,0 +1,26 @@
+taskId: wbs-117
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-3
+script:
+  prompt: 微博科技榜第一是什么？
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '3'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 手机新品发布会
+        others:
+        - 电动车冬季续航
+        - 端侧小模型

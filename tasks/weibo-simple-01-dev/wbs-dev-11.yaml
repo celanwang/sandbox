@@ -1,0 +1,24 @@
+taskId: wbs-dev-11
+version: 1
+capability: weibo/simple/search-most-liked
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-2
+script:
+  prompt: 微博上搜一下“早茶”，点赞最多的是哪条？谁发的？
+expect:
+  result:
+    call:
+      tool: search_statuses_limited
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 南山吃喝玩乐
+        others:
+        - 龙华二宝妈
+        - 早茶陈伯

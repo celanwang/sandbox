@@ -1,0 +1,24 @@
+taskId: wbs-130
+version: 1
+capability: weibo/simple/search-most-liked
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-1
+script:
+  prompt: 微博上搜一下“实习”，点赞最多的是哪条？谁发的？
+expect:
+  result:
+    call:
+      tool: search_statuses_limited
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 产品经理Lily
+        others:
+        - 写代码的阿凯
+        - 计算机系大三
