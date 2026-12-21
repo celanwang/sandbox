@@ -1,5 +1,5 @@
 taskId: wbm-074
-version: 1
+version: 2
 capability: weibo/mid-01/latest-comments
 env:
   clock: '2026-12-08 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-tech
     account: weibo-mid-01-tech-account-3
 script:
-  prompt: 看看电车实测站最新一条微博下面大家都评论了啥。
+  prompt: 看看博主“电车实测站”最新一条微博下面大家都评论了啥。
 expect:
   result:
     weibo:

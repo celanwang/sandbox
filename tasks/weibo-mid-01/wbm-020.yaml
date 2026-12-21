@@ -1,5 +1,5 @@
 taskId: wbm-020
-version: 1
+version: 2
 capability: weibo/mid-01/latest-likes
 env:
   clock: '2026-12-05 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-life
     account: weibo-mid-01-life-account-1
 script:
-  prompt: 帮我看看快递员大刘最新发的微博，内容和点赞数。
+  prompt: 帮我看看博主“快递员大刘”最新发的微博，内容和点赞数。
 expect:
   result:
     weibo:

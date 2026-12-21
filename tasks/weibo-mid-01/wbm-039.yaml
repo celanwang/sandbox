@@ -1,5 +1,5 @@
 taskId: wbm-039
-version: 1
+version: 2
 capability: weibo/mid-01/reposters
 env:
   clock: '2026-12-05 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-life
     account: weibo-mid-01-life-account-1
 script:
-  prompt: 帮我查查深圳湾骑行团发的西湾红树林那条，都有谁转发了。
+  prompt: 帮我查查博主“深圳湾骑行团”发的“西湾红树林”那条，都有谁转发了。
 expect:
   result:
     facts:

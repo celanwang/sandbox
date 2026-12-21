@@ -1,5 +1,5 @@
 taskId: wbm-exam-14
-version: 1
+version: 2
 capability: weibo/mid-01/reposters
 env:
   clock: '2026-12-15 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-food
     account: weibo-mid-01-food-account-3
 script:
-  prompt: 吃货探店小分队的糖水铺测评那条微博，转发的人有哪些？
+  prompt: “吃货探店小分队”这个博主说“糖水铺测评”的那条微博，转发的人有哪些？
 expect:
   result:
     facts:

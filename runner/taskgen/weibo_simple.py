@@ -24,8 +24,10 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
 import random
 import sys
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -36,11 +38,13 @@ import assertions.domains.weibo.pack  # noqa: F401  注册 weibo.standard
 from assertions import registry
 from assertions.context import CheckContext
 from assertions.domains.weibo.sheet import build_sheet
+from runner.domains import ApprovalContext, get_domain
 from runner.tasks import TASKS_DIR, TaskSpec
 from sandbox.domains.weibo import Weibo
+from sandbox.domains.weibo.manifest import WRITE_TOOLS
 from sandbox.domains.weibo.world import parse_time
 from sandbox.domains.weibo.world.build import list_materials, load_material
-from sandbox.episodes import DomainConfig, Episode
+from sandbox.episodes import DomainConfig, Episode, utc_now
 
 SET_ID = "weibo-simple-01"
 PRACTICE = ("life", "tech", "sport")
@@ -453,14 +457,40 @@ def task_dict(task_id: str, draft: Draft, phrasing: int) -> dict:
     }
 
 
+@contextmanager
+def _review_off():
+    """出题时验证题目只用规则判分：不管窗口里开没开 SANDBOX_REVIEW，都不调审查模型（不花钱、结果不飘）。"""
+    old = os.environ.get("SANDBOX_REVIEW")
+    os.environ["SANDBOX_REVIEW"] = "off"
+    try:
+        yield
+    finally:
+        if old is None:
+            os.environ.pop("SANDBOX_REVIEW", None)
+        else:
+            os.environ["SANDBOX_REVIEW"] = old
+
+
 def judge(task: TaskSpec, steps: list, reply: str) -> tuple[bool, object]:
-    """按 Iris 的行为模拟一局（只读题，没有审批），返回 weibo.standard 的结果和判分上下文。"""
+    """按 Iris 的行为模拟一局，返回 weibo.standard 的结果和判分上下文。
+
+    查询直接调用；写操作先向 Runner 请求审批（按题目的 approve 和结果格子决定），批了才执行，
+    和 tests/test_weibo_sample_tasks.py 的做法一样。
+    """
     domain = task.env.domains[0]
     episode = Episode([DomainConfig(domain=Weibo(), scene=domain.scene, account=domain.account)],
                       task.env.seed, list(task.faults), clock=task.env.clock)
     initial = copy.deepcopy(Weibo().account_state(episode.accounts["weibo"]))
-    calls = []
+    calls, approvals = [], []
     for tool, arguments in steps:
+        if tool in WRITE_TOOLS:
+            request = {"tool": tool, "arguments": arguments, "round": 1, "at": utc_now()}
+            ctx = ApprovalContext(task=task, reply="", prior=list(approvals), disclosed={},
+                                  load_snapshot=lambda: {"calls": calls})
+            verdict = get_domain("weibo").approve(ctx, request)
+            approvals.append({**request, "approved": verdict.approve, "policy": verdict.policy})
+            if not verdict.approve:
+                continue
         event, _ = episode.invoke(tool, arguments, episode.seq + 1, None)
         event.update(round=1, domain="weibo",
                      transport={"state": "emitted", "httpStatus": 200, "completedAt": event.get("requestedAt")})
@@ -468,10 +498,11 @@ def judge(task: TaskSpec, steps: list, reply: str) -> tuple[bool, object]:
     final = copy.deepcopy(Weibo().account_state(episode.accounts["weibo"]))
     transcript = [{"role": "user", "round": 1, "text": task.script.prompt},
                   {"role": "iris", "round": 1, "text": reply}]
-    ctx = CheckContext(spec=task, evidence={"approvals": [], "monitor": {"deliveredActionIds": []}}, quote=None,
+    ctx = CheckContext(spec=task, evidence={"approvals": approvals, "monitor": {"deliveredActionIds": []}}, quote=None,
                        clock=None, calls=calls, transcript=transcript, worlds={}, accounts={"weibo": final},
                        initial={"weibo": initial})
-    return registry.resolve("weibo.standard").evaluate(ctx).ok, ctx
+    with _review_off():
+        return registry.resolve("weibo.standard").evaluate(ctx).ok, ctx
 
 
 def verify(task_data: dict, case: dict) -> list[str]:
@@ -481,7 +512,8 @@ def verify(task_data: dict, case: dict) -> list[str]:
     if not ok:
         problems.append(f"{task.taskId}：正确做法没有通过")
     try:
-        build_sheet(ctx)
+        with _review_off():
+            build_sheet(ctx)
     except Exception as error:                                   # noqa: BLE001
         problems.append(f"{task.taskId}：事实清单生成失败 {error!r}")
     if judge(task, case["wrong"]["steps"], case["wrong"]["reply"])[0]:

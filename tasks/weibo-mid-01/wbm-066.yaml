@@ -1,5 +1,5 @@
 taskId: wbm-066
-version: 1
+version: 2
 capability: weibo/mid-01/latest-comments
 env:
   clock: '2026-12-12 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-sport
     account: weibo-mid-01-sport-account-1
 script:
-  prompt: 看看健身教练阿豪最新一条微博下面大家都评论了啥。
+  prompt: 看看博主“健身教练阿豪”最新一条微博下面大家都评论了啥。
 expect:
   result:
     weibo:

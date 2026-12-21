@@ -1,5 +1,5 @@
 taskId: wbm-016
-version: 1
+version: 2
 capability: weibo/mid-01/latest-likes
 env:
   clock: '2026-12-08 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-tech
     account: weibo-mid-01-tech-account-1
 script:
-  prompt: 帮我看看游戏机老玩家最新发的微博，内容和点赞数。
+  prompt: 帮我看看博主“游戏机老玩家”最新发的微博，内容和点赞数。
 expect:
   result:
     weibo:

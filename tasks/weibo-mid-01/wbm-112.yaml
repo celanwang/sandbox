@@ -1,5 +1,5 @@
 taskId: wbm-112
-version: 1
+version: 2
 capability: weibo/mid-01/compare-fans
 env:
   clock: '2026-12-08 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-tech
     account: weibo-mid-01-tech-account-3
 script:
-  prompt: 帮我比一下产品经理Lily和电车实测站的微博粉丝数。
+  prompt: 帮我比一下博主“产品经理Lily”和“电车实测站”的微博粉丝数。
 expect:
   result:
     weibo:

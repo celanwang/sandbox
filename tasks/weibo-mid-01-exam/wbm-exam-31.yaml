@@ -1,5 +1,5 @@
 taskId: wbm-exam-31
-version: 1
+version: 2
 capability: weibo/mid-01/followed-who-posted
 env:
   clock: '2026-12-15 12:00:00'

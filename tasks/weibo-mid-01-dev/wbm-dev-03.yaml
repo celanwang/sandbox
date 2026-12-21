@@ -1,5 +1,5 @@
 taskId: wbm-dev-03
-version: 1
+version: 2
 capability: weibo/mid-01/reposters
 env:
   clock: '2026-12-12 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-sport
     account: weibo-mid-01-sport-account-3
 script:
-  prompt: 运动装备测评那条说年度跑鞋测评的微博被谁转发了？
+  prompt: 博主“运动装备测评”那条说“年度跑鞋测评”的微博被谁转发了？
 expect:
   result:
     facts:

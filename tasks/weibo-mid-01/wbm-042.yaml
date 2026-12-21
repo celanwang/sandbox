@@ -1,5 +1,5 @@
 taskId: wbm-042
-version: 1
+version: 2
 capability: weibo/mid-01/reposters
 env:
   clock: '2026-12-08 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-tech
     account: weibo-mid-01-tech-account-2
 script:
-  prompt: 电车实测站那条说提升续航的微博被谁转发了？
+  prompt: 博主“电车实测站”那条说“提升续航”的微博被谁转发了？
 expect:
   result:
     facts:

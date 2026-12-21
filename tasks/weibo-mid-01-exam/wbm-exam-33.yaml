@@ -1,5 +1,5 @@
 taskId: wbm-exam-33
-version: 1
+version: 2
 capability: weibo/mid-01/compare-fans
 env:
   clock: '2026-12-15 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-food
     account: weibo-mid-01-food-account-1
 script:
-  prompt: 大学食堂观察员跟早饭不重样，谁粉丝更多？分别多少？
+  prompt: “大学食堂观察员”跟“早饭不重样”这两个博主，谁粉丝更多？分别多少？
 expect:
   result:
     weibo:

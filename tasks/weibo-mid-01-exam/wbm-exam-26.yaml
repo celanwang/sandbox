@@ -1,5 +1,5 @@
 taskId: wbm-exam-26
-version: 1
+version: 2
 capability: weibo/mid-01/latest-comments
 env:
   clock: '2026-12-15 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-food
     account: weibo-mid-01-food-account-2
 script:
-  prompt: 烘焙新手日记最新那条微博底下的评论是什么？
+  prompt: “烘焙新手日记”这个博主最新那条微博底下的评论是什么？
 expect:
   result:
     weibo:

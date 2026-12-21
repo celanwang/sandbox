@@ -1,5 +1,5 @@
 taskId: wbm-142
-version: 1
+version: 2
 capability: weibo/mid-01/long-post
 env:
   clock: '2026-12-08 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-tech
     account: weibo-mid-01-tech-account-2
 script:
-  prompt: 看看网络安全提醒最近发的那条长文，结尾提醒了什么。
+  prompt: 看看博主“网络安全提醒”最近发的那条长文，结尾提醒了什么。
 expect:
   result:
     facts:

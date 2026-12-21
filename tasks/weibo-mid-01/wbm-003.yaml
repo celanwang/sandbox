@@ -1,5 +1,5 @@
 taskId: wbm-003
-version: 1
+version: 2
 capability: weibo/mid-01/latest-likes
 env:
   clock: '2026-12-05 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-life
     account: weibo-mid-01-life-account-3
 script:
-  prompt: 福田打工人日记最近一条微博说了什么？有多少赞？
+  prompt: 博主“福田打工人日记”最近一条微博说了什么？有多少赞？
 expect:
   result:
     weibo:

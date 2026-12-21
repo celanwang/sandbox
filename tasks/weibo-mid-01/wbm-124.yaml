@@ -1,5 +1,5 @@
 taskId: wbm-124
-version: 1
+version: 2
 capability: weibo/mid-01/top-mentioner
 env:
   clock: '2026-12-08 12:00:00'

@@ -1,5 +1,5 @@
 taskId: wbm-exam-50
-version: 1
+version: 2
 capability: weibo/mid-01/long-post
 env:
   clock: '2026-12-15 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-food
     account: weibo-mid-01-food-account-3
 script:
-  prompt: 看看营养师小杨最近发的那条长文，结尾提醒了什么。
+  prompt: 看看博主“营养师小杨”最近发的那条长文，结尾提醒了什么。
 expect:
   result:
     facts:

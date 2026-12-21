@@ -1,5 +1,5 @@
 taskId: wbm-148
-version: 1
+version: 2
 capability: weibo/mid-01/long-post
 env:
   clock: '2026-12-08 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-tech
     account: weibo-mid-01-tech-account-3
 script:
-  prompt: AI研究员小周最新那条长微博里，最后提醒了哪两件事？
+  prompt: 博主“AI研究员小周”最新那条长微博里，最后提醒了哪两件事？
 expect:
   result:
     facts:

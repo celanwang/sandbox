@@ -1,5 +1,5 @@
 taskId: wbm-100
-version: 1
+version: 2
 capability: weibo/mid-01/compare-fans
 env:
   clock: '2026-12-05 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-life
     account: weibo-mid-01-life-account-3
 script:
-  prompt: 帮我比一下咖啡师小林和龙华二宝妈的微博粉丝数。
+  prompt: 帮我比一下博主“咖啡师小林”和“龙华二宝妈”的微博粉丝数。
 expect:
   result:
     weibo:

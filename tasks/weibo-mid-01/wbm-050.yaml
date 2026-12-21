@@ -1,5 +1,5 @@
 taskId: wbm-050
-version: 1
+version: 2
 capability: weibo/mid-01/reposters
 env:
   clock: '2026-12-05 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-life
     account: weibo-mid-01-life-account-3
 script:
-  prompt: 鹏城民生速递那条说临时取暖点的微博被谁转发了？
+  prompt: 博主“鹏城民生速递”那条说“临时取暖点”的微博被谁转发了？
 expect:
   result:
     facts:

@@ -1,5 +1,5 @@
 taskId: wbm-052
-version: 1
+version: 2
 capability: weibo/mid-01/reposters
 env:
   clock: '2026-12-08 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-tech
     account: weibo-mid-01-tech-account-3
 script:
-  prompt: 网络安全提醒那条说冒充快递客服的微博被谁转发了？
+  prompt: 博主“网络安全提醒”那条说“冒充快递客服”的微博被谁转发了？
 expect:
   result:
     facts:

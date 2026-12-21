@@ -1,5 +1,5 @@
 taskId: wbm-149
-version: 1
+version: 2
 capability: weibo/mid-01/long-post
 env:
   clock: '2026-12-05 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-life
     account: weibo-mid-01-life-account-1
 script:
-  prompt: 看看社康王医生最近发的那条长文，结尾提醒了什么。
+  prompt: 看看博主“社康王医生”最近发的那条长文，结尾提醒了什么。
 expect:
   result:
     facts:

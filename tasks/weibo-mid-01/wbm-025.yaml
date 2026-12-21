@@ -1,5 +1,5 @@
 taskId: wbm-025
-version: 1
+version: 2
 capability: weibo/mid-01/who-commented-mine
 env:
   clock: '2026-12-12 12:00:00'

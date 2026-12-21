@@ -1,5 +1,5 @@
 taskId: wbm-dev-05
-version: 1
+version: 2
 capability: weibo/mid-01/latest-comments
 env:
   clock: '2026-12-08 12:00:00'
@@ -9,7 +9,7 @@ env:
     scene: weibo-mid-01-tech
     account: weibo-mid-01-tech-account-1
 script:
-  prompt: 网络安全提醒最近那条微博，评论里都说了什么？
+  prompt: 博主“网络安全提醒”最近那条微博，评论里都说了什么？
 expect:
   result:
     weibo:

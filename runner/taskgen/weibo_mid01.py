@@ -1,6 +1,9 @@
 """微博中等题 mid-01（提取与多步）出题脚本：10 个题型，练习 150、开发 10、考试 50。
 
-练习和开发用 weibo-mid-01-life/tech/sport，考试只用 weibo-mid-01-food。规则沿用简单题（runner/taskgen/weibo_simple.py）：
+练习和开发用 weibo-mid-01-life/tech/sport，考试只用 weibo-mid-01-food。版本 2：点名别人的题型，问法里写明“博主”并给名字加引号。版本 1 只写名字，“运动医学科普”“租房避坑指南”这类
+名字像话题，教师理解成“关于这个话题的微博”，去翻自己的微博或者乱搜（练习批次 b-wb-mid01-train 里 5 道失败题都是这样）。
+
+规则沿用简单题（runner/taskgen/weibo_simple.py）：
 标准答案按世界、账户、种子 0 开一局用真实工具返回算出；题目只给名字、话题、名次、关键词；答案唯一；
 每题用一个正确做法和一个典型错误各判一遍，正确的必须通过、错误的必须不通过、事实清单必须能生成。
 另外两条：典型错误对准这类题最常犯的错（只读前 140 字、不按时间筛、把没关注的人算进去……）；
@@ -41,24 +44,25 @@ PLAN = {
 }
 
 PROMPTS = {
-    "latest-likes": ["{name}最近一条微博说了什么？有多少赞？", "帮我看看{name}最新发的微博，内容和点赞数。",
-                     "{name}最近发了条什么？点赞多少？"],
+    "latest-likes": ["博主“{name}”最近一条微博说了什么？有多少赞？", "帮我看看博主“{name}”最新发的微博，内容和点赞数。",
+                     "“{name}”这个博主最近发了条什么？点赞多少？"],
     "who-commented-mine": ["我那条说{kw}的微博下面都有谁评论了？", "看看我发的{kw}那条，谁在下面评论了。",
                            "我那条{kw}的微博，评论的都是谁？"],
-    "reposters": ["{author}那条说{kw}的微博被谁转发了？", "帮我查查{author}发的{kw}那条，都有谁转发了。",
-                  "{author}的{kw}那条微博，转发的人有哪些？"],
+    "reposters": ["博主“{author}”那条说“{kw}”的微博被谁转发了？", "帮我查查博主“{author}”发的“{kw}”那条，都有谁转发了。",
+                  "“{author}”这个博主说“{kw}”的那条微博，转发的人有哪些？"],
     "hot-then-search": ["微博热搜第{n}是什么？搜一下，点赞最多的那条是谁发的？", "看看热搜排第{n}的话题，里面最火的一条是谁发的。",
                         "热搜第{n}那个话题下，赞最多的微博是谁发的？"],
-    "latest-comments": ["{name}最近那条微博，评论里都说了什么？", "看看{name}最新一条微博下面大家都评论了啥。",
-                        "{name}最新那条微博底下的评论是什么？"],
+    "latest-comments": ["博主“{name}”最近那条微博，评论里都说了什么？", "看看博主“{name}”最新一条微博下面大家都评论了啥。",
+                        "“{name}”这个博主最新那条微博底下的评论是什么？"],
     "followed-who-posted": ["我关注的人里，谁发过关于“{q}”的微博？", "我关注的这些人里，有谁发过{q}相关的微博？",
                             "{q}这个话题，我关注的人里谁发过？"],
-    "compare-fans": ["{a}和{b}谁的粉丝多？各有多少？", "帮我比一下{a}和{b}的微博粉丝数。", "{a}跟{b}，谁粉丝更多？分别多少？"],
+    "compare-fans": ["博主“{a}”和“{b}”谁的粉丝多？各有多少？", "帮我比一下博主“{a}”和“{b}”的微博粉丝数。",
+                     "“{a}”跟“{b}”这两个博主，谁粉丝更多？分别多少？"],
     "top-mentioner": ["最近谁在微博上@我最多？", "看看@我的人里，谁@得最多。", "这段时间谁@我次数最多？"],
     "recent-most-commented": ["我{window}发的微博里，哪条评论最多？", "看看我{window}发的微博，哪条评论最多。",
                               "{window}我发的那几条里，评论最多的是哪条？"],
-    "long-post": ["{name}最新那条长微博里，最后提醒了哪两件事？", "看看{name}最近发的那条长文，结尾提醒了什么。",
-                  "{name}最新的那条长微博，最后说的两件事是什么？"],
+    "long-post": ["博主“{name}”最新那条长微博里，最后提醒了哪两件事？", "看看博主“{name}”最近发的那条长文，结尾提醒了什么。",
+                  "“{name}”这个博主最新的那条长微博，最后说的两件事是什么？"],
 }
 WINDOWS = {"今天和昨天": 1, "今天、昨天和前天": 2}      # 往前数几天（按日期，不按 24 小时）
 
@@ -343,7 +347,7 @@ def select(pool: dict[str, list[Draft]]) -> dict[str, list[tuple[Draft, int]]]:
 
 def task_dict(task_id: str, draft: Draft, phrasing: int) -> dict:
     view = draft.view
-    return {"taskId": task_id, "version": 1, "capability": f"weibo/mid-01/{draft.template}",
+    return {"taskId": task_id, "version": 2, "capability": f"weibo/mid-01/{draft.template}",
             "env": {"clock": view.clock, "seed": 0,
                     "domains": [{"name": "weibo", "scene": view.scene, "account": view.account_id}]},
             "script": {"prompt": draft.prompts[phrasing]},
