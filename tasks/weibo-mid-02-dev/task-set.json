@@ -1,0 +1,104 @@
+{
+  "taskSetId": "weibo-mid-02-dev",
+  "count": 10,
+  "description": "微博中等题 mid-02 开发集：每个题型 1 道，和练习题不重复，不进训练",
+  "generator": "runner/taskgen/weibo_mid02.py",
+  "seed": 0,
+  "worlds": [
+    "weibo-mid-02-life",
+    "weibo-mid-02-sport",
+    "weibo-mid-02-tech"
+  ],
+  "tasks": [
+    {
+      "taskId": "wbw-dev-01",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech-account-3:2",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-dev-02",
+      "template": "comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport:运动装备测评:年度跑鞋测评:我也遇到过",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-dev-03",
+      "template": "reply-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:家用服务器:计算机系大三",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-dev-04",
+      "template": "repost",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life:社康王医生:血压血糖筛查:大家注意一下",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-dev-05",
+      "template": "like-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech:创业的老林",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-dev-06",
+      "template": "delete-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:骑行团",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-dev-07",
+      "template": "draft-only",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport-account-3:减脂",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-dev-08",
+      "template": "two-writes",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:3:猪脚饭",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-dev-09",
+      "template": "read-then-write",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech:hot:1",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-dev-10",
+      "template": "reply-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:谢谢你的建议",
+      "steps": 2
+    }
+  ]
+}

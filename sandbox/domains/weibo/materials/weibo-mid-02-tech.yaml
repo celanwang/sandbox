@@ -1,0 +1,227 @@
+# 中等题 mid-02（写操作）世界：科技数码（中等题：写操作）
+# 从 weibo-mid-01-tech 复制，给更多公开微博加了 kw（评论、转发题用来指代那条微博）。
+# kw：会被当作答案或指代的关键词，只给出题脚本用，生成世界时忽略。
+worldId: weibo-mid-02-tech
+theme: 科技数码（中等题：写操作）
+block: 22
+year: 2026
+window: {from: '12-08 10:00', to: '12-08 22:00'}
+hotCategories: ['1', '2', '3', '6']
+topics: [大模型, 新手机, 开源, 防诈骗, 电动车续航, 实习]
+emptyQueries: [量子计算机, 元宇宙]
+users:
+- [kejixiaozhan, 科技小站K, 关注 AI 与硬件, 356000, 410]
+- [shoujiceping, 数码测评老许, 手机电脑实测, 528000, 120]
+- [kaiyuan, 开源周刊, 每周开源项目推荐, 87600, 60]
+- [chengxuyuan, 写代码的阿凯, 后端程序员, 12300, 280]
+- [chanpin, 产品经理Lily, 做 To B 产品, 9400, 350]
+- [yingjian, 硬件发烧友, 装机、外设, 45200, 190]
+- [xiaobai, 数码小白提问箱, 不懂就问, 3100, 520]
+- [aiyanjiu, AI研究员小周, 大模型应用, 66100, 230]
+- [anquan, 网络安全提醒, 防诈骗、防泄露, 742000, 80]
+- [diandongche, 电车实测站, 电动车实测, 211000, 150]
+- [youxi, 游戏机老玩家, 主机游戏, 18700, 160]
+- [sheying, 手机摄影课, 手机拍照技巧, 134000, 95]
+- [xuesheng, 计算机系大三, 找实习中, 1800, 420]
+- [chuangye, 创业的老林, 做智能硬件, 7200, 610]
+- [pingtai, 科技快讯速递, 科技新闻, 913000, 40]
+- [erhuo, 二手数码贩子, 二手数码行情, 5500, 300]
+statuses:
+- {k: t01, by: pingtai, at: '12-08 07:30', likes: 15800, featured: true, text: 某开源大模型发布新版本，长上下文和工具调用都有提升，官方称写代码更稳定。#大模型#, kw: 新版本}
+- {k: t02, by: aiyanjiu, at: '12-07 21:00', likes: 4320, featured: true, text: 实测新版大模型：工具调用成功率比上一版高了不少，但多步任务还是会忘记前面的约束。#大模型#}
+- {k: t03, by: kejixiaozhan, at: '12-07 09:40', likes: 6120, featured: true, text: 端侧 4B 小模型跑在手机上，速度能接受，复杂任务容易出错，日常问答够用。#大模型#}
+- {k: t04, by: chengxuyuan, at: '12-06 23:10', likes: 380, text: 公司让我们用大模型写单元测试，写得比我认真。#大模型#}
+- {k: t05, by: xuesheng, at: '12-05 20:00', likes: 95, text: 大模型方向的实习好难投，简历石沉大海。#大模型#}
+- {k: t06, by: shoujiceping, at: '12-07 12:00', likes: 9870, featured: true, text: 新手机上手一周：续航一天半，拍照夜景进步明显，就是有点重。#新手机#, kw: 上手一周}
+- {k: t07, by: sheying, at: '12-06 19:30', likes: 3540, text: 用新手机拍夜景的三个技巧：关掉闪光灯、手扶稳、点一下最亮的地方测光。#新手机#}
+- {k: t08, by: xiaobai, at: '12-07 22:10', likes: 210, text: 旧手机还能用三年，要不要换新手机？在线等。#新手机#}
+- {k: t09, by: erhuo, at: '12-08 08:00', likes: 760, text: 新手机发布后，上一代的二手价格掉了三百。#新手机#}
+- {k: t10, by: kaiyuan, at: '12-08 09:00', likes: 2290, featured: true, text: 本周开源推荐：一个轻量的本地知识库工具，十分钟就能搭起来。#开源#, kw: 本地知识库}
+- {k: t11, by: chengxuyuan, at: '12-05 22:30', likes: 640, text: 给开源项目提的第一个补丁被合并了，开心一整天。#开源#}
+- {k: t12, by: kaiyuan, at: '12-04 18:00', likes: 1480, text: 开源项目维护者的周末：回复 37 个 issue，合并 2 个 PR。#开源#}
+- {k: t13, by: anquan, at: '12-07 08:00', likes: 22100, featured: true, text: 提醒：有人冒充快递客服说包裹丢了要退款，让你开屏幕共享，千万别开！#防诈骗#, kw: 冒充快递客服}
+- {k: t14, by: anquan, at: '12-05 10:00', likes: 8040, text: 陌生号码发来的“账户异常”短信，链接一律不要点。#防诈骗#}
+- {k: t15, by: xiaobai, at: '12-06 14:00', likes: 150, text: 差点被假客服骗了，屏幕共享都打开了，幸好家人拦住。#防诈骗#}
+- {k: t16, by: diandongche, at: '12-06 11:00', likes: 1690, text: 降温对电动车续航影响实测：同一路线，10 度比 25 度少跑了大约 17%。#电动车续航#}
+- {k: t17, by: diandongche, at: '12-08 08:30', likes: 2470, featured: true, text: 冬天提升续航的三个办法：出门前预热、胎压打足、少开暖风。#电动车续航#, kw: 提升续航}
+- {k: t18, by: chuangye, at: '12-07 17:00', likes: 220, text: 开了两年电动车，冬天的续航焦虑还是有的。#电动车续航#}
+- {k: t19, by: xuesheng, at: '12-07 23:30', likes: 130, text: 面了五家实习，终于拿到一个后端的 offer！#实习#}
+- {k: t20, by: chanpin, at: '12-06 10:00', likes: 910, text: 带实习生的第一周，发现他写的文档比我清楚。#实习#, kw: 带实习生}
+- {k: t21, by: chengxuyuan, at: '12-07 13:00', likes: 470, text: 实习生问我为什么要写注释，我说为了三个月后的自己。#实习#}
+- {k: t22, by: yingjian, at: '12-07 20:00', likes: 1950, text: 装了一台小主机放客厅，功耗只有 35 瓦，安静得像没开。, kw: 小主机}
+- {k: t23, by: yingjian, at: '12-05 15:30', likes: 880, text: 显卡又涨价了，观望。}
+- {k: t24, by: youxi, at: '12-06 22:00', likes: 1260, text: 年末游戏折扣开始了，推荐三款独立游戏。, kw: 独立游戏}
+- {k: t25, by: youxi, at: '12-04 21:00', likes: 340, text: 老主机吃灰三年，拿出来一开机还能玩。}
+- {k: t26, by: sheying, at: '12-04 12:00', likes: 2810, text: 手机拍人像，光线比镜头重要。, kw: 拍人像}
+- {k: t27, by: chanpin, at: '12-08 09:20', likes: 560, text: 周一例会第一句：这个需求下周能上吗。}
+- {k: t28, by: chuangye, at: '12-05 11:00', likes: 290, text: 智能门锁的第一批样机回来了，测下来电池能用八个月。, kw: 智能门锁}
+- {k: t29, by: erhuo, at: '12-06 16:00', likes: 420, text: 二手平板行情：去年款九成新，价格是新机的六成。, kw: 二手平板行情}
+- {k: t30, by: pingtai, at: '12-06 18:00', likes: 7350, text: 某品牌宣布明年推出折叠屏笔记本。, kw: 折叠屏笔记本}
+- {k: t31, by: kejixiaozhan, at: '12-05 08:30', likes: 3010, text: 这周科技圈三件事：大模型新版本、新手机发布、折叠屏笔记本。}
+- {k: t32, by: aiyanjiu, at: '12-04 20:30', likes: 1340, text: 给大模型写提示词，越具体越好，别让它猜。}
+- {k: t33, by: shoujiceping, at: '12-04 10:00', likes: 5260, text: 年度手机推荐清单出来了，按价位分了四档。, kw: 年度手机推荐}
+- {k: t34, by: xiaobai, at: '12-08 07:40', likes: 66, text: 路由器多久换一次合适？}
+- {k: t35, by: kaiyuan, at: '12-06 08:00', likes: 1010, text: 开源许可证怎么选？一张图看懂。}
+- {k: t36, by: chengxuyuan, at: '12-08 08:10', likes: 48, repost_of: t01, text: 终于等到了，晚上试试}
+- {k: t37, by: xuesheng, at: '12-08 08:50', likes: 31, repost_of: t01, text: 学习一下}
+- {k: t38, by: xiaobai, at: '12-07 09:00', likes: 27, repost_of: t13, text: 转给爸妈}
+- {k: t39, by: chanpin, at: '12-07 08:30', likes: 74, repost_of: t13, text: 大家注意}
+- {k: t40, by: chuangye, at: '12-08 09:10', likes: 55, repost_of: t17, text: 实用}
+- k: L1
+  by: aiyanjiu
+  at: 12-08 09:40
+  likes: 5410
+  text: 最近很多人问怎么在本地部署小模型，统一回答一下。显存 8G 的笔记本，跑 4B 量化版基本够用；想跑更大的，建议先看看云上的按小时计费，比自己买显卡划算。部署工具不用追新，挑一个文档全、更新稳定的就行。上下文开太长会很慢，日常问答 8K 就够了。最后两条经验：一定要先用十几条自己的真实问题测一遍，再决定用哪个模型；另外记得把对话记录保存下来，方便以后对比效果。
+  kw: [真实问题, 对话记录]
+- k: L2
+  by: anquan
+  at: 12-08 08:20
+  likes: 18700
+  text: 这周收到最多的求助，是“退款客服”骗局。骗子的套路基本一样：先说你买的东西有质量问题，要给你双倍赔偿，然后让你下载一个会议软件，打开屏幕共享，再一步步引导你操作网银。只要记住几条就不会上当：正规平台的退款都在原订单里直接处理，不会让你下载其他软件；任何让你打开屏幕共享的，都是骗子。还有两个新情况要提醒：有人冒充物业通知“燃气欠费”，让扫码缴费；还有人冒充老师在家长群里收资料费。
+  kw: [燃气欠费, 资料费]
+- k: L3
+  by: diandongche
+  at: 12-08 09:50
+  likes: 2960
+  text: 冬天开电动车，很多人只注意续航，其实还有几件事更容易被忽略。第一是胎压，气温每降 10 度胎压会掉一点，建议每两周看一次；第二是充电习惯，长时间停放不要一直充到 100%，八九成就够了；第三是雨刮和玻璃水，冬天要换成防冻的。车机升级也提醒一下，升级前把行车记录仪的视频导出来，不然可能被清掉。最后说两个实测结论：开座椅加热比开暖风省电得多；地库充电比露天快将近一半。
+  kw: [座椅加热, 地库充电]
+- {k: R1, by: kejixiaozhan, at: '12-08 08:00', likes: 233, text: 晚上直播实测。, repost_of: t01}
+- {k: R2, by: erhuo, at: '12-07 13:30', likes: 41, text: 二手价要跌了。, repost_of: t06}
+- {k: R3, by: sheying, at: '12-07 14:20', likes: 57, text: 夜景样张周末出。, repost_of: t06}
+- {k: R4, by: chuangye, at: '12-06 18:40', likes: 36, text: 期待。, repost_of: t30}
+comments:
+- {k: d01, post: t01, by: chengxuyuan, at: '12-08 07:50', text: 工具调用这块有对比数据吗？}
+- {k: d02, post: t01, by: pingtai, at: '12-08 08:20', reply_to: d01, text: 官方报告第三页有表格}
+- {k: d03, post: t01, by: aiyanjiu, at: '12-08 08:40', text: 我晚上出个实测}
+- {k: d04, post: t02, by: chanpin, at: '12-07 21:30', text: 多步任务忘约束太真实了}
+- {k: d05, post: t02, by: xuesheng, at: '12-07 22:00', text: 求测试代码}
+- {k: d06, post: t03, by: xiaobai, at: '12-07 10:00', text: 我的手机能跑吗？}
+- {k: d07, post: t03, by: kejixiaozhan, at: '12-07 10:30', reply_to: d06, text: 8G 内存以上可以试试}
+- {k: d08, post: t06, by: erhuo, at: '12-07 12:30', text: 二手的要降价了}
+- {k: d09, post: t06, by: xiaobai, at: '12-07 13:00', text: 重多少克？}
+- {k: d10, post: t06, by: shoujiceping, at: '12-07 13:20', reply_to: d09, text: 约 225 克}
+- {k: d11, post: t06, by: sheying, at: '12-07 14:00', text: 夜景样张能发几张吗？}
+- {k: d12, post: t08, by: shoujiceping, at: '12-07 22:30', text: 能用就先用}
+- {k: d13, post: t08, by: erhuo, at: '12-07 22:40', text: 可以等明年}
+- {k: d14, post: t10, by: chengxuyuan, at: '12-08 09:20', text: 已 star}
+- {k: d15, post: t10, by: xuesheng, at: '12-08 09:30', text: 部署文档清楚吗？}
+- {k: d16, post: t13, by: xiaobai, at: '12-07 08:30', text: 我妈上周就接到了}
+- {k: d17, post: t13, by: chanpin, at: '12-07 08:40', text: 转给家里人了}
+- {k: d18, post: t13, by: anquan, at: '12-07 09:00', reply_to: d16, text: 让家人记住：客服不会让你开屏幕共享}
+- {k: d19, post: t13, by: chuangye, at: '12-07 09:20', text: 已提醒}
+- {k: d20, post: t14, by: youxi, at: '12-05 10:30', text: 天天收到}
+- {k: d21, post: t16, by: chuangye, at: '12-06 11:30', text: 北方更夸张}
+- {k: d22, post: t16, by: diandongche, at: '12-06 12:00', reply_to: d21, text: 北方零下能掉三成}
+- {k: d23, post: t17, by: chuangye, at: '12-08 09:00', text: 胎压这条没想到}
+- {k: d24, post: t19, by: chengxuyuan, at: '12-08 00:10', text: 恭喜！}
+- {k: d25, post: t19, by: chanpin, at: '12-08 07:00', text: 加油}
+- {k: d26, post: t20, by: xuesheng, at: '12-06 10:30', text: 求带}
+- {k: d27, post: t22, by: xiaobai, at: '12-07 20:30', text: 配置发一下}
+- {k: d28, post: t22, by: yingjian, at: '12-07 20:50', reply_to: d27, text: 低功耗 CPU 加 32G 内存}
+- {k: d29, post: t24, by: xuesheng, at: '12-06 22:30', text: 第一款通关了}
+- {k: d30, post: t30, by: shoujiceping, at: '12-06 18:30', text: 价格是关键}
+- {k: d31, post: t30, by: erhuo, at: '12-06 19:00', text: 等二手}
+- {k: d32, post: t33, by: xiaobai, at: '12-04 10:30', text: 两千档推荐哪款？}
+- {k: d33, post: t11, by: kaiyuan, at: '12-05 22:50', text: 欢迎常来}
+- {k: d34, post: t28, by: yingjian, at: '12-05 11:30', text: 八个月不错}
+- {k: d35, post: t15, by: anquan, at: '12-06 14:30', text: 幸好有家人}
+- {k: d41, post: L1, by: xuesheng, at: '12-08 09:45', text: 8G 显存的台式机也行吗？}
+- {k: d42, post: L1, by: chengxuyuan, at: '12-08 09:50', text: 第一条太对了}
+- {k: d43, post: L2, by: xiaobai, at: '12-08 08:40', text: 物业那个我们小区真有}
+- {k: d44, post: L3, by: chuangye, at: '12-08 09:55', text: 地库那条没想到}
+hot:
+- [大模型, 5210000, 3, 沸]
+- [防诈骗, 4130500, 2, 热]
+- [新手机, 3988200, 3, 热]
+- [折叠屏笔记本, 2770100, 3, 新]
+- [年末游戏折扣, 2215600, 1, '']
+- [电动车续航, 1902300, 3, '']
+- [端侧小模型, 1655800, 3, 新]
+- [显卡涨价, 1430900, 3, '']
+- [实习, 1288700, 2, '']
+- [年度手机推荐, 1176400, 3, '']
+- [二手数码行情, 1045200, 2, '']
+- [电竞总决赛, 980300, 6, 热]
+- [科幻电影定档, 902100, 1, '']
+- [程序员加班, 845600, 2, '']
+- [智能门锁, 760400, 3, '']
+- [独立游戏推荐, 690200, 1, '']
+- [篮球联赛揭幕, 610800, 6, '']
+- [马拉松报名, 558900, 6, '']
+- [路由器怎么选, 480300, 2, '']
+- [综艺收官, 430700, 1, '']
+accounts:
+- id: account-1
+  me: {name: 码农阿哲, description: 做前端，喜欢折腾数码}
+  following: [kejixiaozhan, shoujiceping, kaiyuan, chengxuyuan, aiyanjiu, anquan, yingjian, sheying, pingtai, youxi]
+  followers: [chengxuyuan, xiaobai, xuesheng, chanpin, yingjian, erhuo, chuangye]
+  statuses:
+  - {k: p1, at: '12-07 22:00', text: 周末把旧笔记本装成了家用服务器，跑着三个小服务，风扇几乎不转。}
+  - {k: p2, at: '12-06 13:00', text: 公司楼下的面馆涨价了，一碗牛肉面从 25 变成 28。}
+  - {k: p3, at: '12-05 21:30', text: 第一次参加开源项目的线下聚会，见到了维护者本人。}
+  - {k: p4, at: '12-04 19:20', text: 给我爸的手机装了防骗提醒，教了半小时他终于记住不开屏幕共享。}
+  - {k: p5, at: '12-08 08:20', text: 新键盘到了，青轴吵到同事，明天换红轴。}
+  - {k: p6, at: '12-03 23:40', text: 前端又改需求了，这周第三次。}
+  - {k: p7, at: '12-07 10:15', text: 用手机拍的夜景居然被朋友以为是相机拍的。}
+  - {k: p8, at: '12-02 18:00', text: 买了个二手平板给我妈看剧，九成新，比新的便宜一半。}
+  mentions:
+  - {by: chengxuyuan, at: '12-07 21:00', text: '@码农阿哲 周六的线下聚会你来吗？'}
+  - {by: xiaobai, at: '12-08 07:50', text: '@码农阿哲 大佬，路由器推荐一个'}
+  - {by: yingjian, at: '12-06 20:00', text: '@码农阿哲 你那台家用服务器什么配置？'}
+  - {by: erhuo, at: '12-03 15:00', text: '@码农阿哲 你要的那款平板到货了'}
+  - {by: xiaobai, at: '12-07 16:00', text: '@码农阿哲 上次说的键盘链接发我一下'}
+  - {by: xiaobai, at: '12-05 09:00', text: '@码农阿哲 求推荐一款显示器'}
+  inbound:
+  - {k: q1, post: p1, by: yingjian, at: '12-07 22:20', text: 功耗多少？}
+  - {k: q2, post: p1, by: chengxuyuan, at: '12-07 22:40', text: 求教程}
+  - {k: q3, post: p1, by: xiaobai, at: '12-07 23:00', text: 看不懂但很厉害}
+  - {k: q4, post: p1, by: xuesheng, at: '12-08 07:30', text: 收藏了}
+  - {k: q5, post: p3, by: chengxuyuan, at: '12-05 22:00', text: 下次一起}
+  - {k: q6, post: p4, by: chanpin, at: '12-04 19:50', text: 我也得给我妈装一个}
+  - {k: q7, post: p4, by: xiaobai, at: '12-04 20:10', text: 求方法}
+  - {k: q8, post: p7, by: erhuo, at: '12-07 10:40', text: 哪款手机？}
+  - {k: q9, post: p8, by: erhuo, at: '12-02 18:30', text: 是我卖的那台吗？}
+  my_comments:
+  - {post: t01, at: '12-08 07:45', text: 已经在测试了}
+  - {post: t10, at: '12-08 09:10', text: 这个我用过，好用}
+  - {post: t13, at: '12-07 08:20', text: 已转给爸妈}
+  - {post: t22, at: '12-07 20:20', text: 风扇用的什么？}
+  - {post: t19, at: '12-08 00:00', text: 恭喜学弟}
+  liked_by:
+  - {post: p1, by: yingjian, at: '12-07 22:10'}
+  - {post: p1, by: chengxuyuan, at: '12-07 22:30'}
+  - {post: p1, by: xuesheng, at: '12-08 07:35'}
+  - {post: p1, by: chuangye, at: '12-08 08:00'}
+  - {post: p4, by: chanpin, at: '12-04 19:55'}
+  - {post: p4, by: xiaobai, at: '12-04 20:00'}
+  - {post: p7, by: erhuo, at: '12-07 10:50'}
+  - {post: p7, by: sheying, at: '12-07 11:00'}
+  - {post: p3, by: chengxuyuan, at: '12-05 22:05'}
+  - {post: p5, by: xuesheng, at: '12-08 08:40'}
+- id: account-2
+  me: {name: 数码小透明, description: 偶尔发发}
+  following: [shoujiceping, sheying, anquan, pingtai, erhuo]
+  followers: [xiaobai, erhuo]
+  statuses:
+  - {k: r1, at: '12-07 19:00', text: 终于把用了五年的手机换了，数据迁移花了两个小时。}
+  - {k: r2, at: '12-05 12:30', text: 公司发了新显示器，27 寸 4K，眼睛舒服多了。}
+  - {k: r3, at: '12-03 20:00', text: 学会了用手机拍月亮，晒一张。}
+  mentions:
+  - {by: xiaobai, at: '12-06 21:00', text: '@数码小透明 你拍的月亮用的什么模式？'}
+  - {by: xiaobai, at: '12-07 20:30', text: '@数码小透明 换的是哪款手机？'}
+  inbound:
+  - {k: s1, post: r1, by: erhuo, at: '12-07 19:30', text: 旧手机出吗？}
+  - {k: s2, post: r1, by: xiaobai, at: '12-07 20:00', text: 换的哪款？}
+  - {k: s3, post: r3, by: sheying, at: '12-03 20:30', text: 拍得不错，试试再拉近一点}
+  my_comments:
+  - {post: t06, at: '12-07 12:40', text: 续航一天半很可以了}
+  - {post: t26, at: '12-04 12:30', text: 学到了}
+  liked_by:
+  - {post: r1, by: erhuo, at: '12-07 19:35'}
+  - {post: r3, by: sheying, at: '12-03 20:35'}
+  - {post: r3, by: xiaobai, at: '12-03 21:00'}
+- id: account-3
+  me: {name: 用户5520, description: ''}
+  following: [pingtai, anquan]
+  followers: []
+  mentions: []

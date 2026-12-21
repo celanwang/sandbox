@@ -15,7 +15,7 @@ LIFE = next(path for path in MATERIALS if path.stem == "weibo-simple-01-life")
 
 
 def test_four_worlds_per_task_set_with_three_accounts_each():
-    for prefix in ("weibo-simple-01", "weibo-mid-01"):
+    for prefix in ("weibo-simple-01", "weibo-mid-01", "weibo-mid-02"):
         assert [path.stem for path in MATERIALS if path.stem.startswith(prefix + "-")] == [
             f"{prefix}-food", f"{prefix}-life", f"{prefix}-sport", f"{prefix}-tech"]
     blocks = [load_material(path)["block"] for path in MATERIALS]

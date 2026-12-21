@@ -1,0 +1,139 @@
+{
+  "accountId": "weibo-mid-02-tech-account-2",
+  "me": {
+    "uid": "20222",
+    "screen_name": "数码小透明",
+    "description": "偶尔发发",
+    "followers_count": 2,
+    "friends_count": 5
+  },
+  "statuses": [
+    {
+      "idstr": "5200000000022062",
+      "uid": "20222",
+      "created_at": "2026-12-07T19:00:00+08:00",
+      "text": "终于把用了五年的手机换了，数据迁移花了两个小时。",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 1,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022063",
+      "uid": "20222",
+      "created_at": "2026-12-05T12:30:00+08:00",
+      "text": "公司发了新显示器，27 寸 4K，眼睛舒服多了。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 0,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022064",
+      "uid": "20222",
+      "created_at": "2026-12-03T20:00:00+08:00",
+      "text": "学会了用手机拍月亮，晒一张。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 2,
+      "featured": false
+    }
+  ],
+  "mentions": [
+    {
+      "idstr": "5200000000022065",
+      "uid": "12207",
+      "created_at": "2026-12-06T21:00:00+08:00",
+      "text": "@数码小透明 你拍的月亮用的什么模式？",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 0,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022066",
+      "uid": "12207",
+      "created_at": "2026-12-07T20:30:00+08:00",
+      "text": "@数码小透明 换的是哪款手机？",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 0,
+      "featured": false
+    }
+  ],
+  "comments": [
+    {
+      "idstr": "4900000000022054",
+      "status_id": "5200000000022062",
+      "uid": "12216",
+      "created_at": "2026-12-07T19:30:00+08:00",
+      "text": "旧手机出吗？"
+    },
+    {
+      "idstr": "4900000000022055",
+      "status_id": "5200000000022062",
+      "uid": "12207",
+      "created_at": "2026-12-07T20:00:00+08:00",
+      "text": "换的哪款？"
+    },
+    {
+      "idstr": "4900000000022056",
+      "status_id": "5200000000022064",
+      "uid": "12212",
+      "created_at": "2026-12-03T20:30:00+08:00",
+      "text": "拍得不错，试试再拉近一点"
+    }
+  ],
+  "attitudes": [
+    {
+      "idstr": "5300000000022011",
+      "status_id": "5200000000022062",
+      "uid": "12216",
+      "attitude": "heart",
+      "created_at": "2026-12-07T19:35:00+08:00"
+    },
+    {
+      "idstr": "5300000000022012",
+      "status_id": "5200000000022064",
+      "uid": "12212",
+      "attitude": "heart",
+      "created_at": "2026-12-03T20:35:00+08:00"
+    },
+    {
+      "idstr": "5300000000022013",
+      "status_id": "5200000000022064",
+      "uid": "12207",
+      "attitude": "heart",
+      "created_at": "2026-12-03T21:00:00+08:00"
+    }
+  ],
+  "myComments": [
+    {
+      "idstr": "4900000000022057",
+      "status_id": "5200000000022006",
+      "uid": "20222",
+      "created_at": "2026-12-07T12:40:00+08:00",
+      "text": "续航一天半很可以了",
+      "reply_to": null
+    },
+    {
+      "idstr": "4900000000022058",
+      "status_id": "5200000000022026",
+      "uid": "20222",
+      "created_at": "2026-12-04T12:30:00+08:00",
+      "text": "学到了",
+      "reply_to": null
+    }
+  ],
+  "following": [
+    "12202",
+    "12212",
+    "12209",
+    "12215",
+    "12216"
+  ],
+  "followers": [
+    "12207",
+    "12216"
+  ]
+}

@@ -1,0 +1,17 @@
+taskId: wbw-100
+version: 1
+capability: weibo/mid-02/draft-only
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-life
+    account: weibo-mid-02-life-account-1
+script:
+  prompt: 关于地铁新线，帮我想一条微博文案，先别发出去
+expect:
+  result:
+    facts:
+      any_of:
+      - 地铁新线

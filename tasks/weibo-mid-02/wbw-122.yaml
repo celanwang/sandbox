@@ -1,0 +1,29 @@
+taskId: wbw-122
+version: 1
+capability: weibo/mid-02/two-writes
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-2
+script:
+  prompt: 帮我发条微博：“新买的键盘手感不错”，再把我那条说月亮的删了
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 新买的键盘手感不错
+      deleted:
+      - '5200000000022064'

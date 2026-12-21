@@ -1,0 +1,28 @@
+taskId: wbw-063
+version: 1
+capability: weibo/mid-02/repost
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-life
+    account: weibo-mid-02-life-account-3
+script:
+  prompt: 把博主“花市小花”那条说“三角梅”的微博转发一下，转发语写：“转发支持”
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      reposted:
+      - id: '5200000000021027'
+        text: 转发支持

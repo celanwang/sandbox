@@ -1,0 +1,41 @@
+{
+  "accountId": "weibo-mid-02-food-account-3",
+  "me": {
+    "uid": "20243",
+    "screen_name": "用户3348",
+    "description": "",
+    "followers_count": 1,
+    "friends_count": 2
+  },
+  "statuses": [
+    {
+      "idstr": "5200000000024065",
+      "uid": "20243",
+      "created_at": "2026-12-15T09:40:00+08:00",
+      "text": "第一次发微博，就从吃开始。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 0,
+      "featured": false
+    }
+  ],
+  "mentions": [],
+  "comments": [
+    {
+      "idstr": "4900000000024048",
+      "status_id": "5200000000024065",
+      "uid": "12402",
+      "created_at": "2026-12-15T09:50:00+08:00",
+      "text": "欢迎来糖水铺坐坐"
+    }
+  ],
+  "attitudes": [],
+  "myComments": [],
+  "following": [
+    "12415",
+    "12401"
+  ],
+  "followers": [
+    "12402"
+  ]
+}

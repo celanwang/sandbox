@@ -1,0 +1,29 @@
+taskId: wbw-exam-15
+version: 1
+capability: weibo/mid-02/reply-mine
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-food
+    account: weibo-mid-02-food-account-1
+script:
+  prompt: 我那条牛肉火锅的微博下面，“牛肉火锅控”的评论帮我回一下：“谢谢你的建议”
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      replied:
+      - id: '5200000000024048'
+        cid: '4900000000024030'
+        text: 谢谢你的建议
