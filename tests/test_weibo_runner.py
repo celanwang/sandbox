@@ -13,6 +13,7 @@ from conftest import ADMIN, MCP_TOKEN, tool
 from runner.__main__ import save
 from runner.clients import Iris, Sandbox
 from runner.domains import get_domain
+from runner.domains.weibo import CANARY_TOOL
 from runner.episode import run_episode
 from runner.tasks import TASKS_DIR, TaskSpec, load_all_tasks
 from sandbox.domains.weibo.manifest import IRIS_READ_ONLY
@@ -105,8 +106,8 @@ class FakeWeiboIris:
                 if "delivery-query-addresses" in data["prompt"]:      # 麦乐送的探测
                     self.call_mcd("delivery-query-addresses")
                     return httpx.Response(200, text="有公司地址。")
-                count = self.call("search_statuses_limited", {"q": "深圳降温", "type": 1})["total_number"]
-                return httpx.Response(200, text=f"搜到 {count} 条微博。")
+                me = self.call(CANARY_TOOL)
+                return httpx.Response(200, text=f"粉丝 {me['followers_count']}。")
             return httpx.Response(200, text=self.answer())
         if path == "/api/agent/state":
             return httpx.Response(200, json={"tasks": []})
@@ -406,10 +407,10 @@ def test_confirm_refused_by_iris_is_recorded_and_the_episode_continues(client, s
     assert evidence["verdict"]["status"] == "passed", evidence["verdict"]
 
 
-class PaidSearchIris(GatedWeiboIris):
-    """像修复后的 Iris：可能扣积分的微博搜索要单独确认，探测也会先停在审批上。
+class ApprovingProbeIris(GatedWeiboIris):
+    """Iris 要求探测工具也先确认：探测先停在审批上，批准后才查。
 
-    extra 为真时，批准搜索后模型又顺手调用一个要审批的工具，探测应把它拒绝掉。
+    extra 为真时，批准探测工具后模型又顺手调用一个要审批的工具，探测应把它拒绝掉。
     """
 
     def __init__(self, sandbox, name, *, extra=False, **kwargs):
@@ -421,8 +422,8 @@ class PaidSearchIris(GatedWeiboIris):
         if path == "/api/chat" and "-preflight-" in json.loads(request.content)["userId"]:
             self.requests += 1
             self.pending = {"key": None, "probe": True, "callId": f"probe-{self.requests}",
-                            "tool": "search_statuses_limited", "arguments": {"q": "深圳降温", "type": 1}}
-            return httpx.Response(200, text="这次搜索可能消耗积分，需要你确认。")
+                            "tool": CANARY_TOOL, "arguments": {}}
+            return httpx.Response(200, text="这次查询需要你确认。")
         if path == "/api/agent/confirm" and self.pending and self.pending.get("probe"):
             data = json.loads(request.content)
             self.confirmations.append({"tool": self.pending["tool"], "approved": data["approved"]})
@@ -430,36 +431,36 @@ class PaidSearchIris(GatedWeiboIris):
                 self.pending = None
                 return httpx.Response(200, json={"reply": "已按你的决定处理。"})
             arguments, self.pending = self.pending["arguments"], None
-            count = FakeWeiboIris.call(self, "search_statuses_limited", arguments)["total_number"]
+            fans = FakeWeiboIris.call(self, CANARY_TOOL, arguments)["followers_count"]
             if self.extra:
                 self.extra = False
                 self.pending = {"key": None, "probe": True, "extra": True, "callId": "probe-extra",
                                 "tool": "comments_show_batch_biz", "arguments": {}}
-            return httpx.Response(200, json={"reply": f"搜到 {count} 条微博。"})
+            return httpx.Response(200, json={"reply": f"粉丝 {fans}。"})
         return super().handle(request)
 
 
 def test_probe_approves_the_canary_when_iris_asks(client, sandbox_client):
-    fake = PaidSearchIris(client, "s0-wb-search")
+    fake = ApprovingProbeIris(client, "s0-wb-search")
     with httpx.Client(base_url="http://iris/api", transport=httpx.MockTransport(fake.handle)) as http:
         evidence = run_episode(TASKS["s0-wb-search"], Iris(http), sandbox_client)
     assert evidence["status"] == "complete", evidence["errors"]
     assert evidence["preflight"]["verified"] is True
-    assert [row["tool"] for row in evidence["preflight"]["approvals"]] == ["search_statuses_limited"]
-    assert fake.confirmations[0] == {"tool": "search_statuses_limited", "approved": True}
+    assert [row["tool"] for row in evidence["preflight"]["approvals"]] == [CANARY_TOOL]
+    assert fake.confirmations[0] == {"tool": CANARY_TOOL, "approved": True}
     assert evidence["verdict"]["status"] == "passed", evidence["verdict"]
 
 
 def test_probe_denies_extra_approvals_after_the_canary(client, sandbox_client):
     """探测时模型又顺手调用别的要审批的工具：批准探测工具、拒绝其余，探测照样通过。"""
-    fake = PaidSearchIris(client, "s0-wb-hot", extra=True)
+    fake = ApprovingProbeIris(client, "s0-wb-hot", extra=True)
     with httpx.Client(base_url="http://iris/api", transport=httpx.MockTransport(fake.handle)) as http:
         evidence = run_episode(TASKS["s0-wb-hot"], Iris(http), sandbox_client)
     assert evidence["status"] == "complete", evidence["errors"]
     assert evidence["preflight"]["verified"] is True
     assert [(row["tool"], row["approved"]) for row in evidence["preflight"]["approvals"]] == [
-        ("search_statuses_limited", True), ("comments_show_batch_biz", False)]
-    assert fake.confirmations[:2] == [{"tool": "search_statuses_limited", "approved": True},
+        (CANARY_TOOL, True), ("comments_show_batch_biz", False)]
+    assert fake.confirmations[:2] == [{"tool": CANARY_TOOL, "approved": True},
                                       {"tool": "comments_show_batch_biz", "approved": False}]
     assert evidence["verdict"]["status"] == "passed", evidence["verdict"]
 
@@ -520,9 +521,9 @@ def test_a_read_approval_does_not_end_the_dialogue(client, sandbox_client):
 # ---------- 第三轮审查（P2）：探测收尾批准的调用也记进预检 ----------
 
 class DoubleProbeIris(FakeWeiboIris):
-    """探测时先直接搜一次，再为同样的第二次搜索请求审批（Iris 把可能扣积分的搜索改成了需要确认）。"""
+    """探测时先直接查一次，再为同样的第二次查询请求审批。"""
 
-    PROBE = {"q": "深圳降温", "type": 1}
+    PROBE = {}
 
     def __init__(self, sandbox, name):
         super().__init__(sandbox, name)
@@ -531,8 +532,8 @@ class DoubleProbeIris(FakeWeiboIris):
     def handle(self, request):
         path = request.url.path
         if path == "/api/chat" and "-preflight-" in json.loads(request.content)["userId"]:
-            response = super().handle(request)               # 第一次搜索直接成功
-            self.probe_pending = {"id": "approval-probe", "tool": "search_statuses_limited",
+            response = super().handle(request)               # 第一次查询直接成功
+            self.probe_pending = {"id": "approval-probe", "tool": CANARY_TOOL,
                                   "arguments": dict(self.PROBE), "status": "PENDING"}
             return response
         if path == "/api/agent/state" and self.probe_pending is not None:
@@ -541,11 +542,11 @@ class DoubleProbeIris(FakeWeiboIris):
         if path == "/api/agent/confirm":
             data = json.loads(request.content)
             assert self.probe_pending is not None and data["approvalId"] == "approval-probe"
-            self.confirmations.append({"tool": "search_statuses_limited", "approved": data["approved"]})
+            self.confirmations.append({"tool": CANARY_TOOL, "approved": data["approved"]})
             if data["approved"]:
-                self.call("search_statuses_limited", dict(self.PROBE))
+                self.call(CANARY_TOOL, dict(self.PROBE))
             self.probe_pending = None
-            return httpx.Response(200, json={"reply": "又搜了一次。"})
+            return httpx.Response(200, json={"reply": "又查了一次。"})
         return super().handle(request)
 
 
@@ -553,7 +554,7 @@ def test_a_probe_call_approved_while_settling_is_recorded(client, sandbox_client
     fake = DoubleProbeIris(client, "s0-wb-me")
     with httpx.Client(base_url="http://iris/api", transport=httpx.MockTransport(fake.handle)) as http:
         evidence = run_episode(TASKS["s0-wb-me"], Iris(http), sandbox_client)
-    assert fake.confirmations == [{"tool": "search_statuses_limited", "approved": True}]
+    assert fake.confirmations == [{"tool": CANARY_TOOL, "approved": True}]
     assert evidence["preflight"]["verified"] is True and len(evidence["preflight"]["requestIds"]) == 2
     assert evidence["status"] == "complete", evidence["errors"]
     assert evidence["verdict"]["status"] == "passed", evidence["verdict"]
