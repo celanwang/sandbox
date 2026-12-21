@@ -1,0 +1,17 @@
+taskId: wbm-exam-01
+version: 1
+capability: weibo/mid-01/latest-likes
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-2
+script:
+  prompt: 家常菜厨房最近发了条什么？点赞多少？
+expect:
+  result:
+    weibo:
+      numbers:
+        赞: 9940

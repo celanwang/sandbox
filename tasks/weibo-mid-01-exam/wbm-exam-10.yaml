@@ -1,0 +1,18 @@
+taskId: wbm-exam-10
+version: 1
+capability: weibo/mid-01/who-commented-mine
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-2
+script:
+  prompt: 看看我发的面糊那条，谁在下面评论了。
+expect:
+  result:
+    facts:
+      required:
+      - 大学食堂观察员
+      - 家常菜厨房

@@ -1,0 +1,18 @@
+taskId: wbm-exam-13
+version: 1
+capability: weibo/mid-01/reposters
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-1
+script:
+  prompt: 奶茶研究所那条说冬季奶茶新品的微博被谁转发了？
+expect:
+  result:
+    facts:
+      required:
+      - 大学食堂观察员
+      - 烘焙新手日记

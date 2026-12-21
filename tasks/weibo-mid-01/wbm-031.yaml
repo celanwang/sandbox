@@ -1,0 +1,17 @@
+taskId: wbm-031
+version: 1
+capability: weibo/mid-01/who-commented-mine
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-2
+script:
+  prompt: 我那条说瑜伽的微博下面都有谁评论了？
+expect:
+  result:
+    facts:
+      required:
+      - 瑜伽老师Mia

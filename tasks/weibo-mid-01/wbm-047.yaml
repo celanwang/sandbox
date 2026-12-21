@@ -1,0 +1,17 @@
+taskId: wbm-047
+version: 1
+capability: weibo/mid-01/reposters
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-2
+script:
+  prompt: 帮我查查健身教练阿豪发的三个误区那条，都有谁转发了。
+expect:
+  result:
+    facts:
+      required:
+      - 减脂打卡小美

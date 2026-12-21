@@ -1,0 +1,22 @@
+taskId: wbm-exam-17
+version: 1
+capability: weibo/mid-01/hot-then-search
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-3
+script:
+  prompt: 热搜第1那个话题下，赞最多的微博是谁发的？
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多|最火|最高
+        answer:
+        - 吃货探店小分队
+        others:
+        - 美食快讯
+        - 牛肉火锅控

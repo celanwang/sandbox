@@ -1,0 +1,17 @@
+taskId: wbm-022
+version: 1
+capability: weibo/mid-01/who-commented-mine
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-1
+script:
+  prompt: 看看我发的绝杀那条，谁在下面评论了。
+expect:
+  result:
+    facts:
+      required:
+      - 篮球场边

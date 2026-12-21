@@ -1,0 +1,21 @@
+taskId: wbm-exam-20
+version: 1
+capability: weibo/mid-01/hot-then-search
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-1
+script:
+  prompt: 热搜第7那个话题下，赞最多的微博是谁发的？
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多|最火|最高
+        answer:
+        - 老街美食地图
+        others:
+        - 夜市游荡者

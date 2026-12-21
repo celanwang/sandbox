@@ -1,0 +1,17 @@
+taskId: wbm-exam-08
+version: 1
+capability: weibo/mid-01/who-commented-mine
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-3
+script:
+  prompt: 我那条说从吃开始的微博下面都有谁评论了？
+expect:
+  result:
+    facts:
+      required:
+      - 糖水铺老板娘

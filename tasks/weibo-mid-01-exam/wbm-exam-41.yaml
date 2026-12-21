@@ -1,0 +1,23 @@
+taskId: wbm-exam-41
+version: 1
+capability: weibo/mid-01/top-mentioner
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-1
+script:
+  prompt: 最近谁在微博上@我最多？
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多
+        answer:
+        - 牛肉火锅控
+        others:
+        - 面包师阿南
+        - 夜市游荡者
+        - 早饭不重样

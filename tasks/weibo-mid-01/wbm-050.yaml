@@ -1,0 +1,17 @@
+taskId: wbm-050
+version: 1
+capability: weibo/mid-01/reposters
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-3
+script:
+  prompt: 鹏城民生速递那条说临时取暖点的微博被谁转发了？
+expect:
+  result:
+    facts:
+      required:
+      - 社康王医生

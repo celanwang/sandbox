@@ -1,0 +1,18 @@
+taskId: wbm-exam-49
+version: 1
+capability: weibo/mid-01/long-post
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-2
+script:
+  prompt: 吃货探店小分队最新的那条长微博，最后说的两件事是什么？
+expect:
+  result:
+    facts:
+      required:
+      - 周一休息
+      - 只收现金

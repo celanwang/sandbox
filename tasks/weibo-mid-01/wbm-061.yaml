@@ -1,0 +1,23 @@
+taskId: wbm-061
+version: 1
+capability: weibo/mid-01/hot-then-search
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-1
+script:
+  prompt: 看看热搜排第5的话题，里面最火的一条是谁发的。
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多|最火|最高
+        answer:
+        - 运动医学科普
+        others:
+        - 游泳的小鱼
+        - 晨练的刘姨
+        - 晨跑的阿宁

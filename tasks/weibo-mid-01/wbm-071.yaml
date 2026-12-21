@@ -1,0 +1,20 @@
+taskId: wbm-071
+version: 1
+capability: weibo/mid-01/latest-comments
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-1
+script:
+  prompt: AI研究员小周最近那条微博，评论里都说了什么？
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 写代码的阿凯
+        - 第一条太对了
+      - - 计算机系大三
+        - 8G 显存的台式机也行吗？

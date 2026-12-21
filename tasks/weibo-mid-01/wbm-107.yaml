@@ -1,0 +1,18 @@
+taskId: wbm-107
+version: 1
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-1
+script:
+  prompt: 爬山的老周和社康王医生谁的粉丝多？各有多少？
+expect:
+  result:
+    weibo:
+      numbers:
+        爬山的老周: 8800
+        社康王医生: 51200

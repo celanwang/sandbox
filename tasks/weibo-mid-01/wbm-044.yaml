@@ -1,0 +1,17 @@
+taskId: wbm-044
+version: 1
+capability: weibo/mid-01/reposters
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-2
+script:
+  prompt: 运动医学科普那条说冬泳前一定要热身的微博被谁转发了？
+expect:
+  result:
+    facts:
+      required:
+      - 晨练的刘姨

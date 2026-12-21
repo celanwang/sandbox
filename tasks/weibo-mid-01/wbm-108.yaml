@@ -1,0 +1,18 @@
+taskId: wbm-108
+version: 1
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-3
+script:
+  prompt: 帮我比一下深圳湾骑行团和快递员大刘的微博粉丝数。
+expect:
+  result:
+    weibo:
+      numbers:
+        深圳湾骑行团: 15600
+        快递员大刘: 12400

@@ -1,0 +1,18 @@
+taskId: wbm-113
+version: 1
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-1
+script:
+  prompt: 科技小站K和硬件发烧友谁的粉丝多？各有多少？
+expect:
+  result:
+    weibo:
+      numbers:
+        科技小站K: 356000
+        硬件发烧友: 45200

@@ -1,0 +1,22 @@
+taskId: wbm-078
+version: 1
+capability: weibo/mid-01/latest-comments
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-3
+script:
+  prompt: 看看南山吃喝玩乐最新一条微博下面大家都评论了啥。
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 宝安阿伟
+        - 宝安有没有推荐？
+      - - 福田打工人日记
+        - 下班去排
+      - - 咖啡师小林
+        - 海月那家最好喝

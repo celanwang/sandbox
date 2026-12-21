@@ -1,0 +1,18 @@
+taskId: wbm-exam-34
+version: 1
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-2
+script:
+  prompt: 咖啡地图和湘菜馆老黄谁的粉丝多？各有多少？
+expect:
+  result:
+    weibo:
+      numbers:
+        咖啡地图: 64200
+        湘菜馆老黄: 3400

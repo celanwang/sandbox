@@ -1,0 +1,17 @@
+taskId: wbm-017
+version: 1
+capability: weibo/mid-01/latest-likes
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-1
+script:
+  prompt: 登山向导阿峰最近一条微博说了什么？有多少赞？
+expect:
+  result:
+    weibo:
+      numbers:
+        赞: 2380

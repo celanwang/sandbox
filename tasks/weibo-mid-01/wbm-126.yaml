@@ -1,0 +1,23 @@
+taskId: wbm-126
+version: 1
+capability: weibo/mid-01/top-mentioner
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-1
+script:
+  prompt: 看看@我的人里，谁@得最多。
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多
+        answer:
+        - 爬山的老周
+        others:
+        - 咖啡师小林
+        - 深圳湾骑行团
+        - 龙华二宝妈

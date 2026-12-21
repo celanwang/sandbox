@@ -1,0 +1,19 @@
+taskId: wbm-039
+version: 1
+capability: weibo/mid-01/reposters
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-1
+script:
+  prompt: 帮我查查深圳湾骑行团发的西湾红树林那条，都有谁转发了。
+expect:
+  result:
+    facts:
+      required:
+      - 宝安阿伟
+      - 咖啡师小林
+      - 深圳湾骑行团

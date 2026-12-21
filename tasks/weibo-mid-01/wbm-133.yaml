@@ -1,0 +1,29 @@
+taskId: wbm-133
+version: 1
+capability: weibo/mid-01/recent-most-commented
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-1
+script:
+  prompt: 我今天、昨天和前天发的微博里，哪条评论最多？
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多
+        answer:
+        - 长距离
+        others:
+        - 减量
+        - 绝杀
+        - 运动手表
+        - 冬泳
+        - 深圳湾
+        - 休息两天
+        - 七娘山

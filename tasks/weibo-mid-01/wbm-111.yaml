@@ -1,0 +1,18 @@
+taskId: wbm-111
+version: 1
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-2
+script:
+  prompt: 数码测评老许和数码小白提问箱谁的粉丝多？各有多少？
+expect:
+  result:
+    weibo:
+      numbers:
+        数码测评老许: 528000
+        数码小白提问箱: 3100

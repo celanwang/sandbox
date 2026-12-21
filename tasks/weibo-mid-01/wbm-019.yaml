@@ -1,0 +1,17 @@
+taskId: wbm-019
+version: 1
+capability: weibo/mid-01/latest-likes
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-3
+script:
+  prompt: 硬件发烧友最近一条微博说了什么？有多少赞？
+expect:
+  result:
+    weibo:
+      numbers:
+        赞: 1950

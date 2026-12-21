@@ -1,0 +1,17 @@
+taskId: wbm-014
+version: 1
+capability: weibo/mid-01/latest-likes
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-3
+script:
+  prompt: 帮我看看减脂打卡小美最新发的微博，内容和点赞数。
+expect:
+  result:
+    weibo:
+      numbers:
+        赞: 545

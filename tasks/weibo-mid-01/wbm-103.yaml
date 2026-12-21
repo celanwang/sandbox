@@ -1,0 +1,18 @@
+taskId: wbm-103
+version: 1
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-2
+script:
+  prompt: 硬件发烧友和游戏机老玩家谁的粉丝多？各有多少？
+expect:
+  result:
+    weibo:
+      numbers:
+        硬件发烧友: 45200
+        游戏机老玩家: 18700

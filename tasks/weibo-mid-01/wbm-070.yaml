@@ -1,0 +1,22 @@
+taskId: wbm-070
+version: 1
+capability: weibo/mid-01/latest-comments
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-2
+script:
+  prompt: 看看科技快讯速递最新一条微博下面大家都评论了啥。
+expect:
+  result:
+    weibo:
+      pairs:
+      - - AI研究员小周
+        - 我晚上出个实测
+      - - 科技快讯速递
+        - 官方报告第三页有表格
+      - - 写代码的阿凯
+        - 工具调用这块有对比数据吗？

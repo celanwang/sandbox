@@ -1,0 +1,22 @@
+taskId: wbm-076
+version: 1
+capability: weibo/mid-01/latest-comments
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-1
+script:
+  prompt: 看看鹏城民生速递最新一条微博下面大家都评论了啥。
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 社康王医生
+        - 取暖时注意用电安全
+      - - 鹏城民生速递
+        - 各社区不同，可以在街道公众号查
+      - - 早茶陈伯
+        - 社区电话是多少？

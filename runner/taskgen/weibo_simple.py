@@ -370,6 +370,8 @@ def collect() -> dict[str, list[Draft]]:
     """题型 → 候选（含全部世界）。和账户无关的题，同一个内容在三个账户上各有一个候选。"""
     pool: dict[str, list[Draft]] = {name: [] for name in PLAN}
     for path in list_materials():
+        if not path.stem.startswith(f"{SET_ID}-"):         # 只用简单题自己的世界
+            continue
         material = load_material(path)
         views = [read_view(material, spec) for spec in material["accounts"]]
         for view in views:

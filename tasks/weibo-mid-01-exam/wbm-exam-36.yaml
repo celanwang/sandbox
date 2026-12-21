@@ -1,0 +1,18 @@
+taskId: wbm-exam-36
+version: 1
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-1
+script:
+  prompt: 帮我比一下奶茶研究所和吃货探店小分队的微博粉丝数。
+expect:
+  result:
+    weibo:
+      numbers:
+        奶茶研究所: 141000
+        吃货探店小分队: 312000

@@ -1,0 +1,18 @@
+taskId: wbm-exam-33
+version: 1
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-1
+script:
+  prompt: 大学食堂观察员跟早饭不重样，谁粉丝更多？分别多少？
+expect:
+  result:
+    weibo:
+      numbers:
+        大学食堂观察员: 1900
+        早饭不重样: 11600

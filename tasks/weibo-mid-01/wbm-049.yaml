@@ -1,0 +1,18 @@
+taskId: wbm-049
+version: 1
+capability: weibo/mid-01/reposters
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-1
+script:
+  prompt: 帮我查查数码测评老许发的上手一周那条，都有谁转发了。
+expect:
+  result:
+    facts:
+      required:
+      - 手机摄影课
+      - 二手数码贩子

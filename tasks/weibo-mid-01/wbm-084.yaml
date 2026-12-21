@@ -1,0 +1,20 @@
+taskId: wbm-084
+version: 1
+capability: weibo/mid-01/followed-who-posted
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-2
+script:
+  prompt: 我关注的人里，谁发过关于“冬泳”的微博？
+expect:
+  result:
+    facts:
+      required:
+      - 运动医学科普
+      absent:
+      - 晨练的刘姨
+      - 游泳的小鱼

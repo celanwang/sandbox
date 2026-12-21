@@ -1,0 +1,17 @@
+taskId: wbm-034
+version: 1
+capability: weibo/mid-01/who-commented-mine
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-1
+script:
+  prompt: 看看我发的燕麦拿铁那条，谁在下面评论了。
+expect:
+  result:
+    facts:
+      required:
+      - 咖啡师小林

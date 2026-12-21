@@ -1,0 +1,23 @@
+taskId: wbm-060
+version: 1
+capability: weibo/mid-01/hot-then-search
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-3
+script:
+  prompt: 微博热搜第1是什么？搜一下，点赞最多的那条是谁发的？
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多|最火|最高
+        answer:
+        - 鹏马资讯站
+        others:
+        - 体育速递站
+        - 跑步的大杰
+        - 体育生小吴

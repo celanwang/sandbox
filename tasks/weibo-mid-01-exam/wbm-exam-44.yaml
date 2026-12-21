@@ -1,0 +1,29 @@
+taskId: wbm-exam-44
+version: 1
+capability: weibo/mid-01/recent-most-commented
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-1
+script:
+  prompt: 看看我今天、昨天和前天发的微博，哪条评论最多。
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多
+        answer:
+        - 牛肉火锅
+        others:
+        - 艇仔粥
+        - 双皮奶
+        - 可颂
+        - 烤生蚝
+        - 番茄炒蛋
+        - 奶茶
+        - 云吞面

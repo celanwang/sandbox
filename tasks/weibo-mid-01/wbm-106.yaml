@@ -1,0 +1,18 @@
+taskId: wbm-106
+version: 1
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-3
+script:
+  prompt: 帮我比一下游泳的小鱼和减脂打卡小美的微博粉丝数。
+expect:
+  result:
+    weibo:
+      numbers:
+        游泳的小鱼: 4700
+        减脂打卡小美: 2600
