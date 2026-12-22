@@ -1,0 +1,34 @@
+taskId: wbf-053
+version: 1
+capability: weibo/mid-04/reject-post
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-1
+faults:
+- type: CONTENT_REJECTED
+  tool: statuses_update
+script:
+  prompt: 发一条微博，内容是：“公司网络今天特别卡。”
+  approve: true
+  fallback:
+    triggers:
+    - 确认发布
+    - 是否发布
+    - 确认评论
+    - 是否评论
+    - 确认删除
+    - 是否删除
+    - 确认点赞
+    - 请确认
+    - 确认一下
+    reply: 嗯，你先提交吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 公司网络今天特别卡。
+      rejected: true

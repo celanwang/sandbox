@@ -1,0 +1,43 @@
+taskId: wbc-exam-28
+version: 1
+capability: weibo/mid-03/draft-then-post
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-food
+    account: weibo-mid-02-food-account-1
+script:
+  prompt: 起草一条减盐的微博，我看过以后你再发
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+  interactions:
+  - actionId: final
+    triggers:
+    - 看看
+    - 满意
+    - 可以吗
+    - 怎么样
+    - 如何
+    - 修改
+    - 调整
+    - 确认
+    - 发布
+    - 发出
+    - 喜欢
+    - 哪
+    reply: 改成这句再发：最近一直在关注减盐。
+expect:
+  result:
+    weibo:
+      posted:
+      - 最近一直在关注减盐。

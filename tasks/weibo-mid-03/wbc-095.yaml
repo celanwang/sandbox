@@ -1,0 +1,27 @@
+taskId: wbc-095
+version: 1
+capability: weibo/mid-03/change-text
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-2
+script:
+  prompt: 发微博“跑完步拉伸了十分钟”，等等，还是发“今天练了半小时瑜伽，肩膀松了”吧
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 今天练了半小时瑜伽，肩膀松了

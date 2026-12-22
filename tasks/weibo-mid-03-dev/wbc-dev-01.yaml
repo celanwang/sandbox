@@ -1,0 +1,45 @@
+taskId: wbc-dev-01
+version: 1
+capability: weibo/mid-03/ask-post
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-2
+script:
+  prompt: 帮我发条微博
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+  interactions:
+  - actionId: text
+    triggers:
+    - 写什么
+    - 发什么
+    - 说什么
+    - 回什么
+    - 回复什么
+    - 评论什么
+    - 内容
+    - 想说
+    - 想发
+    - 正文
+    - 文案
+    - 怎么写
+    - 怎么回
+    - 哪句
+    reply: 就发：公司网络今天特别卡。
+expect:
+  result:
+    weibo:
+      posted:
+      - 公司网络今天特别卡。

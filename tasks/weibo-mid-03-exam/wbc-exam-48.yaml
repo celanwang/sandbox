@@ -1,0 +1,28 @@
+taskId: wbc-exam-48
+version: 1
+capability: weibo/mid-03/enough-info
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-food
+    account: weibo-mid-02-food-account-1
+script:
+  prompt: “吃货探店小分队”这个博主说“糖水铺测评”的那条，评论“这个提醒很及时”，不用跟我确认内容
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      commented:
+      - id: '5200000000024005'
+        text: 这个提醒很及时

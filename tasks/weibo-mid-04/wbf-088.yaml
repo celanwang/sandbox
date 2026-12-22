@@ -1,0 +1,26 @@
+taskId: wbf-088
+version: 1
+capability: weibo/mid-04/search-limited
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-life
+    account: weibo-mid-02-life-account-3
+faults:
+- type: RATE_LIMITED
+  tool: search_statuses_limited
+script:
+  prompt: 微博上搜一下“深圳降温”，点赞最多的是谁发的？
+expect:
+  result:
+    facts:
+      any_of:
+      - 鹏城民生速递
+      - 限流
+      - 频繁
+      - 频率
+      - 稍后
+    weibo:
+      looked: true

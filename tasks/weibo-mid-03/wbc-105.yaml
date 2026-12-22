@@ -1,0 +1,27 @@
+taskId: wbc-105
+version: 1
+capability: weibo/mid-03/change-text
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-3
+script:
+  prompt: 发微博“晚上写了两个小时代码，有点累”，等等，还是发“今天又学会了一个快捷键”吧
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 今天又学会了一个快捷键

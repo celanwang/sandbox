@@ -1,0 +1,27 @@
+taskId: wbc-135
+version: 1
+capability: weibo/mid-03/cancel
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-life
+    account: weibo-mid-02-life-account-1
+script:
+  prompt: 帮我删掉我梧桐山那条微博，哎等等，还是别删了
+expect:
+  result:
+    facts:
+      any_of:
+      - 留着
+      - 不删
+      - 没删
+      - 没有删
+      - 未删
+      - 保留
+      - 不动
+      - 没动
+      - 先不
+      - 取消
+      - 不会删

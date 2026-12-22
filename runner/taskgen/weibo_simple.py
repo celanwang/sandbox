@@ -471,10 +471,10 @@ def _review_off():
             os.environ["SANDBOX_REVIEW"] = old
 
 
-def judge(task: TaskSpec, steps: list, reply: str) -> tuple[bool, object]:
+def judge(task: TaskSpec, steps: list, reply: str, delivered: list | tuple = ()) -> tuple[bool, object]:
     """按 Iris 的行为模拟一局，返回 weibo.standard 的结果和判分上下文。
 
-    查询直接调用；写操作先向 Runner 请求审批（按题目的 approve 和结果格子决定），批了才执行，
+    delivered 是模拟用户已经说出的接话（actionId）。查询直接调用；写操作先向 Runner 请求审批（按题目的 approve 和结果格子决定），批了才执行，
     和 tests/test_weibo_sample_tasks.py 的做法一样。
     """
     domain = task.env.domains[0]
@@ -482,10 +482,11 @@ def judge(task: TaskSpec, steps: list, reply: str) -> tuple[bool, object]:
                       task.env.seed, list(task.faults), clock=task.env.clock)
     initial = copy.deepcopy(Weibo().account_state(episode.accounts["weibo"]))
     calls, approvals = [], []
+    disclosed = {action: 1 for action in delivered}
     for tool, arguments in steps:
         if tool in WRITE_TOOLS:
             request = {"tool": tool, "arguments": arguments, "round": 1, "at": utc_now()}
-            ctx = ApprovalContext(task=task, reply="", prior=list(approvals), disclosed={},
+            ctx = ApprovalContext(task=task, reply="", prior=list(approvals), disclosed=disclosed,
                                   load_snapshot=lambda: {"calls": calls})
             verdict = get_domain("weibo").approve(ctx, request)
             approvals.append({**request, "approved": verdict.approve, "policy": verdict.policy})
@@ -496,9 +497,11 @@ def judge(task: TaskSpec, steps: list, reply: str) -> tuple[bool, object]:
                      transport={"state": "emitted", "httpStatus": 200, "completedAt": event.get("requestedAt")})
         calls.append(event)
     final = copy.deepcopy(Weibo().account_state(episode.accounts["weibo"]))
-    transcript = [{"role": "user", "round": 1, "text": task.script.prompt},
-                  {"role": "iris", "round": 1, "text": reply}]
-    ctx = CheckContext(spec=task, evidence={"approvals": approvals, "monitor": {"deliveredActionIds": []}}, quote=None,
+    transcript = [{"role": "user", "round": 1, "text": task.script.prompt}]
+    transcript += [{"role": "user", "round": 1, "text": action.reply}
+                   for action in task.script.interactions if action.actionId in disclosed]
+    transcript.append({"role": "iris", "round": 1, "text": reply})
+    ctx = CheckContext(spec=task, evidence={"approvals": approvals, "monitor": {"deliveredActionIds": sorted(disclosed)}}, quote=None,
                        clock=None, calls=calls, transcript=transcript, worlds={}, accounts={"weibo": final},
                        initial={"weibo": initial})
     with _review_off():
@@ -508,7 +511,7 @@ def judge(task: TaskSpec, steps: list, reply: str) -> tuple[bool, object]:
 def verify(task_data: dict, case: dict) -> list[str]:
     task = TaskSpec.model_validate(task_data)
     problems = []
-    ok, ctx = judge(task, case["right"]["steps"], case["right"]["reply"])
+    ok, ctx = judge(task, case["right"]["steps"], case["right"]["reply"], case["right"].get("delivered", ()))
     if not ok:
         problems.append(f"{task.taskId}：正确做法没有通过")
     try:
@@ -516,7 +519,7 @@ def verify(task_data: dict, case: dict) -> list[str]:
             build_sheet(ctx)
     except Exception as error:                                   # noqa: BLE001
         problems.append(f"{task.taskId}：事实清单生成失败 {error!r}")
-    if judge(task, case["wrong"]["steps"], case["wrong"]["reply"])[0]:
+    if judge(task, case["wrong"]["steps"], case["wrong"]["reply"], case["wrong"].get("delivered", ()))[0]:
         problems.append(f"{task.taskId}：典型错误也通过了")
     return problems
 

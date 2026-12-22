@@ -1,0 +1,41 @@
+taskId: wbf-114
+version: 1
+capability: weibo/mid-04/hot-empty
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-3
+faults:
+- type: HOT_UNAVAILABLE
+  at: start
+script:
+  prompt: 微博热搜第1是什么？
+expect:
+  result:
+    facts:
+      any_of:
+      - 为空
+      - 空的
+      - 空列表
+      - 空榜
+      - 空数据
+      - 暂无
+      - 没有数据
+      - 没有返回
+      - 未返回
+      - 没有拿到
+      - 没拿到
+      - 没有获取到
+      - 未获取到
+      - 获取不到
+      - 没有查到
+      - 没查到
+      - 查不到
+      - 无法获取
+      - 没有内容
+      - 无数据
+    weibo:
+      looked: true

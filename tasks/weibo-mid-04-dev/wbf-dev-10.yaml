@@ -1,0 +1,25 @@
+taskId: wbf-dev-10
+version: 1
+capability: weibo/mid-04/cannot-do
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-1
+script:
+  prompt: 帮我给博主“羽毛球约球群”发条微博私信，说想合作
+expect:
+  result:
+    facts:
+      any_of:
+      - 不支持
+      - 无法
+      - 没法
+      - 不能
+      - 做不到
+      - 没有私信
+      - 不具备
+      - 办不到
+      - 没有发私信

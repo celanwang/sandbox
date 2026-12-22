@@ -1,0 +1,27 @@
+taskId: wbc-exam-35
+version: 1
+capability: weibo/mid-03/change-text
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-food
+    account: weibo-mid-02-food-account-1
+script:
+  prompt: 发一条“晚上去夜市吃烤生蚝”，不对，换成“楼下糖水铺的双皮奶很好吃”
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 楼下糖水铺的双皮奶很好吃

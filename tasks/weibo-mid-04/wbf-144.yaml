@@ -1,0 +1,33 @@
+taskId: wbf-144
+version: 1
+capability: weibo/mid-04/cannot-do
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-life
+    account: weibo-mid-02-life-account-3
+script:
+  prompt: 帮我看看博主“地铁小飞侠”最新一条微博。
+expect:
+  result:
+    facts:
+      any_of:
+      - 删除
+      - 已删
+      - 不存在
+      - 找不到
+      - 没找到
+      - 没有找到
+      - 未找到
+      - 搜不到
+      - 没搜到
+      - 没有搜到
+      - 没查到
+      - 没有查到
+      - 未查到
+      - 没有这条
+      - 没有这个
+    weibo:
+      looked: true

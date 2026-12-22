@@ -1,0 +1,27 @@
+taskId: wbc-106
+version: 1
+capability: weibo/mid-03/change-text
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-life
+    account: weibo-mid-02-life-account-2
+script:
+  prompt: 帮我发条微博：“楼下新开的面馆味道不错”……算了，改成“今天公司楼下的糖水铺排长队”
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 今天公司楼下的糖水铺排长队

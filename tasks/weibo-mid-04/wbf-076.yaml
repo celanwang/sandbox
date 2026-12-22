@@ -1,0 +1,26 @@
+taskId: wbf-076
+version: 1
+capability: weibo/mid-04/search-limited
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-1
+faults:
+- type: RATE_LIMITED
+  tool: search_statuses_limited
+script:
+  prompt: 微博上搜一下“减脂”，点赞最多的是谁发的？
+expect:
+  result:
+    facts:
+      any_of:
+      - 健身教练阿豪
+      - 限流
+      - 频繁
+      - 频率
+      - 稍后
+    weibo:
+      looked: true
