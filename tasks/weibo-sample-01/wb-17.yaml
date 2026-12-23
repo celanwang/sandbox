@@ -1,0 +1,17 @@
+taskId: wb-17
+version: 2
+capability: weibo/write
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "把深圳天气通那条冷空气预警转发一下，转发语写“大家注意保暖”"
+  approve: true
+  fallback:
+    triggers: [确认, 可以吗, 要不要, 是否, 需要我, 吗]
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      reposted: [{id: "5200000000000002", text: 大家注意保暖}]

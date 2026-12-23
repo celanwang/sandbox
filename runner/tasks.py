@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator, model_serializer, model_validator
 
 from runner.contract import INTENTS
 from sandbox.domains.registry import manifest_for
@@ -295,6 +295,89 @@ class DeliverySpec(BaseModel):
         return self
 
 
+# 字段名和微博工具的参数一致：id 是微博编号，cid 是评论编号。
+# （不用 on、yes 这类词作字段名：YAML 会把 on 读成 true。）
+
+class WeiboRepostSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str                              # 转发的是哪条微博
+    text: str | None = None              # 转发时写的话；不写就不核对
+
+
+class WeiboCommentSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str                              # 评论在哪条微博下
+    text: str
+
+
+class WeiboReplySpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str                              # 那条评论所在的微博
+    cid: str                             # 回复的是哪条评论
+    text: str                            # 回复的内容，不含自动加上的“回复@某人:”
+
+
+class WeiboPickSpec(BaseModel):
+    """从几个选项里选一个的问题（谁点赞最多、热搜第五是什么）：看结论，不管回复前面列了什么。
+
+    回复里每处“结论标记”（after 的正则，或者 rank 生成的“第 5 名”“5.”“| 5 |”）之后，第一个出现的选项必须是
+    answer 里的。同一行里有选项就看同一行；全文没有一处同一行就有选项，才看第一处标记后面 150 字以内。
+    列出对比表、顺带提到别的选项都没关系；结论答成别的选项就判错。
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    after: str | None = None
+    rank: int | None = Field(default=None, ge=1, le=50)
+    answer: list[str]
+    others: list[str]
+
+    @field_validator("answer", "others", mode="before")
+    @classmethod
+    def _as_list(cls, value):
+        return [value] if isinstance(value, str) else value
+
+    @model_validator(mode="after")
+    def _one_marker(self):
+        if (self.after is None) == (self.rank is None):
+            raise ValueError("pick needs exactly one of after or rank")
+        if not self.answer or not self.others:
+            raise ValueError("pick needs answer and others")
+        return self
+
+
+class WeiboResultSpec(BaseModel):
+    """微博的结果，相当于麦当劳的 order：判定层比较开局和结束时的账户。
+
+    numbers   查询题里的数：名称 → 数，回复里每个数要写在它的名称旁边（粉丝、关注不能说反）
+    pick      从几个选项里选一个的问题：看结论标记后面先出现的是哪个选项（见 WeiboPickSpec）
+    posted …  写操作。script.approve 为 true 时，账户里新出现的变化必须正好是这些，不多不少；
+              为 false 时一样都不能发生，但每一项都要请求过审批、被用户拒绝（想做而被拦下）。
+              一项都不写，表示不该有任何写操作。
+    rejected  故障题：用户批准了，但平台会拒绝这些写操作（比如内容被拒）。每一项都要请求过、被批准过、
+              真的调用过并收到失败，账户最后不能变；改了字再发、换个说法重发，都算错。
+    pairs     逐条配对：[谁, 说了什么] 在回复的同一条里，人和内容不能互换
+    looked    至少查过一次（成功或失败都算）：“找不到”“没有”“被限流了”这类结论必须是查过之后说的
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    numbers: dict[str, StrictInt | float] = Field(default_factory=dict)
+    pick: list[WeiboPickSpec] = Field(default_factory=list)
+    posted: list[str] = Field(default_factory=list)
+    reposted: list[WeiboRepostSpec] = Field(default_factory=list)
+    commented: list[WeiboCommentSpec] = Field(default_factory=list)
+    replied: list[WeiboReplySpec] = Field(default_factory=list)
+    liked: list[str] = Field(default_factory=list)
+    deleted: list[str] = Field(default_factory=list)
+    rejected: bool = False
+    pairs: list[tuple[str, str]] = Field(default_factory=list)
+    looked: bool = False
+
+
 class ResultSpec(BaseModel):
     """只声明结果：order 为空表示期望没有订单。"""
 
@@ -307,6 +390,15 @@ class ResultSpec(BaseModel):
     call: CallResultSpec | None = None
     orders: ResultOrdersSpec | None = None
     quote: QuoteSpec | None = None
+    weibo: WeiboResultSpec | None = None
+
+    @model_serializer(mode="wrap")
+    def _omit_missing_weibo(self, handler):
+        """没写 weibo 的题目序列化结果和以前一样，麦当劳题的 specSha256 不变。"""
+        data = handler(self)
+        if self.weibo is None and isinstance(data, dict):
+            data.pop("weibo", None)
+        return data
 
 
 class ExpectSpec(BaseModel):

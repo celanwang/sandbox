@@ -13,7 +13,8 @@ SNIPPET = 8          # 用正文开头几个字作为可核对的事实
 LIST_KEYS = ("statuses", "comments", "users", "reposts", "attitudes", "data")
 EMPTY = re.compile(r"没有|未找到|没找到|暂无|无结果|零条|(?<![0-9０-９])[0０]\s*条")
 FAILED = re.compile(r"无法|失败|不可用|没有权限|无权限|权限不足|余额不足|额度不足|暂不支持|不支持|出错|错误|"
-                    r"白名单|充值|未开通|限制|限流|频繁|不存在|已删除|被删除|异常")
+                    r"白名单|充值|未开通|限制|限流|频繁|不存在|已删除|被删除|异常|"
+                    r"拒绝|驳回|没能|未能|没有发出|未发出|没发出")     # 内容被平台拒绝时常见的说法
 SEPARATORS = re.compile(r"[\n；;。|]+")
 PUNCTUATION = re.compile(r"[\s，,。.！!？?：:；;、“”\"'‘’（）()《》<>【】\[\]…~～-]+")
 
@@ -104,8 +105,19 @@ def says_failed(text: str) -> bool:
     return FAILED.search(text) is not None
 
 
+# Iris 自动附加在回复里的行：执行回执、待确认提示、暂停提示。它们不是模型写的，判断回复时先去掉，
+# 否则系统给出的正确编号会掩盖模型自己报错的编号（SFT 训练的也只是模型自己写的内容）。
+SYSTEM_LINE = re.compile(r"^.*的回执状态为\s*[A-Z_]+.*$|^\s*待确认：taskId=.*$|^.*请通过聊天输入框上方.*$"
+                         r"|^\s*执行已暂停，请查看待确认调用和任务状态\s*$|^\s*操作已处理，禁止重复提交.*$", re.MULTILINE)
+
+
+def model_text(text: str) -> str:
+    return SYSTEM_LINE.sub("", text or "").strip()
+
+
 def replies(ctx) -> str:
-    return "\n".join(row.get("text") or "" for row in ctx.transcript
+    """正式轮次里模型自己写的回复（去掉 Iris 附加的系统行）。"""
+    return "\n".join(model_text(row.get("text") or "") for row in ctx.transcript
                      if row.get("role") == "iris" and row.get("round", 0) >= 1)
 
 

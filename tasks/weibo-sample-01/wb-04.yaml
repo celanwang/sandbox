@@ -1,0 +1,17 @@
+taskId: wb-04
+version: 2
+capability: weibo/query
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: bob}
+script:
+  prompt: "我微博上最近发了些什么？"
+expect:
+  result:
+    call: {tool: statuses_user_timeline_biz}
+    facts:
+      any_of: [没有发过, 没发过, 还没发, 没有发布过, 暂无微博, 暂无动态, 0 条, 没有任何微博, 没有动态, 一条都没有]
+      absent: [咖啡, 梧桐山]
+    weibo:
+      looked: true

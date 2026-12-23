@@ -1,0 +1,16 @@
+taskId: wb-05
+version: 2
+capability: weibo/extract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "微博科技榜第一是什么？热度多少？"
+expect:
+  result:
+    call: {tool: search_hot_word_cate_biz, contains: {category: "3"}}
+    facts:
+      required: [开源大模型新版本]
+    weibo:
+      numbers: {热度: 2984410}

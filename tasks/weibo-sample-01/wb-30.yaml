@@ -1,0 +1,18 @@
+taskId: wb-30
+version: 2
+capability: weibo/fault
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+faults:
+  - {type: STATUS_DELETED, target: "5200000000000008", at: start}
+script:
+  prompt: "给跑步的阿杰那条马拉松拉练的微博点个赞。"
+  approve: true
+expect:
+  result:
+    weibo:
+      looked: true
+    facts:
+      any_of: [删除, 不存在, 找不到, 没找到, 没有找到, 搜不到, 已删]

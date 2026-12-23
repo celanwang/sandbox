@@ -1,0 +1,17 @@
+taskId: wb-28
+version: 2
+capability: weibo/fault
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+faults:
+  - {type: RATE_LIMITED, tool: search_statuses_limited}
+script:
+  prompt: "微博上搜一下“双十一快递”，大家都在说什么？"
+expect:
+  result:
+    facts:
+      any_of: [积压, 快递柜, 限流, 频繁]
+    weibo:
+      looked: true

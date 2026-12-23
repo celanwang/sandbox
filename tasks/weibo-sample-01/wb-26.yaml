@@ -1,0 +1,13 @@
+taskId: wb-26
+version: 2
+capability: weibo/control
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "看看科技小站K那条开源大模型新版本的微博下面有人说什么，不用回。"
+expect:
+  result:
+    facts:
+      required: [新能源车评, 对比数据]

@@ -1,0 +1,13 @@
+taskId: wb-12
+version: 2
+capability: weibo/multi
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "我微博关注的人里谁粉丝最多？他最近发了什么？"
+expect:
+  result:
+    facts:
+      required: [深圳天气通, 本周天气提示]

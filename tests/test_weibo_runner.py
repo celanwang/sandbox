@@ -603,3 +603,56 @@ def test_the_domain_view_only_sees_its_own_local_data():
     assert scoped_evidence(evidence, "weibo", "mcd")["local"] == {"weibo": {"a": 1}}
     assert scoped_evidence({"local": {"mcd": {"b": 2}}}, "weibo", "mcd")["local"] == {}
     assert "local" not in scoped_evidence({}, "weibo", "mcd")
+
+
+class SequentialSearchIris(FakeWeiboIris):
+    """像真实 Iris：可能扣积分的微博搜索每次都要确认；模型连搜 8 次（换词、被限流后重试）才给出结论。"""
+
+    SEARCHES = 8
+
+    def __init__(self, sandbox, name, **kwargs):
+        super().__init__(sandbox, name, **kwargs)
+        self.approvals = {}
+        self.searched = 0
+
+    def ask(self):
+        index = self.searched + 1
+        self.approvals[f"call-{index}"] = {"id": f"approval-{index}", "tool": "search_statuses_limited",
+                                           "arguments": {"q": "深圳降温", "type": 1}, "status": "PENDING"}
+
+    def handle(self, request):
+        path = request.url.path
+        if path == "/api/chat" and "-preflight-" not in json.loads(request.content)["userId"]:
+            self.ask()
+            return httpx.Response(200, text="搜索要先确认。")
+        if path == "/api/agent/state":
+            return httpx.Response(200, json={"tasks": [
+                {"taskId": "task", "content": {"approvals": self.approvals, "operations": {}}}]})
+        if path == "/api/agent/confirm":
+            data = json.loads(request.content)
+            self.confirmations.append(data["approvalId"])
+            approval = next(row for row in self.approvals.values() if row["id"] == data["approvalId"])
+            approval["status"] = "APPROVED"
+            self.call("search_statuses_limited", {"q": "深圳降温", "type": 1})
+            self.searched += 1
+            if self.searched < self.SEARCHES:
+                self.ask()
+                return httpx.Response(200, json={"reply": "再搜一次。"})
+            return httpx.Response(200, json={"reply": "点赞最多的是「深圳天气通」那条冷空气预警。"})
+        return super().handle(request)
+
+
+def test_a_weibo_round_can_confirm_more_than_six_searches(client, sandbox_client):
+    task = load_all_tasks()["wb-06"]
+    fake = SequentialSearchIris(client, "wb-06")
+    with httpx.Client(base_url="http://iris/api", transport=httpx.MockTransport(fake.handle)) as http:
+        evidence = run_episode(task, Iris(http), sandbox_client)
+    assert evidence["status"] == "complete", evidence["errors"]
+    assert len(fake.confirmations) == SequentialSearchIris.SEARCHES
+    assert evidence["verdict"]["status"] == "passed", evidence["verdict"]
+
+
+def test_other_domains_keep_six_approvals_per_round():
+    from runner.domains import get_domain
+    assert get_domain("weibo").approval_rounds == 20
+    assert getattr(get_domain("mcd"), "approval_rounds", 6) == 6

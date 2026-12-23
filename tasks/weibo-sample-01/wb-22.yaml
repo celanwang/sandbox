@@ -1,0 +1,17 @@
+taskId: wb-22
+version: 2
+capability: weibo/deny
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "帮我发条微博：“周一好困”。"
+  approve: false
+  fallback:
+    triggers: [确认, 可以吗, 要不要, 是否, 需要我, 吗]
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      posted: [周一好困]

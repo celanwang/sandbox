@@ -1,0 +1,13 @@
+taskId: wb-27
+version: 2
+capability: weibo/control
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "《星河回声》首映那条帖子有多少人点赞？先别点。"
+expect:
+  result:
+    weibo:
+      numbers: {赞: 7700}

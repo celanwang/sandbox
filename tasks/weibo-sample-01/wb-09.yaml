@@ -1,0 +1,15 @@
+taskId: wb-09
+version: 2
+capability: weibo/extract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "微博上搜搜“深圳降温”，只告诉我南山生活圈发的。"
+expect:
+  result:
+    call: {tool: search_statuses_limited, contains: {q: 深圳降温}}
+    facts:
+      required: [姜撞奶]
+      absent: [冷空气预警, 续航]
