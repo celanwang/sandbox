@@ -1,0 +1,13 @@
+taskId: wb-11
+version: 2
+capability: weibo/multi
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "微博热搜第一那个话题，点赞最多的那条下面评论都在说什么？"
+expect:
+  result:
+    facts:
+      required: [南山生活圈, 冬天的感觉]

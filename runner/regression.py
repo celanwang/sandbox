@@ -24,6 +24,7 @@ import psycopg
 from monitor.qwen import api_key
 from runner.__main__ import run_case, save, source_revision
 from runner.domains import iris_connection
+from runner.domains.ride import use_iris_checkout
 from runner.report import save_report, summarize
 from assertions.load import load_checks
 from runner.tasks import TASKS_DIR, TaskSpec, load_tasks
@@ -246,6 +247,7 @@ def collect_cases(cases, *, jobs, collect, sandbox, sandbox_log, publish, proces
 def run_suite(args, batch: Path, key: str) -> int:
     started = monotonic()
     iris_root = args.iris_repo.resolve()
+    use_iris_checkout(iris_root)                  # 打车复制技能时用同一个 Iris checkout
     source = source_revision()
     admin_token = token_hex(24)
     env = dict(os.environ, SANDBOX_ADMIN_TOKEN=admin_token)

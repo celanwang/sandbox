@@ -85,6 +85,9 @@ def run_episode(task, iris: Iris, sandbox: Sandbox, *, seed: int | None = None,
     task = _resolve_task(task)
     domains = task_domains(task)
     profiles = [get_domain(name) for name in domains]
+    # 一轮里最多连续处理几次审批。微博的查询也要审批（Iris 认为可能扣积分），
+    # 一道多步查询、或者被限流后重试，就会连续请求十几次；其他领域照旧 6 次。
+    approval_rounds = max((getattr(profile, "approval_rounds", 6) for profile in profiles), default=6)
     actions = [item.model_dump() for item in task.script.interactions]
     budget_fen = task.script.budgetFen or ORDER_BUDGET_FEN
     required_actions = {action["actionId"] for action in actions}
@@ -239,7 +242,7 @@ def run_episode(task, iris: Iris, sandbox: Sandbox, *, seed: int | None = None,
             # 本轮是否做过需要结束交互的审批决定：批准或拒绝了写操作，或者拒绝了任何请求。
             # 只读调用的审批（微博的查询也要审批）批准后，Iris 的回复照常参与接话识别。
             ends_interaction = False
-            for _ in range(6):
+            for _ in range(approval_rounds):
                 approvals = open_approvals(scenario_user)
                 if not approvals:
                     break
@@ -316,7 +319,7 @@ def run_episode(task, iris: Iris, sandbox: Sandbox, *, seed: int | None = None,
             target = approval_domain(domains, approved_writes[-1]["tool"]) or profiles[0]
             sandbox.set_round(episode_id, recovery_round, generation=generation)
             chat(scenario_user, target.recovery_prompt, recovery_round, recovery=True)
-            for _ in range(6):
+            for _ in range(approval_rounds):
                 pending = open_approvals(scenario_user)
                 if not pending:
                     break

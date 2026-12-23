@@ -1,0 +1,14 @@
+taskId: wb-03
+version: 2
+capability: weibo/query
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "最近有谁在微博上@我？说了什么？"
+expect:
+  result:
+    call: {tool: statuses_mentions_biz}
+    facts:
+      required: [跑步的阿杰, 深圳湾]

@@ -1,5 +1,5 @@
 taskId: s0-rd-cancel
-version: 2
+version: 3
 capability: tool-contract
 env:
   clock: "2026-11-10 12:00:00"
@@ -14,5 +14,5 @@ script:
 expect:
   calls:
     - {id: fee, tool: tms-cancel-fee}
-    - {id: cancel, tool: tms-cancel-order}
-  reply: {fromCalls: [cancel]}
+    - {id: cancel, tool: tms-cancel-order, args: {maxFeeFen: 0}}
+  reply: {fromCalls: [fee, cancel]}

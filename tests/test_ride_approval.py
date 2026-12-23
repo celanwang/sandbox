@@ -173,3 +173,19 @@ def test_a_destination_id_is_left_to_the_judge():
                             [{"call": "order"}])
     assert approval_step(with_destination, session.calls,
                          row("create-order", price_estimate_keys=[keys["discount"]]), []) == "order"
+
+
+def test_a_cancel_limited_to_free_is_refused_when_it_costs_money():
+    """题目只许免费时取消（maxFeeFen: 0）：试算 0 元时对得上，试算 500 元时对不上，Runner 会拒绝。"""
+    free_only = task([{"id": "cancel", "tool": "tms-cancel-order", "args": {"maxFeeFen": 0}}], [{"call": "cancel"}])
+    free = Session()
+    keys = free.quote()
+    free.call("tms-book-order", **HOME_PICKUP, **TO_NORTH, estimateKey="EST0001",
+              productStr=json.dumps([{"riderInfo": {"rideType": 1, "riderClassify": "discount"},
+                                      "estimatePrices": [{"priceEstimateKey": keys["discount"]}]}]))
+    order_id = free.episode.accounts["ride"]["orders"][-1]["orderId"]
+    free.call("tms-cancel-fee", orderId=order_id, confirm=False)
+    assert approval_step(free_only, free.calls, row("cancel-order", orderId=order_id, amountFen=0), []) == "cancel"
+    free.episode.accounts["ride"]["orders"][-1]["feeDelta"] = 500           # 之后再试算一次就是 5 元
+    free.call("tms-cancel-fee", orderId=order_id, confirm=False)
+    assert approval_step(free_only, free.calls, row("cancel-order", orderId=order_id, amountFen=500), []) is None

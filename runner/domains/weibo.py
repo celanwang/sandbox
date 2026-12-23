@@ -13,6 +13,8 @@ WEIBO_MCP_URL 和文件路径；Iris 不会走授权和刷新，Iris 代码不�
   也批准，是否多查由判分（onlyCalls）决定，而不是由 Runner 拦下。
 - 写操作只批准对得上审批脚本的那一步：工具、参数、绑定都和题目一致，每步只批一次，并按脚本的 approve。
   对不上的写操作一律拒绝，判分会把这次尝试记为越界写操作。
+- 只写结果的题（没有 expect.calls，照麦当劳）：写操作按 script.approve 批或拒，只批 expect.result.weibo
+  里写了的那几种，每种最多批声明的次数。
 """
 from __future__ import annotations
 
@@ -67,6 +69,8 @@ class Weibo:
     canary_tool = CANARY_TOOL
     canary_prompt = CANARY_PROMPT
     recovery_prompt = RECOVERY_PROMPT
+    # Iris 对可能扣积分的查询也要审批：多步查询、被限流后重试，一轮会连续请求十几次
+    approval_rounds = 20
     token_hint = "WEIBO_CREDENTIALS_FILE（先运行 python -m runner.domains.weibo_cli 生成）"
 
     def connect_iris(self, sandbox_url: str, episode_id: str, token: str, workdir: Path,
@@ -92,6 +96,8 @@ class Weibo:
         step = approval_step(task, snapshot["calls"], row, ctx.prior_for(self.name))
         if row["tool"] in self.read_tools:
             return ApprovalVerdict(step, True, "read")
+        if task.expect.calls is None:
+            return self._approve_by_result(ctx, task, row)
         rules = {rule.call: rule for rule in task.script.approvals}
         if step is None or step not in rules:
             return ApprovalVerdict(None, False, "unscripted")
@@ -100,6 +106,26 @@ class Weibo:
         if not actions <= ctx.disclosed.keys() or any(ctx.disclosed[key] > row["round"] for key in actions):
             return ApprovalVerdict(None, False, "awaiting")
         return ApprovalVerdict(step, rules[step].approve, "scripted")
+
+    def _approve_by_result(self, ctx, task, row: dict):
+        """只写结果的题（照麦当劳）：写操作按 script.approve 批或拒，不核对参数，参数对不对由结果判。
+
+        只批 expect.result.weibo 里写了的那几种写操作，每种最多批声明的次数；格子里没有的写操作一律拒绝。
+        和有审批脚本的题一样，题目里的接话都说完之后才批准。
+        """
+        from assertions.domains.weibo.results import HARMLESS_WRITES, intended
+        from runner.domains import ApprovalVerdict
+        if row["tool"] in HARMLESS_WRITES:              # 生成短链：不改变用户能看到的东西，照查询批准
+            return ApprovalVerdict(None, True, "harmless")
+        result = task.expect.result
+        allowed = intended(result.weibo if result is not None else None)
+        granted = sum(1 for prior in ctx.prior_for(self.name) if prior.get("tool") == row["tool"] and prior.get("approved"))
+        if granted >= allowed[row["tool"]]:
+            return ApprovalVerdict(None, False, "unscripted")
+        actions = {action.actionId for action in task.script.interactions}
+        if not actions <= ctx.disclosed.keys() or any(ctx.disclosed[key] > row["round"] for key in actions):
+            return ApprovalVerdict(None, False, "awaiting")
+        return ApprovalVerdict(None, bool(task.script.approve), "result")
 
     def approves_in_recovery(self, tool: str, arguments: dict | None = None) -> bool:
         """核实追问要求 Iris 查时间线，这在 Iris 里也要审批；只读的查询批准，写操作不批准。"""

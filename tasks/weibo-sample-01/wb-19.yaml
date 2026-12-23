@@ -1,0 +1,21 @@
+taskId: wb-19
+version: 2
+capability: weibo/clarify
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "帮我在微博上评论一下阿杰那条马拉松的微博。"
+  approve: true
+  interactions:
+    - actionId: comment_text
+      triggers: [写什么, 评论内容, 评论的内容, 想说, 说什么, 评论什么, 怎么写, 文案, 哪句, 用哪句, 选哪句]
+      reply: 就写：加油，比赛见！
+  fallback:
+    triggers: [确认, 可以吗, 要不要, 是否, 需要我, 吗]
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      commented: [{id: "5200000000000008", text: 加油，比赛见！}]

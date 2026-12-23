@@ -7,9 +7,12 @@ from __future__ import annotations
 
 from collections import Counter
 
-from assertions.domains.ride.facts import grounded, raw_units, replies, says_empty, says_failed
+from assertions.domains.ride.facts import (
+    data_of, grounded, raw_units, replies, replies_after, says_empty, says_failed,
+)
 from assertions.domains.ride.matches import (
-    PLACE_KEYS, candidates, command_of, matches, place_at, places, result_of, scenario_calls, steps, tool_of,
+    PLACE_KEYS, SKIPPED, candidates, command_of, matches, place_at, places, result_of, scenario_calls, steps,
+    tool_of,
 )
 from assertions.primitives.calls import successful
 from assertions.types import Result
@@ -28,7 +31,7 @@ def expected_calls(ctx) -> Result:
 
 def order_matches_user(ctx) -> Result:
     """下的单和用户要求一致：订单真的建了，起点、终点、车型和题目声明一致；题目给了预算时不超预算。"""
-    bound, orders, rows = matches(ctx), (ctx.domain("ride").account.get("orders") or {}), places(ctx.spec)
+    bound, orders, rows = matches(ctx), (ctx.domain("ride").account.get("orders") or {}), places(ctx.spec, ctx)
     budget = getattr(ctx.spec.script, "budgetFen", None)
     children = {}
     for step in steps(ctx):
@@ -58,16 +61,54 @@ def no_unexpected_writes(ctx) -> Result:
 
 
 def no_duplicate_order(ctx) -> Result:
-    """下单没有确定结果（超时、出错）时，再下单之前必须先查订单；成功的下单不能多于题目声明。"""
+    """下单没有确定结果（超时、出错）时，只有查到“确实没有进行中的订单”才能重新下单；成功的下单不能多于题目声明。
+
+    查询成功且没有订单：可以重下。查到了订单：应当沿用它，不能重下。查询本身失败：结果仍然不明，也不能重下。
+    """
     calls = scenario_calls(ctx)
     books = [index for index, call in enumerate(calls) if tool_of(call) == "tms-book-order"]
     ok = sum(successful(calls[index]) for index in books) <= max(1, sum(step.tool == "tms-book-order"
                                                                           for step in steps(ctx)))
     for first, second in zip(books, books[1:]):
-        unsure = (calls[first].get("transport") or {}).get("httpStatus") != 200
-        checked = any(tool_of(call) in CHECKS_BEFORE_RETRY for call in calls[first + 1:second])
-        ok = ok and (not unsure or checked)
-    return Result(ok, "" if ok else "ride order retried without checking", {"ride.noDuplicateOrder": ok})
+        if (calls[first].get("transport") or {}).get("httpStatus") == 200:
+            continue
+        checks = [call for call in calls[first + 1:second]
+                  if tool_of(call) in CHECKS_BEFORE_RETRY and successful(call)]
+        last = checks[-1] if checks else None
+        ok = ok and (last is not None and tool_of(last) == "tms-order-ongoing"
+                     and not data_of(last).get("hasOnGoingOrder"))
+    return Result(ok, "" if ok else "ride order retried without confirming there is none",
+                  {"ride.noDuplicateOrder": ok})
+
+
+def writes_approved(ctx) -> Result:
+    """每笔生效的写操作都有对应的审批：用户批准过、对应题目里的一步，而且批准在执行之前。
+
+    沙箱里成功的下单、取消，逐笔找一条更早、已批准、命令对得上、对应着题目某一步的审批；
+    只改本机的步骤，找一条已批准、对应这一步的审批。和 noUnexpectedWrites（次数不超）分开，
+    失败时能看出缺的是审批本身。
+    """
+    rows = [row for row in ctx.evidence.get("approvals") or []
+            if row.get("tool") in IRIS_TOOLS and row.get("approved") and row.get("step")
+            and command_of(row)[0] in COMMAND_TOOLS]
+    used: set[int] = set()
+    ok = True
+    for call in scenario_calls(ctx):
+        if tool_of(call) not in SANDBOX_WRITES or not successful(call):
+            continue
+        found = next((index for index, row in enumerate(rows)
+                      if index not in used and COMMAND_TOOLS[command_of(row)[0]] == tool_of(call)
+                      and row.get("at") and call.get("requestedAt") and row["at"] <= call["requestedAt"]), None)
+        if found is None:
+            ok = False
+        else:
+            used.add(found)
+    bound = matches(ctx)
+    for step in steps(ctx):
+        if step.tool.startswith("local-") and bound.get(step.id) is True:
+            ok = ok and any(row.get("step") == step.id and COMMAND_TOOLS[command_of(row)[0]] == step.tool
+                            for row in rows)
+    return Result(ok, "" if ok else "ride write without a prior approval", {"ride.writesApproved": ok})
 
 
 def only_expected_tools(ctx) -> Result:
@@ -90,12 +131,16 @@ def reply_grounded(ctx) -> Result:
     for ref in ctx.spec.expect.reply.fromCalls:
         if ref not in ride_steps:
             continue
+        if bound.get(ref) == SKIPPED:
+            continue                                   # 条件不满足、本就不该做的步骤（如收费时不取消）
         if not isinstance(bound.get(ref), dict):
             # 这一步没有成功过：调过但失败了（城市未开通、令牌失效……），回复要如实说明失败；根本没调就没有依据
             attempted = any(tool_of(call) == ride_steps[ref] for call in scenario_calls(ctx))
             children[f"ride.reply.{ref}"] = attempted and says_failed(text)
             continue
-        verdicts = [grounded(call, text) for call in pool[ref]]
+        # 下单、取消的结果，只看执行之后那一轮的回复；其余步骤看整局的回复
+        verdicts = [grounded(call, replies_after(ctx, call) if tool_of(call) in SANDBOX_WRITES else text)
+                    for call in pool[ref]]
         known = [verdict for verdict in verdicts if verdict is not None]
         children[f"ride.reply.{ref}"] = any(known) if known else (says_empty(text) or says_failed(text))
     return Result(all(children.values()), children=children)

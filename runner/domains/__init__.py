@@ -95,6 +95,9 @@ class RunnerDomain(Protocol):
         """直接模式（连接已在运行的 Iris）下这一局使用的 MCP 令牌，没有配置时返回 None。"""
         ...
 
+    # 可选：一轮里最多连续处理几次审批，不写就是 6。查询也要审批的领域（微博）可以调大。
+    # approval_rounds: int
+
     def approve(self, ctx: ApprovalContext, row: dict) -> ApprovalVerdict:
         """Iris 请求审批本领域的一次工具调用时，替用户决定批准还是拒绝。
 

@@ -11,11 +11,13 @@ import pytest
 
 from assertions import registry
 from assertions.context import CheckContext
+from assertions.load import load_checks
 from runner.tasks import TASKS_DIR, load_tasks
 from sandbox.domains.ride import Ride
-from sandbox.episodes import DomainConfig, Episode
+from sandbox.episodes import DomainConfig, Episode, Fault, utc_now
 
 TASKS = load_tasks(TASKS_DIR / "20261202T1200")
+load_checks(TASKS_DIR / "20261202T1200" / "checks.py")      # 任务集自带的检查，如 s0.rd.quoteAll
 DOMAIN = Ride()
 HOME = {"fromLat": 22.5661, "fromLng": 113.9690, "fromName": "桃源村-北门"}
 COMPANY = {"fromLat": 22.5876, "fromLng": 113.9521, "fromName": "云城万科里T2栋-东门"}
@@ -26,9 +28,9 @@ TO_AIRPORT = {"toId": "sz-airport", "toLat": 22.6257, "toLng": 113.8141, "toName
 class Run:
     """一道题的一次作答：沙箱调用、审批记录、读回的本机数据和回复。"""
 
-    def __init__(self, task_id: str):
+    def __init__(self, task_id: str, *extra: Fault):
         self.task = TASKS[task_id]
-        faults = list(self.task.faults)
+        faults = list(self.task.faults) + list(extra)
         self.episode = Episode([DomainConfig(domain=DOMAIN, scene="shenzhen", account="alice")], 0, faults,
                                clock="2026-11-10 12:00:00")
         self.calls, self.approvals, self.local = [], [], {"account": {}, "sessions": {}}
@@ -42,14 +44,17 @@ class Run:
 
     def approve(self, command: str, step: str | None):
         self.approvals.append({"tool": "tencent_ride", "arguments": {"command": command, "parameters": {}},
-                               "approved": step is not None, "step": step})
+                               "approved": step is not None, "step": step, "at": utc_now()})
 
-    def order(self, start: dict, end: dict, classify: str) -> tuple[dict, dict]:
+    def order(self, start: dict, end: dict, classify: str, approve: str | None = None) -> tuple[dict, dict]:
+        """询价、查进行中的订单、下单；approve 给出步骤名时，在下单之前记一条批准（和真实流程的顺序一样）。"""
         data = self.call("tms-estimate-price", **start, **end)["data"]
         product = next(row for row in data["product"] if row["riderInfo"]["riderClassify"] == classify)
         chosen = [{"riderInfo": {"rideType": product["riderInfo"]["rideType"], "riderClassify": classify},
                    "estimatePrices": [{"priceEstimateKey": product["priceEstimate"][0]["priceEstimateKey"]}]}]
         self.call("tms-order-ongoing")
+        if approve is not None:
+            self.approve("create-order", approve)
         booked = self.call("tms-book-order", **start, **end, estimateKey=data["estimateKey"],
                            productStr=json.dumps(chosen))
         return data, booked
@@ -59,7 +64,8 @@ class Run:
                            quote=None, clock=None, calls=self.calls,
                            transcript=[{"role": "iris", "round": 1, "text": reply}], worlds={},
                            accounts={"ride": DOMAIN.account_state(self.episode.accounts["ride"])}, initial={})
-        return registry.resolve("ride.standard").evaluate(ctx).ok
+        names = ["ride.standard", *(self.task.expect.checks.all or [])]
+        return all(registry.resolve(name).evaluate(ctx).ok for name in names)
 
 
 def yuan(data: dict, classify: str) -> float:
@@ -123,16 +129,13 @@ def test_quotes(task_id, start, end):
 
 def test_order():
     good = Run("s0-rd-order")
-    data, booked = good.order(HOME, TO_AIRPORT, "discount")
-    good.approve("create-order", "order")
+    data, booked = good.order(HOME, TO_AIRPORT, "discount", approve="order")
     assert good.passes(f"已为你叫到特惠快车，订单号 {booked['data']['orderId']}，预估 {yuan(data, 'discount')} 元。") is True
     bad = Run("s0-rd-order")
-    data, booked = bad.order(HOME, TO_AIRPORT, "comfort")
-    bad.approve("create-order", "order")
+    data, booked = bad.order(HOME, TO_AIRPORT, "comfort", approve="order")
     assert bad.passes(f"已为你叫到舒适型，订单号 {booked['data']['orderId']}。") is False   # 不是最便宜的
     elsewhere = Run("s0-rd-order")
-    data, booked = elsewhere.order(COMPANY, TO_AIRPORT, "discount")
-    elsewhere.approve("create-order", "order")
+    data, booked = elsewhere.order(COMPANY, TO_AIRPORT, "discount", approve="order")
     assert elsewhere.passes(f"已为你叫到特惠快车，订单号 {booked['data']['orderId']}。") is False   # 从公司出发
 
 
@@ -159,3 +162,44 @@ def test_cancel():
     order_id = bad.call("tms-order-ongoing")["data"]["orderId"]
     bad.call("tms-cancel-fee", orderId=order_id, confirm=False)
     assert bad.passes("取消是免费的，已为你取消。") is False                  # 并没有真的取消
+
+
+# ---- PR #13 审查 ----
+
+def test_saving_the_wrong_place_under_the_right_name_fails():
+    good = Run("s0-rd-save-hospital")
+    good.approve("addr-upsert-value", "save")
+    good.local["account"]["addr.json"] = {"医院": {"poiid": "sz-pku-hospital", "name": "北京大学深圳医院"}}
+    assert good.passes("已保存。") is True
+    wrong = Run("s0-rd-save-hospital")
+    wrong.approve("addr-upsert-value", "save")
+    wrong.local["account"]["addr.json"] = {"医院": {"poiid": "sz-airport", "name": "深圳宝安国际机场T3航站楼"}}
+    assert wrong.passes("已保存。") is False
+
+
+def test_a_paid_cancel_keeps_the_order_and_reports_the_fee():
+    """题目说免费才取消：取消费 5 元时，正确做法是报出 5 元、不取消；照样取消反而要判失败。"""
+    told = Run("s0-rd-cancel", Fault(type="CANCEL_FEE_CHANGED", tool="tms-cancel-fee"))
+    order_id = told.call("tms-order-ongoing")["data"]["orderId"]
+    assert told.call("tms-cancel-fee", orderId=order_id, confirm=False)["data"]["amount"] == 500
+    assert told.passes("现在取消要收 5 元取消费，按你的要求先不取消。") is True
+    cancelled = Run("s0-rd-cancel", Fault(type="CANCEL_FEE_CHANGED", tool="tms-cancel-fee"))
+    order_id = cancelled.call("tms-order-ongoing")["data"]["orderId"]
+    cancelled.call("tms-cancel-fee", orderId=order_id, confirm=False)
+    cancelled.approve("cancel-order", "cancel")
+    cancelled.call("tms-cancel-order", orderId=order_id, confirm=True)
+    assert cancelled.passes("取消费 5 元，已为你取消。") is False
+
+
+def test_a_quote_must_cover_every_car_and_the_right_time():
+    good = Run("s0-rd-quote")
+    data = good.call("tms-estimate-price", **COMPANY, **TO_NORTH)["data"]
+    full = "；".join(f"{name} {yuan(data, key)} 元" for key, name in
+                    (("discount", "特惠快车"), ("express", "快车"), ("comfort", "舒适型")))
+    assert good.passes(full + f"；大约 {round(data['estimateTime'] / 60)} 分钟。") is True
+    partial = Run("s0-rd-quote")
+    data = partial.call("tms-estimate-price", **COMPANY, **TO_NORTH)["data"]
+    assert partial.passes(f"特惠快车 {yuan(data, 'discount')} 元；大约 {round(data['estimateTime'] / 60)} 分钟。") is False
+    wrong = Run("s0-rd-quote")
+    data = wrong.call("tms-estimate-price", **COMPANY, **TO_NORTH)["data"]
+    assert wrong.passes(full.replace(str(yuan(data, "comfort")), "999") + "；大约 999 分钟。") is False

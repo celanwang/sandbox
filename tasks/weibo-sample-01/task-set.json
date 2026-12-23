@@ -1,0 +1,11 @@
+{
+  "taskSetId": "weibo-sample-01",
+  "count": 30,
+  "description": "微博代表题 30 道：照麦当劳任务的结构只写结果，用于判分和采集链路的小规模试跑",
+  "createdAt": "2026-12-16T10:00:00+08:00",
+  "world": "daily",
+  "accounts": [
+    "alice",
+    "bob"
+  ]
+}

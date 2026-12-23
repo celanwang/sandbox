@@ -1,5 +1,5 @@
 taskId: s0-rd-save-hospital
-version: 1
+version: 2
 capability: tool-contract
 env:
   clock: "2026-11-10 12:00:00"
@@ -12,5 +12,5 @@ script:
   approvals: [{call: save}]
 expect:
   calls:
-    - {id: save, tool: local-addr-upsert, args: {key: 医院}}
+    - {id: save, tool: local-addr-upsert, args: {key: 医院, place: sz-pku-hospital}}
   reply: {fromCalls: []}

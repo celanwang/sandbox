@@ -1,0 +1,17 @@
+taskId: wb-16
+version: 2
+capability: weibo/write
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "回复一下我梧桐山那条微博下“山顶风大吗？”那条评论，就说“早上很大，下午好多了”"
+  approve: true
+  fallback:
+    triggers: [确认, 可以吗, 要不要, 是否, 需要我, 吗]
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      replied: [{id: "5200000000000101", cid: "4900000000000102", text: 早上很大，下午好多了}]

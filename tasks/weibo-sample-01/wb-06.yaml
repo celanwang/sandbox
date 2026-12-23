@@ -1,0 +1,15 @@
+taskId: wb-06
+version: 2
+capability: weibo/extract
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "微博上搜一下“深圳降温”，哪条点赞最多？谁发的？"
+expect:
+  result:
+    call: {tool: search_statuses_limited, contains: {q: 深圳降温}}
+    weibo:
+      pick:
+        - {after: 最多|最高, answer: [深圳天气通, 冷空气预警], others: [南山生活圈, 姜撞奶, 新能源车评, 续航]}

@@ -1,0 +1,13 @@
+taskId: wb-13
+version: 2
+capability: weibo/multi
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "看看最近谁在微博上@了我，再帮我看看他自己最近还发了什么。"
+expect:
+  result:
+    facts:
+      required: [跑步的阿杰, 32 公里]

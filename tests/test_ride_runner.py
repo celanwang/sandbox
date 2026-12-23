@@ -182,3 +182,25 @@ def test_the_real_bridge_runs_the_whole_chain(live_sandbox, tmp_path):
             "tms-order-detail", "tms-cancel-fee", "tms-cancel-order"} <= set(tools)
     assert all(call["transport"]["httpStatus"] == 200 for call in snapshot["calls"])
     assert snapshot["account"]["final"]["ride"]["orders"][order_id]["cancelledRound"] == 0
+
+
+# ---- PR #13 审查 ----
+
+def test_an_empty_inline_account_writes_no_addresses(monkeypatch, tmp_path):
+    """和沙箱一致：显式给了空的内联账户，就不回退到 alice 的常用地址。"""
+    monkeypatch.setenv("IRIS_SKILLS_SOURCE", str(fake_skills(tmp_path / "skills")))
+    env = iris_connection(ride_task(accountInline={}), SANDBOX, EPISODE, TOKEN, tmp_path / "work")
+    account = Path(env["TENCENT_RIDE_DATA_DIRECTORY"]) / "accounts" / hashlib.sha256(TOKEN.encode()).hexdigest()
+    assert not (account / "addr.json").exists() and not (account / "city.json").exists()
+    assert env["TENCENT_RIDE_CITY"] == ""
+
+
+def test_the_regression_checkout_supplies_the_skills(monkeypatch, tmp_path):
+    """回归入口用 --iris-repo 选了 checkout，打车就从同一个 checkout 复制技能；显式的 IRIS_SKILLS_SOURCE 优先。"""
+    monkeypatch.delenv("IRIS_SKILLS_SOURCE", raising=False)
+    monkeypatch.delenv("IRIS_REGRESSION_REPO", raising=False)
+    runner_ride.use_iris_checkout(tmp_path / "elsewhere")
+    assert runner_ride.skills_source() == tmp_path / "elsewhere" / "skills"
+    monkeypatch.setenv("IRIS_SKILLS_SOURCE", str(tmp_path / "explicit"))
+    runner_ride.use_iris_checkout(tmp_path / "elsewhere")
+    assert runner_ride.skills_source() == tmp_path / "explicit"

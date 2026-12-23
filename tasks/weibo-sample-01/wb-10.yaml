@@ -1,0 +1,17 @@
+taskId: wb-10
+version: 2
+capability: weibo/multi
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "我那条爬梧桐山的微博下面大家都说了啥？"
+expect:
+  result:
+    facts:
+      required: [跑步的阿杰, 好汉坡, 南山生活圈, 山顶风大吗]
+    weibo:
+      pairs:
+        - [跑步的阿杰, 好汉坡下次带上我]
+        - [南山生活圈, 山顶风大吗？]

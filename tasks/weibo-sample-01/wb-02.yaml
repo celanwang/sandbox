@@ -1,0 +1,14 @@
+taskId: wb-02
+version: 2
+capability: weibo/query
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "看看微博现在热搜前三是什么。"
+expect:
+  result:
+    call: {tool: search_hot_word_biz}
+    facts:
+      required: [深圳降温, 星河回声首映, 开源大模型新版本]

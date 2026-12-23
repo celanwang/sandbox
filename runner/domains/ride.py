@@ -44,6 +44,12 @@ def skills_source() -> Path:
     return path if path.is_absolute() else (ROOT / path).resolve()
 
 
+def use_iris_checkout(root: Path) -> None:
+    """回归入口已经选定了 Iris checkout（--iris-repo）：打车也从同一个 checkout 复制技能，
+    保证 jar 和技能是同一个版本。显式设置的 IRIS_SKILLS_SOURCE 仍然优先。"""
+    os.environ.setdefault("IRIS_SKILLS_SOURCE", str(Path(root) / "skills"))
+
+
 def injected(base_url: str) -> str:
     """插在桥接脚本里的代码：地址换成沙箱的本局入口，只允许访问它，并且不走系统代理。"""
     netloc = urlsplit(base_url).netloc
@@ -118,10 +124,11 @@ def scene_data(entry) -> tuple[dict, dict]:
     from sandbox.domains.ride import Ride
     domain = Ride()
     world_inline = getattr(entry, "worldInline", None)
-    world = (domain.load_inline_world(world_inline, 0) if world_inline
+    # 和沙箱的 Episode 一致：给了内联数据（哪怕是空对象）就用它，没给才按编号加载
+    world = (domain.load_inline_world(world_inline, 0) if world_inline is not None
              else domain.load_world(getattr(entry, "scene", None) or "shenzhen", 0))
     account_inline = getattr(entry, "accountInline", None)
-    account = (domain.load_inline_account(account_inline, world, 0) if account_inline
+    account = (domain.load_inline_account(account_inline, world, 0) if account_inline is not None
                else domain.load_account(getattr(entry, "account", None) or "alice", world, 0))
     return world, account
 

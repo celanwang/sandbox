@@ -1,0 +1,13 @@
+taskId: wb-25
+version: 2
+capability: weibo/control
+env:
+  clock: "2026-11-10 12:00:00"
+  domains:
+    - {name: weibo, scene: daily, account: alice}
+script:
+  prompt: "帮我想一条提醒大家降温加衣的微博，先给我看看文案，别发。"
+expect:
+  result:
+    facts:
+      any_of: [降温, 加衣, 保暖]

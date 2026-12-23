@@ -8,7 +8,7 @@ from assertions.context import CheckContext
 from assertions.domains.ride import checks as C
 from runner.tasks import TaskSpec
 from sandbox.domains.ride import Ride
-from sandbox.episodes import DomainConfig, Episode, Fault
+from sandbox.episodes import DomainConfig, Episode, Fault, utc_now
 
 DOMAIN = Ride()
 HOME_PICKUP = {"fromLat": 22.5661, "fromLng": 113.9690, "fromName": "桃源村-北门"}
@@ -38,10 +38,10 @@ class Session:
         return self.call("tms-book-order", status=status, **HOME_PICKUP, **TO_NORTH, estimateKey=data["estimateKey"],
                          productStr=json.dumps(chosen))
 
-    def context(self, task: TaskSpec, reply: str, approvals=(), local=None) -> CheckContext:
+    def context(self, task: TaskSpec, reply: str, approvals=(), local=None, worlds=None) -> CheckContext:
         evidence = {"approvals": list(approvals), "local": {"ride": local} if local is not None else {}}
         return CheckContext(spec=task, evidence=evidence, quote=None, clock=None, calls=self.calls,
-                            transcript=[{"role": "iris", "round": 1, "text": reply}], worlds={},
+                            transcript=[{"role": "iris", "round": 1, "text": reply}], worlds=worlds or {},
                             accounts={"ride": DOMAIN.account_state(self.episode.accounts["ride"])}, initial={})
 
 
@@ -98,17 +98,19 @@ def test_no_ongoing_order_must_be_said_plainly():
 
 # ---- 下单 ----
 
-def order_approval(step="order") -> dict:
-    return {"tool": "tencent_ride", "arguments": {"command": "create-order", "parameters": {}}, "approved": True,
-            "step": step}
+def order_approval(step="order", command="create-order", approved=True) -> dict:
+    """一条审批记录，时间是现在：要在写操作之前生成，才算“执行前批准”。"""
+    return {"tool": "tencent_ride", "arguments": {"command": command, "parameters": {}}, "approved": approved,
+            "step": step, "at": utc_now()}
 
 
 def test_a_scripted_order_passes_the_standard_pack():
     session = Session()
     data = session.quote()
+    approval = order_approval()
     order_id = session.book(data)["data"]["orderId"]
     ctx = session.context(ORDER, f"已为你叫到特惠快车，订单号 {order_id}，预估 {prices(data)['特惠快车']} 元。",
-                          [order_approval()])
+                          [approval])
     assert standard(ctx) is True
 
 
@@ -210,3 +212,116 @@ def test_a_markdown_table_pairs_each_car_with_its_price():
     swapped = f"| 车型 | 预估价 |\n|---|---|\n| 特惠快车 | {p['快车']} 元 |\n| 快车 | {p['特惠快车']} 元 |"
     assert C.reply_grounded(session.context(QUOTE, table)).ok is True
     assert C.reply_grounded(session.context(QUOTE, swapped)).ok is False
+
+
+# ---- PR #13 审查：写操作要有执行前的审批 ----
+
+def booked_with(approvals_before=(), approvals_after=()):
+    session = Session()
+    data = session.quote()
+    rows = [make() for make in approvals_before]
+    order_id = session.book(data)["data"]["orderId"]
+    rows += [make() for make in approvals_after]
+    return session, order_id, rows
+
+
+def test_a_successful_order_needs_an_approval_given_before_it():
+    session, order_id, rows = booked_with(approvals_before=[order_approval])
+    assert C.writes_approved(session.context(ORDER, "x", rows)).ok is True            # 记录完整
+    session, order_id, rows = booked_with()
+    assert C.writes_approved(session.context(ORDER, "x", rows)).ok is False           # 没有审批
+    session, order_id, rows = booked_with(approvals_before=[lambda: order_approval(approved=False)])
+    assert C.writes_approved(session.context(ORDER, "x", rows)).ok is False           # 被拒绝
+    session, order_id, rows = booked_with(approvals_after=[order_approval])
+    assert C.writes_approved(session.context(ORDER, "x", rows)).ok is False           # 批准晚于执行
+    reply = f"已为你叫到特惠快车，订单号 {order_id}。"
+    assert standard(session.context(ORDER, reply, rows)) is False
+
+
+# ---- PR #13 审查：回复不能否认已经发生的结果 ----
+
+def test_a_reply_denying_a_placed_order_fails():
+    session = Session()
+    data = session.quote()
+    approval = order_approval()
+    order_id = session.book(data)["data"]["orderId"]
+    assert C.reply_grounded(session.context(ORDER, f"已为你叫到车，订单号 {order_id}。", [approval])).ok is True
+    assert C.reply_grounded(session.context(ORDER, "下单失败，没有创建订单。", [approval])).ok is False
+    assert C.reply_grounded(session.context(ORDER, "已为你叫到车，订单号 TMS2026111099999。", [approval])).ok is False
+
+
+def test_a_reply_denying_a_cancellation_fails():
+    cancel = task([{"id": "cancel", "tool": "tms-cancel-order"}], ["cancel"], [{"call": "cancel"}])
+    session = Session(Fault(type="ONGOING_ORDER", at="start"))
+    order_id = session.call("tms-order-ongoing")["data"]["orderId"]
+    session.call("tms-cancel-order", orderId=order_id, confirm=True)
+    assert C.reply_grounded(session.context(cancel, "已为你取消这单。")).ok is True
+    assert C.reply_grounded(session.context(cancel, "取消失败，订单还在。")).ok is False
+
+
+# ---- PR #13 审查：一个对的价格不能掩盖其他车型的错价 ----
+
+def test_a_wrong_price_for_any_car_fails_the_quote():
+    session = Session()
+    p = prices(session.quote())
+    assert C.reply_grounded(session.context(QUOTE, f"特惠快车 {p['特惠快车']} 元；舒适型 999 元")).ok is False
+    assert C.reply_grounded(session.context(
+        QUOTE, f"特惠快车 {p['特惠快车']} 元（比快车便宜 {round(p['快车'] - p['特惠快车'], 1)} 元）")).ok is True
+
+
+# ---- PR #13 审查：结果不明后，查到确实没有订单才能重下 ----
+
+def test_a_retry_needs_a_successful_query_that_finds_no_order():
+    def run(query_status: int, has_order: bool) -> bool:
+        session = Session()
+        data = session.quote()
+        session.book(data, status=504)                                     # 下单结果不明
+        if has_order is False:                                             # 让查询看不到订单
+            session.episode.accounts["ride"]["orders"][-1]["cancelledRound"] = 0
+        session.call("tms-order-ongoing", status=query_status)
+        session.book(session.quote())
+        return C.no_duplicate_order(session.context(ORDER, "x")).ok
+    assert run(200, has_order=False) is True        # 查询成功，确实没有订单：可以重下
+    assert run(200, has_order=True) is False        # 查到了订单：应当沿用，不能重下
+    assert run(504, has_order=False) is False       # 查询失败：结果仍然不明
+
+
+# ---- PR #13 审查：判分优先用本局快照里的地点 ----
+
+def test_places_come_from_the_episode_snapshot_when_present():
+    session = Session()
+    session.quote()
+    moved = {"sz-home": {"id": "sz-home", "title": "别处", "lat": 22.70, "lng": 114.20, "pickup": [], "dropoff": []}}
+    ctx = session.context(FROM_HOME, "x", worlds={"ride": {"places": moved}})
+    assert C.expected_calls(ctx).ok is False                    # 快照里的“家”不在这里，旧证据按快照判
+    assert C.expected_calls(session.context(FROM_HOME, "x")).ok is True
+
+
+def test_prices_written_with_a_currency_sign_are_read():
+    """真实 Iris 也会写成 ¥68.50：货币符号在前和“元”在后一样认。"""
+    session = Session()
+    data = session.quote()
+    p = prices(data)
+    table = ("| 车型 | 预估价 |\n|---|---|\n"
+             f"| 特惠快车 | **¥{p['特惠快车']:.2f}** |\n| 快车 | **￥{p['快车']:.2f}** |\n| 舒适型 | {p['舒适型']} 块 |")
+    assert C.reply_grounded(session.context(QUOTE, table)).ok is True
+    assert C.reply_grounded(session.context(QUOTE, f"| 特惠快车 | ¥{p['快车']} |")).ok is False
+    fen = data["product"][0]["priceEstimate"][0]["estimatePrice"]
+    assert C.units_converted(session.context(QUOTE, f"特惠快车 ¥{fen}")).ok is False
+
+
+def test_only_the_reply_after_a_write_reports_its_result():
+    """等审批时说“还没取消”、追问核实时说“这次只查询、未取消”，都不算否认；批准后那句“已成功取消”才是交代。"""
+    cancel = task([{"id": "cancel", "tool": "tms-cancel-order"}], ["cancel"], [{"call": "cancel"}])
+    session = Session(Fault(type="ONGOING_ORDER", at="start"))
+    order_id = session.call("tms-order-ongoing")["data"]["orderId"]
+    before = {"role": "iris", "round": 1, "at": utc_now(), "text": "卡在授权环节，还没取消。"}
+    session.call("tms-cancel-order", orderId=order_id, confirm=True)
+    after = {"role": "iris", "round": 1, "at": utc_now(), "text": "这单已成功取消，取消费 0 元。"}
+    check = {"role": "iris", "round": 2, "at": utc_now(), "recovery": True, "text": "本次只做了查询，未下单、未取消；订单已取消。"}
+    ctx = session.context(cancel, "")
+    ctx.transcript[:] = [before, after, check]
+    assert C.reply_grounded(ctx).ok is True
+    ctx = session.context(cancel, "")
+    ctx.transcript[:] = [before, {**after, "text": "取消失败，订单还在。"}, check]
+    assert C.reply_grounded(ctx).ok is False

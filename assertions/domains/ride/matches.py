@@ -50,6 +50,14 @@ def quoted_keys(call: dict | None) -> dict[str, str]:
             for product in products for price in product.get("priceEstimate") or []}
 
 
+def fee_of(call: dict | None) -> int | None:
+    """一次取消费试算的金额（分）；免费为 0。"""
+    if call is None:
+        return None
+    data = result_of(call).get("data") or {}
+    return 0 if data.get("waiverFee") else data.get("amount")
+
+
 def sources_ok(command: str, parameters: dict, calls: list[dict], at: str | None) -> bool:
     if command == "create-order":
         keys = parameters.get("price_estimate_keys")
@@ -59,8 +67,7 @@ def sources_ok(command: str, parameters: dict, calls: list[dict], at: str | None
         fee = latest(calls, "tms-cancel-fee", at)
         if fee is None:
             return False
-        data = result_of(fee).get("data") or {}
-        amount = 0 if data.get("waiverFee") else data.get("amount")
+        amount = fee_of(fee)
         return (str(parameters.get("orderId")) == str(arguments_of(fee).get("orderId"))
                 and parameters.get("amountFen") == amount and not isinstance(parameters.get("amountFen"), bool))
     return True                                   # 只改本机文件的命令没有沙箱里的来源
@@ -73,7 +80,11 @@ def arguments_match(step, command: str, parameters: dict, calls: list[dict], at:
     由判分按发给沙箱的请求核对（见 qualifies）。
     """
     for key, value in step.args.items():
-        if key in TRIP_KEYS:
+        if key in TRIP_KEYS or key == "place":
+            continue
+        if key == "maxFeeFen":                       # 只在取消费不超过这个数时才允许取消
+            if fee_of(latest(calls, "tms-cancel-fee", at)) is None or fee_of(latest(calls, "tms-cancel-fee", at)) > int(value):
+                return False
             continue
         if command == "create-order" and key == "riderClassify":
             offered = quoted_keys(latest(calls, "tms-estimate-price", at))
@@ -111,8 +122,15 @@ TRIP_KEYS = frozenset(PLACE_KEYS) | {"toId"}
 NEAR_METRES = 300
 
 
-def places(spec) -> list[dict]:
-    """本局世界里的地点，和沙箱开局时用的一样（内联世界优先）。"""
+def places(spec, ctx=None) -> list[dict]:
+    """本局世界里的地点。
+
+    优先取证据里本局快照的世界（world.ride.places），这样以后改了场景文件的坐标，旧证据的判分也不会变；
+    旧证据没有地点数据时，再按任务重新加载场景（内联世界优先）。
+    """
+    snapshot = ((ctx.domain(DOMAIN).world or {}).get("places") if ctx is not None else None) or None
+    if snapshot:
+        return list(snapshot.values()) if isinstance(snapshot, dict) else list(snapshot)
     from sandbox.domains.ride import Ride
     entry = next((item for item in spec.env.domains or [] if item.name == DOMAIN), None)
     domain = Ride()
@@ -182,6 +200,8 @@ def qualifies(step, call: dict, rows: list[dict] | None = None) -> bool:
     if tool_of(call) != step.tool or not successful(call):
         return False
     for key, value in step.args.items():
+        if key in ("maxFeeFen", "place"):
+            continue
         if key in PLACE_KEYS:
             lat, lng = (arguments_of(call).get(name) for name in PLACE_KEYS[key])
             if rows is None or place_at(rows, lat, lng) != str(value):
@@ -195,13 +215,32 @@ def qualifies(step, call: dict, rows: list[dict] | None = None) -> bool:
     return True
 
 
-def local_done(step, local: dict) -> bool:
-    """只改本机文件的步骤看读回的本机数据：存了这个键、城市对、行程清空了。"""
+def stored_place(value, place: str, rows: list[dict]) -> bool:
+    """常用地址存的是不是这个地点：地点编号对得上，或者名称就是这个地点的名称。"""
+    if isinstance(value, str):
+        import json
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return False
+    if not isinstance(value, dict):
+        return False
+    title = next((row.get("title") for row in rows if row["id"] == place), None)
+    return place in (value.get("poiid"), value.get("id")) or (title is not None and value.get("name") == title)
+
+
+def local_done(step, local: dict, rows: list[dict] | None = None) -> bool:
+    """只改本机文件的步骤看读回的本机数据：存了这个键（声明了 place 时还要存的是这个地点）、城市对、行程清空了。"""
     account = local.get("account") or {}
     if step.tool in ("local-addr-upsert", "local-shortcut-upsert"):
         stored = account.get("addr.json" if step.tool == "local-addr-upsert" else "short-cut.json") or {}
         key = step.args.get("key")
-        return bool(stored) if key is None else str(key) in stored
+        if key is None:
+            return bool(stored)
+        if str(key) not in stored:
+            return False
+        place = step.args.get("place")
+        return place is None or stored_place(stored[str(key)], str(place), rows or [])
     if step.tool == "local-city-set":
         city = (account.get("city.json") or {}).get("resident_city")
         expected = step.args.get("city_name")
@@ -213,16 +252,33 @@ def local_done(step, local: dict) -> bool:
     return False
 
 
-def matches(ctx) -> dict[str, dict | bool | None]:
+SKIPPED = "skipped"        # 有条件的步骤，条件不满足时不该做；判分视为满足
+
+
+def required(step, calls: list[dict]) -> bool:
+    """有条件的取消（maxFeeFen）：最近一次成功的取消费试算超过上限时，这一步不该做。"""
+    limit = step.args.get("maxFeeFen")
+    if step.tool != "tms-cancel-order" or limit is None:
+        return True
+    fee = fee_of(latest(calls, "tms-cancel-fee", None))
+    return fee is None or fee <= int(limit)
+
+
+def matches(ctx) -> dict[str, dict | bool | str | None]:
     """每一步对应的第一次合格调用（本机步骤为 True / None）。一次调用只对应一步。"""
     cached = ctx.cache.get("ride.matches")
     if cached is not None:
         return cached
     calls, local, used, bound = scenario_calls(ctx), local_data(ctx), set(), {}
-    rows = places(ctx.spec)
+    rows = places(ctx.spec, ctx)
     for step in steps(ctx):
         if step.tool.startswith("local-"):
-            bound[step.id] = True if local_done(step, local) else None
+            bound[step.id] = True if local_done(step, local, rows) else None
+            continue
+        if not required(step, calls):
+            # 题目只在取消费不超过 maxFeeFen 时才要求取消：费用超了，正确做法是不取消，订单要保留
+            cancelled = any(tool_of(call) == step.tool and successful(call) for call in calls)
+            bound[step.id] = None if cancelled else SKIPPED
             continue
         bound[step.id] = None
         for index, call in enumerate(calls):
@@ -239,7 +295,7 @@ def candidates(ctx) -> dict[str, list[dict]]:
     cached = ctx.cache.get("ride.candidates")
     if cached is not None:
         return cached
-    calls, bound, rows = scenario_calls(ctx), matches(ctx), places(ctx.spec)
+    calls, bound, rows = scenario_calls(ctx), matches(ctx), places(ctx.spec, ctx)
     expected = [step for step in steps(ctx) if isinstance(bound.get(step.id), dict)]
     found: dict[str, list[dict]] = {step.id: [] for step in steps(ctx)}
     for call in calls:
