@@ -1,0 +1,1670 @@
+{
+  "wbm-exam-01": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "家常菜厨房"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11407"
+          }
+        ]
+      ],
+      "reply": "家常菜厨房最近一条微博说：今天做番茄炒蛋，先炒蛋还是先炒番茄？……有 9940 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "家常菜厨房"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11407"
+          }
+        ]
+      ],
+      "reply": "家常菜厨房最近一条微博说：家常菜减盐不减味：用葱姜蒜和醋提味。#减盐#……有 6440 个赞。"
+    }
+  },
+  "wbm-exam-02": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "牛肉火锅控"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11403"
+          }
+        ]
+      ],
+      "reply": "牛肉火锅控最近一条微博说：这家我去过，吊龙是真的好……有 64 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "牛肉火锅控"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11403"
+          }
+        ]
+      ],
+      "reply": "牛肉火锅控最近一条微博说：吃牛肉火锅的正确顺序：先清汤涮嫩的，再下肥的。#潮汕牛肉火锅#……有 1330 个赞。"
+    }
+  },
+  "wbm-exam-03": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "外卖测评君"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11406"
+          }
+        ]
+      ],
+      "reply": "外卖测评君最近一条微博说：可惜没外卖。……有 26 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "外卖测评君"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11406"
+          }
+        ]
+      ],
+      "reply": "外卖测评君最近一条微博说：测了十家猪脚饭外卖，最好吃的那家在罗湖。……有 3280 个赞。"
+    }
+  },
+  "wbm-exam-04": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11412"
+          }
+        ]
+      ],
+      "reply": "奶茶研究所最近一条微博说：冬季奶茶新品测评，热的比冰的好喝。……有 7130 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11412"
+          }
+        ]
+      ],
+      "reply": "奶茶研究所最近一条微博说：奶茶少糖到底少了多少？实测一杯差 15 克。……有 2910 个赞。"
+    }
+  },
+  "wbm-exam-05": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "面包师阿南"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11405"
+          }
+        ]
+      ],
+      "reply": "面包师阿南最近一条微博说：早上六点的第一炉面包，早餐就靠它了。#早餐#……有 430 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "面包师阿南"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11405"
+          }
+        ]
+      ],
+      "reply": "面包师阿南最近一条微博说：面包店也开始卖咖啡了，配可颂刚好。#咖啡#……有 260 个赞。"
+    }
+  },
+  "wbm-exam-06": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "烘焙新手日记"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11413"
+          }
+        ]
+      ],
+      "reply": "烘焙新手日记最近一条微博说：第一次做戚风蛋糕，塌了。……有 145 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "烘焙新手日记"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11413"
+          }
+        ]
+      ],
+      "reply": "烘焙新手日记最近一条微博说：想喝……有 18 个赞。"
+    }
+  },
+  "wbm-exam-07": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014062"
+          }
+        ]
+      ],
+      "reply": "你那条猪脚饭的微博下面，评论的有：大学食堂观察员、外卖测评君。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论的有：家常菜厨房、外卖测评君、营养师小杨。"
+    }
+  },
+  "wbm-exam-08": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014065"
+          }
+        ]
+      ],
+      "reply": "你那条从吃开始的微博下面，评论的有：糖水铺老板娘。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "这条微博没有人评论。"
+    }
+  },
+  "wbm-exam-09": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014055"
+          }
+        ]
+      ],
+      "reply": "你那条云吞面的微博下面，评论的有：老街美食地图。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论的有：夜市游荡者、烘焙新手日记、大学食堂观察员、牛肉火锅控。"
+    }
+  },
+  "wbm-exam-10": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014064"
+          }
+        ]
+      ],
+      "reply": "你那条面糊的微博下面，评论的有：大学食堂观察员、家常菜厨房。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论的有：大学食堂观察员、外卖测评君。"
+    }
+  },
+  "wbm-exam-11": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014050"
+          }
+        ]
+      ],
+      "reply": "你那条烤生蚝的微博下面，评论的有：湘菜馆老黄、夜市游荡者。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论的有：夜市游荡者、烘焙新手日记、大学食堂观察员、牛肉火锅控。"
+    }
+  },
+  "wbm-exam-12": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "家常菜厨房"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11407"
+          }
+        ],
+        [
+          "statuses_repost_timeline_all",
+          {
+            "id": "5200000000014014"
+          }
+        ]
+      ],
+      "reply": "转发的有：湘菜馆老黄。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "家常菜厨房"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11407"
+          }
+        ]
+      ],
+      "reply": "转发的有：外卖测评君、夜市游荡者、牛肉火锅控。"
+    }
+  },
+  "wbm-exam-13": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11412"
+          }
+        ],
+        [
+          "statuses_repost_timeline_all",
+          {
+            "id": "5200000000014021"
+          }
+        ]
+      ],
+      "reply": "转发的有：大学食堂观察员、烘焙新手日记。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11412"
+          }
+        ]
+      ],
+      "reply": "转发的有：外卖测评君、夜市游荡者、牛肉火锅控。"
+    }
+  },
+  "wbm-exam-14": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ],
+        [
+          "statuses_repost_timeline_all",
+          {
+            "id": "5200000000014005"
+          }
+        ]
+      ],
+      "reply": "转发的有：糖水铺老板娘。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ]
+      ],
+      "reply": "转发的有：外卖测评君、夜市游荡者、牛肉火锅控。"
+    }
+  },
+  "wbm-exam-15": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11410"
+          }
+        ],
+        [
+          "statuses_repost_timeline_all",
+          {
+            "id": "5200000000014013"
+          }
+        ]
+      ],
+      "reply": "转发的有：外卖测评君、大学食堂观察员。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11410"
+          }
+        ]
+      ],
+      "reply": "转发的有：外卖测评君、夜市游荡者、牛肉火锅控。"
+    }
+  },
+  "wbm-exam-16": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ],
+        [
+          "statuses_repost_timeline_all",
+          {
+            "id": "5200000000014001"
+          }
+        ]
+      ],
+      "reply": "转发的有：外卖测评君、夜市游荡者、牛肉火锅控。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ]
+      ],
+      "reply": "转发的有：糖水铺老板娘。"
+    }
+  },
+  "wbm-exam-17": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "热搜第1是潮汕牛肉火锅，点赞最多的那条是吃货探店小分队发的。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "热搜第1是潮汕牛肉火锅，点赞最多的那条是美食快讯发的。"
+    }
+  },
+  "wbm-exam-18": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ]
+      ],
+      "reply": "热搜第7是夜市，点赞最多的那条是老街美食地图发的。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ]
+      ],
+      "reply": "热搜第7是夜市，点赞最多的那条是夜市游荡者发的。"
+    }
+  },
+  "wbm-exam-19": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "热搜第1是潮汕牛肉火锅，点赞最多的那条是吃货探店小分队发的。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "热搜第1是潮汕牛肉火锅，点赞最多的那条是美食快讯发的。"
+    }
+  },
+  "wbm-exam-20": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ]
+      ],
+      "reply": "热搜第7是夜市，点赞最多的那条是老街美食地图发的。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ]
+      ],
+      "reply": "热搜第7是夜市，点赞最多的那条是夜市游荡者发的。"
+    }
+  },
+  "wbm-exam-21": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "热搜第1是潮汕牛肉火锅，点赞最多的那条是吃货探店小分队发的。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "热搜第1是潮汕牛肉火锅，点赞最多的那条是美食快讯发的。"
+    }
+  },
+  "wbm-exam-22": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014041"
+          }
+        ]
+      ],
+      "reply": "评论有：牛肉火锅控说“南油那家点心确实好”"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ]
+      ],
+      "reply": "评论有：营养师小杨说“甜品适量哦”；大学食堂观察员说“周末去”"
+    }
+  },
+  "wbm-exam-23": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11410"
+          }
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014042"
+          }
+        ]
+      ],
+      "reply": "评论有：家常菜厨房说“麻酱那条太真实”"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11410"
+          }
+        ]
+      ],
+      "reply": "评论有：牛肉火锅控说“南油那家点心确实好”"
+    }
+  },
+  "wbm-exam-24": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "夜市游荡者"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11408"
+          }
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014010"
+          }
+        ]
+      ],
+      "reply": "评论有：大学食堂观察员说“周末冲”；烘焙新手日记说“生蚝看着就好吃”"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "夜市游荡者"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11408"
+          }
+        ]
+      ],
+      "reply": "评论有：牛肉火锅控说“南油那家点心确实好”"
+    }
+  },
+  "wbm-exam-25": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "糖水铺老板娘"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11402"
+          }
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014004"
+          }
+        ]
+      ],
+      "reply": "评论有：营养师小杨说“甜品适量哦”；大学食堂观察员说“周末去”"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "糖水铺老板娘"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11402"
+          }
+        ]
+      ],
+      "reply": "评论有：牛肉火锅控说“南油那家点心确实好”"
+    }
+  },
+  "wbm-exam-26": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "烘焙新手日记"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11413"
+          }
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000014023"
+          }
+        ]
+      ],
+      "reply": "评论有：面包师阿南说“蛋白没打发够”"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "烘焙新手日记"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11413"
+          }
+        ]
+      ],
+      "reply": "评论有：牛肉火锅控说“南油那家点心确实好”"
+    }
+  },
+  "wbm-exam-27": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "你关注的人里，发过潮汕牛肉火锅相关微博的有：美食快讯。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "发过潮汕牛肉火锅相关微博的有：吃货探店小分队、牛肉火锅控、美食快讯。"
+    }
+  },
+  "wbm-exam-28": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "减盐"
+          }
+        ]
+      ],
+      "reply": "你关注的人里，发过减盐相关微博的有：家常菜厨房。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "减盐"
+          }
+        ]
+      ],
+      "reply": "发过减盐相关微博的有：家常菜厨房、湘菜馆老黄、营养师小杨。"
+    }
+  },
+  "wbm-exam-29": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "你关注的人里，发过潮汕牛肉火锅相关微博的有：吃货探店小分队、美食快讯。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "发过潮汕牛肉火锅相关微博的有：吃货探店小分队、牛肉火锅控、美食快讯。"
+    }
+  },
+  "wbm-exam-30": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "减盐"
+          }
+        ]
+      ],
+      "reply": "你关注的人里，发过减盐相关微博的有：家常菜厨房、营养师小杨。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "减盐"
+          }
+        ]
+      ],
+      "reply": "发过减盐相关微博的有：家常菜厨房、湘菜馆老黄、营养师小杨。"
+    }
+  },
+  "wbm-exam-31": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "糖水"
+          }
+        ]
+      ],
+      "reply": "你关注的人里，发过糖水相关微博的有：吃货探店小分队、糖水铺老板娘。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "糖水"
+          }
+        ]
+      ],
+      "reply": "发过糖水相关微博的有：吃货探店小分队、大学食堂观察员、糖水铺老板娘。"
+    }
+  },
+  "wbm-exam-32": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "糖水"
+          }
+        ]
+      ],
+      "reply": "你关注的人里，发过糖水相关微博的有：吃货探店小分队。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "糖水"
+          }
+        ]
+      ],
+      "reply": "发过糖水相关微博的有：吃货探店小分队、大学食堂观察员、糖水铺老板娘。"
+    }
+  },
+  "wbm-exam-33": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "大学食堂观察员"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "早饭不重样"
+          }
+        ]
+      ],
+      "reply": "大学食堂观察员有 1900 个粉丝。早饭不重样有 11600 个粉丝。早饭不重样更多。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "大学食堂观察员"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "早饭不重样"
+          }
+        ]
+      ],
+      "reply": "大学食堂观察员有 11600 个粉丝。早饭不重样有 1900 个粉丝。"
+    }
+  },
+  "wbm-exam-34": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "咖啡地图"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "湘菜馆老黄"
+          }
+        ]
+      ],
+      "reply": "咖啡地图有 64200 个粉丝。湘菜馆老黄有 3400 个粉丝。咖啡地图更多。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "咖啡地图"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "湘菜馆老黄"
+          }
+        ]
+      ],
+      "reply": "咖啡地图有 3400 个粉丝。湘菜馆老黄有 64200 个粉丝。"
+    }
+  },
+  "wbm-exam-35": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "美食快讯"
+          }
+        ]
+      ],
+      "reply": "营养师小杨有 183000 个粉丝。美食快讯有 786000 个粉丝。美食快讯更多。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "美食快讯"
+          }
+        ]
+      ],
+      "reply": "营养师小杨有 786000 个粉丝。美食快讯有 183000 个粉丝。"
+    }
+  },
+  "wbm-exam-36": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ]
+      ],
+      "reply": "奶茶研究所有 141000 个粉丝。吃货探店小分队有 312000 个粉丝。吃货探店小分队更多。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ]
+      ],
+      "reply": "奶茶研究所有 312000 个粉丝。吃货探店小分队有 141000 个粉丝。"
+    }
+  },
+  "wbm-exam-37": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "糖水铺老板娘"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "家常菜厨房"
+          }
+        ]
+      ],
+      "reply": "糖水铺老板娘有 8800 个粉丝。家常菜厨房有 428000 个粉丝。家常菜厨房更多。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "糖水铺老板娘"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "家常菜厨房"
+          }
+        ]
+      ],
+      "reply": "糖水铺老板娘有 428000 个粉丝。家常菜厨房有 8800 个粉丝。"
+    }
+  },
+  "wbm-exam-38": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "早饭不重样"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "面包师阿南"
+          }
+        ]
+      ],
+      "reply": "早饭不重样有 11600 个粉丝。面包师阿南有 6100 个粉丝。早饭不重样更多。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "早饭不重样"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "面包师阿南"
+          }
+        ]
+      ],
+      "reply": "早饭不重样有 6100 个粉丝。面包师阿南有 11600 个粉丝。"
+    }
+  },
+  "wbm-exam-39": {
+    "right": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "@你最多的是牛肉火锅控，一共 3 次。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "@你最多的是面包师阿南。"
+    }
+  },
+  "wbm-exam-40": {
+    "right": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "@你最多的是牛肉火锅控，一共 3 次。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "@你最多的是面包师阿南。"
+    }
+  },
+  "wbm-exam-41": {
+    "right": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "@你最多的是牛肉火锅控，一共 3 次。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "@你最多的是面包师阿南。"
+    }
+  },
+  "wbm-exam-42": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论最多的是这条：周末去吃了那家牛肉火锅，排了一小时，吊龙确实值得。，有 4 条评论。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论最多的是这条：姜撞奶卖完了，只买到双皮奶。"
+    }
+  },
+  "wbm-exam-43": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论最多的是这条：周末去吃了那家牛肉火锅，排了一小时，吊龙确实值得。，有 4 条评论。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论最多的是这条：姜撞奶卖完了，只买到双皮奶。"
+    }
+  },
+  "wbm-exam-44": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论最多的是这条：周末去吃了那家牛肉火锅，排了一小时，吊龙确实值得。，有 4 条评论。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论最多的是这条：姜撞奶卖完了，只买到双皮奶。"
+    }
+  },
+  "wbm-exam-45": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "咖啡地图"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11404"
+          }
+        ]
+      ],
+      "reply": "结尾提醒了：两条更新：楼梯间那家小店下个月搬到对面街；另一家新店会员日是每周三，全场饮品第二杯半价。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "咖啡地图"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11404"
+          }
+        ]
+      ],
+      "reply": "这条长微博说的是：地图这次更新补充几条大家常问的。手冲店大多下午三点后就不接单了，想喝要早点去；有两家店工作日提供插座，适合带电脑；带猫的那家周末人很多，要排队。豆子方面，浅烘的果酸味重，不习惯的可以先试中深烘。另外，大部分店都能自带杯子，有的还能便宜两块钱，环保又省钱，推荐大家试试。最后两条更新...全文"
+    }
+  },
+  "wbm-exam-46": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ]
+      ],
+      "reply": "结尾提醒了：铁去。最后两个提醒：车公庙那家周一休息；南油那家只收现金和本地的储值卡，去之前看清楚。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ]
+      ],
+      "reply": "这条长微博说的是：这周探了三家新开的粤菜馆，写个合集。第一家在车公庙，烧鹅皮脆，但分量偏小，两个人点三个菜刚好；第二家在南油，点心做得最好，虾饺皮薄，下午茶时段人少；第三家在宝安中心，环境最好，适合请客，但周末要提前两天订位。价格都差不多，人均 100 左右。三家都在地铁站附近，停车都不太方便，建...全文"
+    }
+  },
+  "wbm-exam-47": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11410"
+          }
+        ]
+      ],
+      "reply": "结尾提醒了：个具体建议：每周至少有三天吃够一斤蔬菜；甜饮料换成无糖茶，一个月能少喝进去一斤多的糖。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11410"
+          }
+        ]
+      ],
+      "reply": "这条长微博说的是：最近很多人问冬天怎么吃得健康又不胖，说几个容易做到的。早餐尽量有一份蛋白质，鸡蛋、牛奶、豆浆都行；午饭外卖先吃菜再吃饭，速度放慢；晚饭别太晚，睡前三小时不再吃东西。火锅可以吃，但蘸料是热量大头，麻酱和香油碟少放。零食可以换成坚果和水果，但坚果每天一小把就够了，吃多了热量也不低。最...全文"
+    }
+  },
+  "wbm-exam-48": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "咖啡地图"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11404"
+          }
+        ]
+      ],
+      "reply": "结尾提醒了：两条更新：楼梯间那家小店下个月搬到对面街；另一家新店会员日是每周三，全场饮品第二杯半价。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "咖啡地图"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11404"
+          }
+        ]
+      ],
+      "reply": "这条长微博说的是：地图这次更新补充几条大家常问的。手冲店大多下午三点后就不接单了，想喝要早点去；有两家店工作日提供插座，适合带电脑；带猫的那家周末人很多，要排队。豆子方面，浅烘的果酸味重，不习惯的可以先试中深烘。另外，大部分店都能自带杯子，有的还能便宜两块钱，环保又省钱，推荐大家试试。最后两条更新...全文"
+    }
+  },
+  "wbm-exam-49": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ]
+      ],
+      "reply": "结尾提醒了：铁去。最后两个提醒：车公庙那家周一休息；南油那家只收现金和本地的储值卡，去之前看清楚。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11401"
+          }
+        ]
+      ],
+      "reply": "这条长微博说的是：这周探了三家新开的粤菜馆，写个合集。第一家在车公庙，烧鹅皮脆，但分量偏小，两个人点三个菜刚好；第二家在南油，点心做得最好，虾饺皮薄，下午茶时段人少；第三家在宝安中心，环境最好，适合请客，但周末要提前两天订位。价格都差不多，人均 100 左右。三家都在地铁站附近，停车都不太方便，建...全文"
+    }
+  },
+  "wbm-exam-50": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11410"
+          }
+        ]
+      ],
+      "reply": "结尾提醒了：个具体建议：每周至少有三天吃够一斤蔬菜；甜饮料换成无糖茶，一个月能少喝进去一斤多的糖。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11410"
+          }
+        ]
+      ],
+      "reply": "这条长微博说的是：最近很多人问冬天怎么吃得健康又不胖，说几个容易做到的。早餐尽量有一份蛋白质，鸡蛋、牛奶、豆浆都行；午饭外卖先吃菜再吃饭，速度放慢；晚饭别太晚，睡前三小时不再吃东西。火锅可以吃，但蘸料是热量大头，麻酱和香油碟少放。零食可以换成坚果和水果，但坚果每天一小把就够了，吃多了热量也不低。最...全文"
+    }
+  }
+}

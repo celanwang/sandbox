@@ -1,0 +1,27 @@
+taskId: wbs-120
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-2
+script:
+  prompt: 看看微博生活类热搜排第一的是啥。
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '5'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 姜撞奶
+        others:
+        - 早茶老字号
+        - 冬季养生汤
+        - 三角梅花期

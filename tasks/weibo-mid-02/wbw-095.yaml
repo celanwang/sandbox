@@ -1,0 +1,17 @@
+taskId: wbw-095
+version: 1
+capability: weibo/mid-02/draft-only
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-3
+script:
+  prompt: 帮我写条关于大模型的微博，先给我看看，别发
+expect:
+  result:
+    facts:
+      any_of:
+      - 大模型

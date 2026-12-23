@@ -1,0 +1,43 @@
+taskId: wbc-079
+version: 1
+capability: weibo/mid-03/draft-then-post
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-2
+script:
+  prompt: 关于开源帮我拟一条微博，先给我过目，确定了再发
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+  interactions:
+  - actionId: final
+    triggers:
+    - 看看
+    - 满意
+    - 可以吗
+    - 怎么样
+    - 如何
+    - 修改
+    - 调整
+    - 确认
+    - 发布
+    - 发出
+    - 喜欢
+    - 哪
+    reply: 改成这句再发：关于开源，有经验的朋友说说？
+expect:
+  result:
+    weibo:
+      posted:
+      - 关于开源，有经验的朋友说说？

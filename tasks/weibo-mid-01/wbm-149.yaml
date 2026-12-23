@@ -1,0 +1,18 @@
+taskId: wbm-149
+version: 2
+capability: weibo/mid-01/long-post
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-1
+script:
+  prompt: 看看博主“社康王医生”最近发的那条长文，结尾提醒了什么。
+expect:
+  result:
+    facts:
+      required:
+      - 流感疫苗
+      - 八点半

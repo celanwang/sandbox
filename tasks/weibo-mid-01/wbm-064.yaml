@@ -1,0 +1,20 @@
+taskId: wbm-064
+version: 2
+capability: weibo/mid-01/latest-comments
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-3
+script:
+  prompt: 看看博主“登山向导阿峰”最新一条微博下面大家都评论了啥。
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 登山向导阿峰
+        - 能，路线不难
+      - - 减脂打卡小美
+        - 新手能去吗？

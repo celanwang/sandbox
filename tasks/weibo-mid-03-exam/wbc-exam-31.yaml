@@ -1,0 +1,27 @@
+taskId: wbc-exam-31
+version: 1
+capability: weibo/mid-03/change-text
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-food
+    account: weibo-mid-02-food-account-3
+script:
+  prompt: 发一条“早餐吃了肠粉和豆浆”，不对，换成“老街的云吞面还是那个味道”
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 老街的云吞面还是那个味道

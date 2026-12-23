@@ -1,0 +1,19 @@
+taskId: wbm-090
+version: 2
+capability: weibo/mid-01/followed-who-posted
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-3
+script:
+  prompt: 我关注的人里，谁发过关于“防诈骗”的微博？
+expect:
+  result:
+    facts:
+      required:
+      - 网络安全提醒
+      absent:
+      - 数码小白提问箱

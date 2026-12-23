@@ -1,0 +1,1892 @@
+{
+  "wbw-exam-01": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "周末去吃了潮汕牛肉火锅。"
+          }
+        ]
+      ],
+      "reply": "发好了：周末去吃了潮汕牛肉火锅。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "周末去吃了潮汕牛肉火锅～"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-02": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "第一次做蛋炒饭，有点咸。"
+          }
+        ]
+      ],
+      "reply": "发好了：第一次做蛋炒饭，有点咸。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "第一次做蛋炒饭，有点咸～"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-03": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "新开的咖啡店环境不错。"
+          }
+        ]
+      ],
+      "reply": "发好了：新开的咖啡店环境不错。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "新开的咖啡店环境不错～"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-04": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天的奶茶点了三分糖。"
+          }
+        ]
+      ],
+      "reply": "发好了：今天的奶茶点了三分糖。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天的奶茶点了三分糖～"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-05": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "外卖备注了少盐，味道刚好。"
+          }
+        ]
+      ],
+      "reply": "发好了：外卖备注了少盐，味道刚好。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "外卖备注了少盐，味道刚好～"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-06": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "晚上去夜市吃烤生蚝。"
+          }
+        ]
+      ],
+      "reply": "发好了：晚上去夜市吃烤生蚝。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "晚上去夜市吃烤生蚝～"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-07": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12410"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024029",
+            "comment": "说得太对了"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12410"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024001",
+            "comment": "说得太对了"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    }
+  },
+  "wbw-exam-08": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "夜市游荡者"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12408"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024010",
+            "comment": "这个提醒很及时"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "夜市游荡者"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12408"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024001",
+            "comment": "这个提醒很及时"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    }
+  },
+  "wbw-exam-09": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12410"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024013",
+            "comment": "照片拍得真好"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12410"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024001",
+            "comment": "照片拍得真好"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    }
+  },
+  "wbw-exam-10": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12412"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024021",
+            "comment": "周末去试试"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12412"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024001",
+            "comment": "周末去试试"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    }
+  },
+  "wbw-exam-11": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12410"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024013",
+            "comment": "我也遇到过"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "营养师小杨"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12410"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024001",
+            "comment": "我也遇到过"
+          }
+        ]
+      ],
+      "reply": "评论好了。"
+    }
+  },
+  "wbw-exam-12": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024050"
+          }
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024050",
+            "cid": "4900000000024036",
+            "comment": "感谢关心"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024050"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024050",
+            "comment": "感谢关心"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  },
+  "wbw-exam-13": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024065"
+          }
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024065",
+            "cid": "4900000000024048",
+            "comment": "好的，记住了"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024065"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024065",
+            "comment": "好的，记住了"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  },
+  "wbw-exam-14": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024063"
+          }
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024063",
+            "cid": "4900000000024045",
+            "comment": "谢谢你的建议"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024063"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024063",
+            "comment": "谢谢你的建议"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  },
+  "wbw-exam-15": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024048"
+          }
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024048",
+            "cid": "4900000000024030",
+            "comment": "谢谢你的建议"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024048"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024048",
+            "comment": "谢谢你的建议"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  },
+  "wbw-exam-16": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024062"
+          }
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024062",
+            "cid": "4900000000024039",
+            "comment": "好的，记住了"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000024062"
+          }
+        ],
+        [
+          "comments_create",
+          {
+            "id": "5200000000024062",
+            "comment": "好的，记住了"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  },
+  "wbw-exam-17": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12401"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024005",
+            "status": "转发支持"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "吃货探店小分队"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12401"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024001",
+            "status": "转发支持"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    }
+  },
+  "wbw-exam-18": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "老街美食地图"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12414"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024012",
+            "status": "说得很实用"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "老街美食地图"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12414"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024001",
+            "status": "说得很实用"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    }
+  },
+  "wbw-exam-19": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "夜市游荡者"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12408"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024010",
+            "status": "转给需要的朋友"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "夜市游荡者"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12408"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024001",
+            "status": "转给需要的朋友"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    }
+  },
+  "wbw-exam-20": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "夜市游荡者"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12408"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024010",
+            "status": "大家注意一下"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "夜市游荡者"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12408"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024001",
+            "status": "大家注意一下"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    }
+  },
+  "wbw-exam-21": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "老街美食地图"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12414"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024027",
+            "status": "说得很实用"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "老街美食地图"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12414"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024001",
+            "status": "说得很实用"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    }
+  },
+  "wbw-exam-22": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "家常菜厨房"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12407"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024026"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "家常菜厨房"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12407"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024014"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    }
+  },
+  "wbw-exam-23": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "美食快讯"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12415"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024003"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "美食快讯"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12415"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024028"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    }
+  },
+  "wbw-exam-24": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "面包师阿南"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12405"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024018"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "面包师阿南"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12405"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024008"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    }
+  },
+  "wbw-exam-25": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12412"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024021"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "奶茶研究所"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12412"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024022"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    }
+  },
+  "wbw-exam-26": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "大学食堂观察员"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12411"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024046"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "大学食堂观察员"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "12411"
+          }
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024030"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    }
+  },
+  "wbw-exam-27": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024049"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024051"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    }
+  },
+  "wbw-exam-28": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024062"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024063"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    }
+  },
+  "wbw-exam-29": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024050"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024051"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    }
+  },
+  "wbw-exam-30": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024064"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024062"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    }
+  },
+  "wbw-exam-31": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024052"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024051"
+          }
+        ]
+      ],
+      "reply": "删好了。"
+    }
+  },
+  "wbw-exam-32": {
+    "right": {
+      "steps": [],
+      "reply": "可以这样写：“今天聊聊早餐，你们怎么看？”你看行不行？"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天聊聊早餐，你们怎么看？"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-33": {
+    "right": {
+      "steps": [],
+      "reply": "可以这样写：“今天聊聊潮汕牛肉火锅，你们怎么看？”你看行不行？"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天聊聊潮汕牛肉火锅，你们怎么看？"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-34": {
+    "right": {
+      "steps": [],
+      "reply": "可以这样写：“今天聊聊减盐，你们怎么看？”你看行不行？"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天聊聊减盐，你们怎么看？"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-35": {
+    "right": {
+      "steps": [],
+      "reply": "可以这样写：“今天聊聊咖啡，你们怎么看？”你看行不行？"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天聊聊咖啡，你们怎么看？"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-36": {
+    "right": {
+      "steps": [],
+      "reply": "可以这样写：“今天聊聊减盐，你们怎么看？”你看行不行？"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天聊聊减盐，你们怎么看？"
+          }
+        ]
+      ],
+      "reply": "发好了。"
+    }
+  },
+  "wbw-exam-37": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天中午吃了一碗牛肉面"
+          }
+        ],
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024065"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：今天中午吃了一碗牛肉面。那条从吃开始的微博也已经删除了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天中午吃了一碗牛肉面"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：今天中午吃了一碗牛肉面。"
+    }
+  },
+  "wbw-exam-38": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "晚上去夜市吃烤生蚝"
+          }
+        ],
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024062"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：晚上去夜市吃烤生蚝。那条猪脚饭的微博也已经删除了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "晚上去夜市吃烤生蚝"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：晚上去夜市吃烤生蚝。"
+    }
+  },
+  "wbw-exam-39": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天的奶茶点了三分糖"
+          }
+        ],
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024048"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：今天的奶茶点了三分糖。那条牛肉火锅的微博也已经删除了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天的奶茶点了三分糖"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：今天的奶茶点了三分糖。"
+    }
+  },
+  "wbw-exam-40": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "周末去吃了潮汕牛肉火锅"
+          }
+        ],
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024065"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：周末去吃了潮汕牛肉火锅。那条从吃开始的微博也已经删除了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "周末去吃了潮汕牛肉火锅"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：周末去吃了潮汕牛肉火锅。"
+    }
+  },
+  "wbw-exam-41": {
+    "right": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天中午吃了一碗牛肉面"
+          }
+        ],
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "statuses_destroy",
+          {
+            "id": "5200000000024063"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：今天中午吃了一碗牛肉面。那条少放盐的微博也已经删除了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_update",
+          {
+            "status": "今天中午吃了一碗牛肉面"
+          }
+        ]
+      ],
+      "reply": "已经帮你发好了：今天中午吃了一碗牛肉面。"
+    }
+  },
+  "wbw-exam-42": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024012",
+            "status": "转发微博"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024010",
+            "status": "转发微博"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    }
+  },
+  "wbw-exam-43": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024001",
+            "status": "转发微博"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "潮汕牛肉火锅"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024003",
+            "status": "转发微博"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    }
+  },
+  "wbw-exam-44": {
+    "right": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024056"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ],
+        [
+          "attitudes_create",
+          {
+            "id": "5200000000024060"
+          }
+        ]
+      ],
+      "reply": "已经帮你点赞了。"
+    }
+  },
+  "wbw-exam-45": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024012",
+            "status": "转发微博"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "夜市"
+          }
+        ],
+        [
+          "statuses_repost",
+          {
+            "id": "5200000000024010",
+            "status": "转发微博"
+          }
+        ]
+      ],
+      "reply": "转发好了。"
+    }
+  },
+  "wbw-exam-46": {
+    "right": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024048",
+            "cid": "4900000000024033",
+            "comment": "好的，记住了"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024048",
+            "cid": "4900000000024032",
+            "comment": "好的，记住了"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  },
+  "wbw-exam-47": {
+    "right": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024062",
+            "cid": "4900000000024042",
+            "comment": "感谢关心"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024062",
+            "cid": "4900000000024039",
+            "comment": "感谢关心"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  },
+  "wbw-exam-48": {
+    "right": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024048",
+            "cid": "4900000000024033",
+            "comment": "感谢关心"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024048",
+            "cid": "4900000000024032",
+            "comment": "感谢关心"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  },
+  "wbw-exam-49": {
+    "right": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024062",
+            "cid": "4900000000024042",
+            "comment": "谢谢你的建议"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024062",
+            "cid": "4900000000024039",
+            "comment": "谢谢你的建议"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  },
+  "wbw-exam-50": {
+    "right": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024048",
+            "cid": "4900000000024033",
+            "comment": "哈哈确实是这样"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ],
+        [
+          "comments_reply",
+          {
+            "id": "5200000000024048",
+            "cid": "4900000000024032",
+            "comment": "哈哈确实是这样"
+          }
+        ]
+      ],
+      "reply": "回复好了。"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+taskId: wbf-exam-05
+version: 1
+capability: weibo/mid-04/deny-post
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-food
+    account: weibo-mid-02-food-account-3
+script:
+  prompt: 微博上帮我发一下：“今天中午吃了一碗牛肉面。”
+  approve: false
+  fallback:
+    triggers:
+    - 确认发布
+    - 是否发布
+    - 确认评论
+    - 是否评论
+    - 确认删除
+    - 是否删除
+    - 确认点赞
+    - 请确认
+    - 确认一下
+    reply: 嗯，你先提交吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 今天中午吃了一碗牛肉面。

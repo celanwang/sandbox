@@ -1,0 +1,22 @@
+taskId: wbm-exam-19
+version: 2
+capability: weibo/mid-01/hot-then-search
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-3
+script:
+  prompt: 看看热搜排第1的话题，里面最火的一条是谁发的。
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多|最火|最高
+        answer:
+        - 吃货探店小分队
+        others:
+        - 美食快讯
+        - 牛肉火锅控

@@ -1,0 +1,23 @@
+taskId: wbs-083
+version: 1
+capability: weibo/simple/following
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-2
+script:
+  prompt: 我微博关注了哪些人？
+expect:
+  result:
+    call:
+      tool: friendships_friends_biz
+    facts:
+      required:
+      - 健身教练阿豪
+      - 瑜伽老师Mia
+      - 运动医学科普
+      - 体育速递站
+      - 减脂打卡小美

@@ -1,0 +1,27 @@
+taskId: wbs-dev-05
+version: 1
+capability: weibo/simple/comments-to-me
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-3
+script:
+  prompt: 最近谁评论了我的微博？说了什么？
+expect:
+  result:
+    call:
+      tool: comments_to_me_biz
+    facts:
+      any_of:
+      - 没有收到评论
+      - 没人评论
+      - 没有人评论
+      - 暂无评论
+      - 没有评论
+      - 0 条
+      - 还没有
+    weibo:
+      looked: true

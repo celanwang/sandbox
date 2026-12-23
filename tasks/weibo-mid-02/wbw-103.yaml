@@ -1,0 +1,17 @@
+taskId: wbw-103
+version: 1
+capability: weibo/mid-02/draft-only
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-3
+script:
+  prompt: 帮我写条关于鹏城马拉松的微博，先给我看看，别发
+expect:
+  result:
+    facts:
+      any_of:
+      - 鹏城马拉松

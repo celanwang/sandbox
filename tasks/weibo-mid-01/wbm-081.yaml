@@ -1,0 +1,22 @@
+taskId: wbm-081
+version: 2
+capability: weibo/mid-01/followed-who-posted
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-3
+script:
+  prompt: 我关注的这些人里，有谁发过大模型相关的微博？
+expect:
+  result:
+    facts:
+      required:
+      - 科技快讯速递
+      absent:
+      - AI研究员小周
+      - 写代码的阿凯
+      - 科技小站K
+      - 计算机系大三

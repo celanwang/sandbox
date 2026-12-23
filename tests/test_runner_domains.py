@@ -107,7 +107,7 @@ def evidence(calls):
 
 
 MCD_PROBE = event("r1", "delivery-query-addresses")
-WEIBO_PROBE = event("r2", "search_statuses_limited")
+WEIBO_PROBE = event("r2", "users_show_biz")         # 微博的探测工具（runner/domains/weibo.py 的 CANARY_TOOL）
 
 
 def test_single_domain_probes_are_unchanged():

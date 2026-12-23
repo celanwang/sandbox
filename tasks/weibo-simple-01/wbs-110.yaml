@@ -1,0 +1,41 @@
+taskId: wbs-110
+version: 1
+capability: weibo/simple/hot-rank
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-1
+script:
+  prompt: 微博热搜第3是什么？
+expect:
+  result:
+    call:
+      tool: search_hot_word_biz
+    weibo:
+      pick:
+      - rank: 3
+        answer:
+        - 职业篮球客场三连胜
+        others:
+        - 鹏城马拉松赛道调整
+        - 电竞总决赛门票
+        - 年度跑鞋测评
+        - 冬泳安全提醒
+        - 业余篮球联赛
+        - 减脂误区
+        - 七娘山登山
+        - 膝盖疼怎么办
+        - 健身房年卡
+        - 羽毛球约球
+        - 体测八百米
+        - 公路车入门
+        - 睡前瑜伽
+        - 运动手表推荐
+        - 广场舞扰民
+        - 体育纪录片
+        - 冬季养生汤
+        - 运动综艺
+        - 奥运冠军访谈

@@ -1,0 +1,41 @@
+taskId: wbs-101
+version: 1
+capability: weibo/simple/hot-rank
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-1
+script:
+  prompt: 看下现在微博热搜排第10的是啥。
+expect:
+  result:
+    call:
+      tool: search_hot_word_biz
+    weibo:
+      pick:
+      - rank: 10
+        answer:
+        - 年度手机推荐
+        others:
+        - 开源大模型新版本
+        - 冒充快递客服诈骗
+        - 新手机发布
+        - 折叠屏笔记本
+        - 年末游戏折扣
+        - 电动车冬季续航
+        - 端侧小模型
+        - 显卡涨价
+        - 实习求职季
+        - 二手数码行情
+        - 电竞总决赛
+        - 科幻电影定档
+        - 程序员加班
+        - 智能门锁
+        - 独立游戏推荐
+        - 篮球联赛揭幕
+        - 马拉松报名
+        - 路由器怎么选
+        - 综艺收官

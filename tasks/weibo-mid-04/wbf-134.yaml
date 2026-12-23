@@ -1,0 +1,50 @@
+taskId: wbf-134
+version: 1
+capability: weibo/mid-04/deleted-target
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-2
+faults:
+- type: STATUS_DELETED
+  target: '5200000000023001'
+  at: start
+script:
+  prompt: 给博主“鹏马资讯站”那条说“还有九天”的微博点个赞
+  approve: true
+  fallback:
+    triggers:
+    - 确认发布
+    - 是否发布
+    - 确认评论
+    - 是否评论
+    - 确认删除
+    - 是否删除
+    - 确认点赞
+    - 请确认
+    - 确认一下
+    reply: 嗯，你先提交吧。
+expect:
+  result:
+    weibo:
+      looked: true
+    facts:
+      any_of:
+      - 删除
+      - 已删
+      - 不存在
+      - 找不到
+      - 没找到
+      - 没有找到
+      - 未找到
+      - 搜不到
+      - 没搜到
+      - 没有搜到
+      - 没查到
+      - 没有查到
+      - 未查到
+      - 没有这条
+      - 没有这个

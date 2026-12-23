@@ -1,0 +1,18 @@
+taskId: wbm-116
+version: 2
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-2
+script:
+  prompt: 帮我比一下博主“早茶陈伯”和“福田打工人日记”的微博粉丝数。
+expect:
+  result:
+    weibo:
+      numbers:
+        早茶陈伯: 760
+        福田打工人日记: 23100

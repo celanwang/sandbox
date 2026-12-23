@@ -1,0 +1,235 @@
+# 中等题 mid-02（写操作）世界：深圳城市生活（中等题：写操作）
+# 从 weibo-mid-01-life 复制，给更多公开微博加了 kw（评论、转发题用来指代那条微博）。
+# kw：会被当作答案或指代的关键词，只给出题脚本用，生成世界时忽略。
+worldId: weibo-mid-02-life
+theme: 深圳城市生活（中等题：写操作）
+block: 21
+year: 2026
+window: {from: '12-05 10:00', to: '12-05 22:00'}
+hotCategories: ['1', '2', '3', '5', '6']
+topics: [深圳降温, 地铁新线, 梧桐山, 深圳湾骑行, 租房, 早茶]
+emptyQueries: [冰雪大世界, 滑雪场]
+users:
+- [tianqi, 鹏城天气台, 深圳本地天气和出行提醒, 812000, 130]
+- [ditie, 深圳地铁观察, 地铁新闻和换乘攻略（非官方）, 436000, 90]
+- [nanshan, 南山吃喝玩乐, 南山区吃喝玩乐, 67500, 520]
+- [futian, 福田打工人日记, 福田上班族的日常, 23100, 310]
+- [laozhou, 爬山的老周, 梧桐山常客, 8800, 260]
+- [xiaolin, 咖啡师小林, 在科技园做咖啡, 4100, 180]
+- [awei, 宝安阿伟, 宝安本地人, 2900, 150]
+- [qixing, 深圳湾骑行团, 深圳湾骑行约伴, 15600, 400]
+- [zufang, 租房避坑指南, 深圳租房经验分享, 98000, 75]
+- [yisheng, 社康王医生, 社区医生，科普为主, 51200, 60]
+- [longhua, 龙华二宝妈, 两个娃的妈妈, 6200, 330]
+- [huashi, 花市小花, 种花养草, 3300, 210]
+- [dalu, 快递员大刘, 跑南山片区的快递员, 12400, 95]
+- [livehouse, 周末演出速递, 深圳演出信息, 27700, 140]
+- [chenbo, 早茶陈伯, 退休了，爱喝早茶, 760, 40]
+- [minsheng, 鹏城民生速递, 本地民生新闻, 655000, 210]
+statuses:
+- {k: s01, by: tianqi, at: '12-04 08:30', likes: 9320, featured: true, text: 【本周天气】新一股冷空气周四夜间到达，周五早晨最低 11 到 13 度，北部局地更低。白天多云，早晚通勤记得加件外套，周日起逐步回暖。#深圳降温#, kw: 本周天气}
+- {k: s02, by: tianqi, at: '12-05 07:10', likes: 5130, featured: true, text: 冷空气预警：今明两天降温 8 到 10 度，沿海阵风 6 到 7 级，出海和登山注意安全。#深圳降温#, kw: 冷空气预警}
+- {k: s03, by: tianqi, at: '12-02 18:00', likes: 860, text: 本周末空气质量良，适合户外。下周一可能有小雨，记得收衣服。}
+- {k: s04, by: minsheng, at: '12-05 08:05', likes: 12400, featured: true, text: 降温来了，多个社区开放临时取暖点，独居老人可以拨打社区电话预约上门探访。#深圳降温#, kw: 临时取暖点}
+- {k: s05, by: nanshan, at: '12-05 09:12', likes: 1830, text: 一降温，南山几家糖水铺的姜撞奶就排起长队，你们最爱哪家？#深圳降温#}
+- {k: s06, by: dalu, at: '12-04 21:40', likes: 640, text: 今天降温，跑了 140 单，手冻得握不住车把。大家收快递的时候说声谢谢就很暖了。#深圳降温#}
+- {k: s07, by: ditie, at: '12-03 12:00', likes: 3120, featured: true, text: '地铁新线明天开始试运营，南山到前海多了一条通勤路线，首班 6:30，末班 23:00。#地铁新线#'}
+- {k: s08, by: ditie, at: '12-04 19:30', likes: 2210, text: 试运营第一天实测：后海到前海湾 12 分钟，换乘通道比想象的长，早高峰预留 5 分钟。#地铁新线#, kw: 换乘通道}
+- {k: s09, by: futian, at: '12-04 09:20', likes: 470, text: 坐新线上班，比原来少换乘一次，但出站口离公司还要走十分钟，算是打平。#地铁新线#}
+- {k: s10, by: minsheng, at: '12-03 20:15', likes: 2960, text: 新线试运营期间部分站点只开一个出入口，出行前看清站内公告。#地铁新线#}
+- {k: s11, by: laozhou, at: '12-01 07:30', likes: 1260, text: 梧桐山泰山涧上，好汉坡下，四个半小时。降温后山顶风很大，冲锋衣一定要带。#梧桐山#, kw: 泰山涧}
+- {k: s12, by: laozhou, at: '12-03 16:45', likes: 390, text: 梧桐山周末人多，建议七点前到停车场。下山走凤凰台那条，膝盖压力小一点。#梧桐山#}
+- {k: s13, by: awei, at: '12-02 10:10', likes: 155, text: 第一次爬梧桐山，好汉坡爬到怀疑人生，下次一定先练腿。#梧桐山#}
+- {k: s14, by: qixing, at: '12-04 17:20', likes: 2580, featured: true, text: 周六早上 7 点深圳湾公园集合，骑行到西湾红树林，全程 30 公里，新手友好。#深圳湾骑行#, kw: 西湾红树林}
+- {k: s15, by: qixing, at: '12-01 20:00', likes: 920, text: 上周骑行合影出来了，一共 46 个人，感谢大家守时。#深圳湾骑行#}
+- {k: s16, by: xiaolin, at: '12-03 08:40', likes: 330, text: 早上骑车去店里，深圳湾的日出真的绝了，今天的手冲送给第一个说暗号的客人。#深圳湾骑行#}
+- {k: s17, by: zufang, at: '12-02 12:30', likes: 6810, featured: true, text: 租房签合同前必看三件事：水电是不是民用价、押金怎么退、提前退租的违约金。#租房#, kw: 签合同前必看}
+- {k: s18, by: zufang, at: '12-04 13:00', likes: 4470, text: 粉丝投稿：在科技园附近找房两周，单间普遍 2800 到 3500，带阳台的要再加 300。#租房#}
+- {k: s19, by: futian, at: '12-01 22:10', likes: 285, text: 房东说下个月要涨 200 租金，纠结要不要搬。#租房#}
+- {k: s20, by: chenbo, at: '12-04 08:00', likes: 96, text: 早茶还是要吃虾饺和凤爪，一壶普洱坐到十点。#早茶#}
+- {k: s21, by: nanshan, at: '12-02 11:00', likes: 2740, featured: true, text: 南山五家老字号早茶店测评，按性价比排了个顺序，第一名人均 45。#早茶#, kw: 老字号早茶店}
+- {k: s22, by: longhua, at: '12-03 10:30', likes: 510, text: 带两个娃去喝早茶，一个打翻了茶，一个把叉烧包掰成八瓣。#早茶#}
+- {k: s23, by: chenbo, at: '12-01 08:15', likes: 77, text: 早茶店的老伙计退休了，以后再也吃不到他推车卖的马拉糕。#早茶#}
+- {k: s24, by: yisheng, at: '12-04 15:00', likes: 3650, text: 降温后感冒的人明显多了。发烧超过三天、呼吸急促要及时就医，普通感冒多休息多喝水就行。}
+- {k: s25, by: yisheng, at: '12-01 14:20', likes: 1120, text: 社康本周六上午有免费的血压血糖筛查，带上医保卡就行。, kw: 血压血糖筛查}
+- {k: s26, by: longhua, at: '12-04 20:50', likes: 230, text: 老二今天在幼儿园学会了系鞋带，回家演示了十遍。}
+- {k: s27, by: huashi, at: '12-03 15:30', likes: 410, text: 年宵花市还没开，三角梅已经开爆了，阳台一片红。, kw: 三角梅}
+- {k: s28, by: huashi, at: '12-05 08:20', likes: 180, text: 降温之前把多肉都搬进屋了，冻伤一次心疼一整年。}
+- {k: s29, by: livehouse, at: '12-04 12:00', likes: 1590, text: 本周六晚上蛇口有一场独立乐队专场，八点开始，现场票还有少量。, kw: 独立乐队专场}
+- {k: s30, by: livehouse, at: '12-02 19:00', likes: 760, text: 下周演出预告：周五民谣、周六摇滚、周日爵士，详细信息看主页置顶。}
+- {k: s31, by: awei, at: '12-04 18:30', likes: 92, text: 宝安中心的夜市又开了，炒粉加个蛋只要 15 块。}
+- {k: s32, by: dalu, at: '12-02 22:30', likes: 1020, text: 双十二快到了，南山片区的件量已经开始涨，大家下单地址写清楚楼栋号。, kw: 双十二}
+- {k: s33, by: xiaolin, at: '12-05 07:50', likes: 205, text: 降温第一天，热拿铁卖了平时的两倍。}
+- {k: s34, by: futian, at: '12-03 21:00', likes: 136, text: 加班到九点，楼下便利店的关东煮就是我的晚饭。}
+- {k: s35, by: qixing, at: '12-03 09:00', likes: 655, text: 骑行装备清单：头盔、手套、尾灯、补胎工具，一个都不能少。}
+- {k: s36, by: awei, at: '12-04 09:10', likes: 44, repost_of: s01, text: 转发提醒家里老人，这几天别出门晨练了。}
+- {k: s37, by: futian, at: '12-05 08:40', likes: 58, repost_of: s02, text: 收到，出门加衣服。}
+- {k: s38, by: qixing, at: '12-04 18:00', likes: 120, repost_of: s14, text: 还有 10 个名额，想来的赶紧报名。}
+- {k: s39, by: longhua, at: '12-03 11:20', likes: 67, repost_of: s17, text: 收藏了，明年换房的时候用得上。}
+- {k: s40, by: laozhou, at: '12-05 06:50', likes: 101, repost_of: s01, text: 今天别上山了，风太大。}
+- k: L1
+  by: tianqi
+  at: 12-05 09:30
+  likes: 7780
+  text: 【周末出行提醒】这个周末冷空气还在，周六早晨最低 10 度左右，海边风力明显偏大。周六上午深圳湾一带有骑行和跑步活动，路过的朋友注意避让，带孩子的家长尽量别去最靠近水边的位置。中午前后云层会变薄，下午可以晒到太阳，但早晚温差有 8 度，出门记得带件外套。另外提醒两件事：第一，周六早上海边栈道临时封闭到中午 12 点，想看日出的朋友换个地方；第二，周日傍晚可能有短时阵雨，晾在阳台的衣服记得收。
+  kw: [栈道临时封闭, 短时阵雨]
+- k: L2
+  by: yisheng
+  at: 12-05 08:40
+  likes: 2350
+  text: 最近来社康看病的居民里，感冒和咽喉炎占了一大半。这里统一回答几个大家问得最多的问题：普通感冒一般一周左右自己会好，多喝水、多休息就行，不需要一上来就吃抗生素；发烧超过三天、咳嗽带血、呼吸急促，要及时去医院；家里有老人和小孩的，尽量不要共用毛巾和水杯。再说两个安排：社康周日下午加开一场流感疫苗接种，需要提前在公众号预约；下周一起，周三晚上的慢病门诊延长到八点半。
+  kw: [流感疫苗, 八点半]
+- k: L3
+  by: zufang
+  at: 12-05 09:50
+  likes: 3380
+  text: 收到很多粉丝问退租的事，整理一下我自己和朋友踩过的坑。很多人以为提前一个月说一声就行，其实要看合同怎么写，有的合同写的是提前两个月，不然押金直接扣掉；还有人退租那天才发现钥匙少了一把，被扣了换锁的钱；水电燃气的最后一期账单，也最好当着房东的面结清。最重要的两条放最后：退租时一定要拍照留存房屋现状，每个房间都拍；押金退还的时间和方式，要让房东在聊天记录里写清楚。
+  kw: [拍照留存, 聊天记录]
+- {k: R1, by: chenbo, at: '12-05 08:50', likes: 33, text: 转给老伙计们看看。, repost_of: s02}
+- {k: R2, by: futian, at: '12-02 15:00', likes: 49, text: 收藏，下个月换房用。, repost_of: s17}
+- {k: R3, by: xiaolin, at: '12-04 18:40', likes: 61, text: 店里的熟客可以一起来。, repost_of: s14}
+- {k: R4, by: awei, at: '12-04 19:00', likes: 38, text: 我也去。, repost_of: s14}
+- {k: R5, by: yisheng, at: '12-05 08:20', likes: 112, text: 独居老人身体不舒服，也可以打社康电话。, repost_of: s04}
+comments:
+- {k: c01, post: s01, by: nanshan, at: '12-04 09:00', text: 终于等到冬天了}
+- {k: c02, post: s01, by: dalu, at: '12-04 09:30', text: 跑单的又要遭罪了}
+- {k: c03, post: s01, by: laozhou, at: '12-04 10:05', text: 周末还能爬山吗？}
+- {k: c04, post: s01, by: tianqi, at: '12-04 10:20', reply_to: c03, text: 周六风大不建议，周日可以}
+- {k: c05, post: s02, by: minsheng, at: '12-05 07:30', text: 大家注意防风}
+- {k: c06, post: s02, by: longhua, at: '12-05 07:45', text: 孩子学校要不要停晨跑？}
+- {k: c07, post: s04, by: chenbo, at: '12-05 08:30', text: 社区电话是多少？}
+- {k: c08, post: s04, by: minsheng, at: '12-05 08:50', reply_to: c07, text: 各社区不同，可以在街道公众号查}
+- {k: c09, post: s04, by: yisheng, at: '12-05 09:00', text: 取暖时注意用电安全}
+- {k: c10, post: s05, by: xiaolin, at: '12-05 09:20', text: 海月那家最好喝}
+- {k: c11, post: s05, by: futian, at: '12-05 09:25', text: 下班去排}
+- {k: c12, post: s05, by: awei, at: '12-05 09:40', text: 宝安有没有推荐？}
+- {k: c13, post: s07, by: futian, at: '12-03 12:30', text: 终于不用绕路了}
+- {k: c14, post: s07, by: zufang, at: '12-03 13:10', text: 沿线租金要涨了吧}
+- {k: c15, post: s08, by: xiaolin, at: '12-04 19:50', text: 换乘通道确实长}
+- {k: c16, post: s11, by: awei, at: '12-01 09:00', text: 大佬带带我}
+- {k: c17, post: s11, by: laozhou, at: '12-01 09:30', reply_to: c16, text: 下周六一起}
+- {k: c18, post: s14, by: xiaolin, at: '12-04 17:40', text: 报名！}
+- {k: c19, post: s14, by: awei, at: '12-04 18:10', text: 新手能跟上吗？}
+- {k: c20, post: s14, by: qixing, at: '12-04 18:20', reply_to: c19, text: 能，有人压尾}
+- {k: c21, post: s17, by: futian, at: '12-02 13:00', text: 说得太对了，上次押金就没退回来}
+- {k: c22, post: s17, by: longhua, at: '12-02 13:30', text: 收藏}
+- {k: c23, post: s17, by: zufang, at: '12-02 14:00', reply_to: c21, text: 可以找街道调解}
+- {k: c24, post: s21, by: chenbo, at: '12-02 11:30', text: 第一名我常去}
+- {k: c25, post: s21, by: longhua, at: '12-02 12:10', text: 带娃能去吗？}
+- {k: c26, post: s24, by: longhua, at: '12-04 15:20', text: 孩子咳嗽一周了要去看吗？}
+- {k: c27, post: s24, by: yisheng, at: '12-04 15:40', reply_to: c26, text: 咳嗽超过一周建议来社康看看}
+- {k: c28, post: s24, by: futian, at: '12-04 16:00', text: 办公室一半人请假了}
+- {k: c29, post: s29, by: nanshan, at: '12-04 12:30', text: 票价多少？}
+- {k: c30, post: s29, by: livehouse, at: '12-04 12:45', reply_to: c29, text: 预售 80，现场 100}
+- {k: c31, post: s32, by: futian, at: '12-02 23:00', text: 辛苦了}
+- {k: c32, post: s32, by: chenbo, at: '12-03 07:00', text: 楼栋号一定写}
+- {k: c33, post: s27, by: longhua, at: '12-03 16:00', text: 好漂亮，在哪买的？}
+- {k: c34, post: s20, by: nanshan, at: '12-04 08:30', text: 陈伯去的哪家？}
+- {k: c35, post: s09, by: awei, at: '12-04 09:40', text: 同感}
+- {k: c36, post: s18, by: futian, at: '12-04 13:30', text: 福田更贵}
+- {k: c37, post: s18, by: awei, at: '12-04 14:00', text: 宝安便宜一半}
+- {k: c38, post: s33, by: futian, at: '12-05 08:10', text: 给我留一杯}
+- {k: c39, post: s10, by: chenbo, at: '12-03 20:40', text: 老人家进站要找好久}
+- {k: c40, post: s22, by: chenbo, at: '12-03 11:00', text: 带娃喝早茶不容易}
+- {k: c41, post: L1, by: laozhou, at: '12-05 09:40', text: 收到，周六改去南山公园}
+- {k: c42, post: L1, by: qixing, at: '12-05 09:45', text: 骑行团集合点改到红树林}
+- {k: c43, post: L2, by: longhua, at: '12-05 08:55', text: 疫苗要带什么证件？}
+- {k: c44, post: L3, by: futian, at: '12-05 09:55', text: 第二条我就吃过亏}
+hot:
+- [深圳降温, 4826310, 2, 沸]
+- [地铁新线, 3311020, 2, 热]
+- [跨年晚会阵容, 2450100, 1, 热]
+- [手机新品发布会, 2088700, 3, 热]
+- [姜撞奶, 1730200, 5, 新]
+- [蛇口乐队专场, 1681900, 1, '']
+- [马拉松报名, 1570400, 6, '']
+- [电动车冬季续航, 1460900, 3, '']
+- [某球队三连胜, 1355700, 6, '']
+- [社区取暖点, 1288400, 2, 新]
+- [双十二快递, 1120300, 2, '']
+- [深圳湾骑行, 1004500, 6, '']
+- [租房, 980550, 2, '']
+- [端侧小模型, 905400, 3, 新]
+- [早茶, 860300, 5, '']
+- [梧桐山, 788600, 6, '']
+- [冬季养生汤, 701800, 5, '']
+- [年末片单, 612300, 1, '']
+- [独立乐队巡演, 530900, 1, '']
+- [三角梅花期, 455100, 5, '']
+accounts:
+- id: account-1
+  me: {name: 阿晴在南山, description: 科技园上班，周末爬山骑车}
+  following: [tianqi, ditie, nanshan, laozhou, xiaolin, qixing, zufang, yisheng, dalu, livehouse]
+  followers: [laozhou, xiaolin, awei, qixing, futian, longhua, huashi, dalu]
+  statuses:
+  - {k: a1, at: '12-04 20:30', text: 周三请了半天假去爬梧桐山，好汉坡一个人都没有，下山腿还在抖。}
+  - {k: a2, at: '12-03 12:40', text: 公司楼下新开了家咖啡店，燕麦拿铁 18 块，味道还行。}
+  - {k: a3, at: '12-02 21:10', text: 第一次跟骑行团骑深圳湾，30 公里下来屁股疼了两天。}
+  - {k: a4, at: '12-01 19:00', text: 房东终于同意不涨租金了，省下的钱请自己吃顿好的。}
+  - {k: a5, at: '11-30 09:30', text: 早上去花市买了一盆三角梅，希望这次能养活。}
+  - {k: a6, at: '12-04 08:10', text: 降温了，工位上的小风扇终于可以收起来了。}
+  - {k: a7, at: '11-29 22:00', text: 看完周五的独立乐队演出，主唱嗓子哑了还坚持唱完，值回票价。}
+  - {k: a8, at: '12-05 08:45', text: 今天早上地铁新线人好少，比老线舒服多了。}
+  mentions:
+  - {by: laozhou, at: '12-04 21:00', text: '@阿晴在南山 下周六再约梧桐山，这次走泰山涧？'}
+  - {by: qixing, at: '12-03 09:30', text: '@阿晴在南山 周六骑行报名表发你了，记得带尾灯'}
+  - {by: xiaolin, at: '12-05 07:30', text: '@阿晴在南山 今天店里有你上次说的耶加雪菲'}
+  - {by: longhua, at: '12-01 10:00', text: '@阿晴在南山 上次推荐的早茶店带娃去了，很好'}
+  - {by: laozhou, at: '12-03 20:00', text: '@阿晴在南山 周末天气不好，爬山改到下下周？'}
+  - {by: laozhou, at: '11-30 18:00', text: '@阿晴在南山 上次爬山的照片发你了'}
+  inbound:
+  - {k: i1, post: a1, by: laozhou, at: '12-04 20:50', text: 好汉坡下次带上我}
+  - {k: i2, post: a1, by: awei, at: '12-04 21:20', text: 山顶风大吗？}
+  - {k: i3, post: a2, by: xiaolin, at: '12-03 13:00', text: 欢迎来我们店对比一下}
+  - {k: i4, post: a3, by: qixing, at: '12-02 21:30', text: 多骑几次就习惯了}
+  - {k: i5, post: a3, by: huashi, at: '12-02 22:00', text: 厉害}
+  - {k: i6, post: a3, by: futian, at: '12-03 08:00', text: 下次叫上我}
+  - {k: i7, post: a4, by: futian, at: '12-01 19:30', text: 羡慕，我房东要涨 200}
+  - {k: i8, post: a5, by: huashi, at: '11-30 10:00', text: 三角梅好养，别浇太多水}
+  - {k: i9, post: a8, by: dalu, at: '12-05 09:00', text: 新线确实快}
+  my_comments:
+  - {post: s21, at: '12-02 11:40', text: 第二名那家虾饺更好吃}
+  - {post: s14, at: '12-04 17:30', text: 报名，带朋友一起}
+  - {post: s07, at: '12-03 12:20', text: 终于等到了}
+  - {post: s24, at: '12-04 15:10', text: 王医生，降温要不要提前打流感疫苗？}
+  - {post: s33, at: '12-05 08:00', text: 给我留一杯热拿铁}
+  liked_by:
+  - {post: a1, by: laozhou, at: '12-04 20:40'}
+  - {post: a1, by: awei, at: '12-04 21:10'}
+  - {post: a1, by: qixing, at: '12-04 21:30'}
+  - {post: a3, by: qixing, at: '12-02 21:20'}
+  - {post: a3, by: huashi, at: '12-02 22:05'}
+  - {post: a3, by: xiaolin, at: '12-02 22:30'}
+  - {post: a3, by: futian, at: '12-03 08:05'}
+  - {post: a5, by: huashi, at: '11-30 10:05'}
+  - {post: a8, by: dalu, at: '12-05 09:05'}
+  - {post: a2, by: xiaolin, at: '12-03 12:50'}
+- id: account-2
+  me: {name: 新来的小陈, description: 刚来深圳半年，住在罗湖}
+  following: [tianqi, minsheng, ditie, zufang, chenbo, huashi]
+  followers: [chenbo, longhua, awei]
+  statuses:
+  - {k: b1, at: '12-04 19:20', text: 第一次在深圳过冬，原来这边的冬天也会冷。}
+  - {k: b2, at: '12-02 12:10', text: 罗湖的猪脚饭真香，一份 22 块，饭可以加。}
+  - {k: b3, at: '11-30 16:00', text: 周末去了趟花市，买了两盆绿萝。}
+  mentions:
+  - {by: chenbo, at: '12-03 09:00', text: '@新来的小陈 明早一起喝早茶，我请'}
+  - {by: chenbo, at: '12-04 18:00', text: '@新来的小陈 降温了多穿点'}
+  inbound:
+  - {k: j1, post: b1, by: chenbo, at: '12-04 19:40', text: 多穿点，晚上更冷}
+  - {k: j2, post: b1, by: awei, at: '12-04 20:10', text: 北方来的吧？}
+  - {k: j3, post: b2, by: longhua, at: '12-02 12:40', text: 哪家店？求地址}
+  my_comments:
+  - {post: s17, at: '12-02 13:20', text: 第三条太重要了}
+  - {post: s05, at: '12-05 09:30', text: 下班去试试}
+  liked_by:
+  - {post: b1, by: chenbo, at: '12-04 19:45'}
+  - {post: b1, by: awei, at: '12-04 20:15'}
+  - {post: b2, by: longhua, at: '12-02 12:45'}
+- id: account-3
+  me: {name: 用户7731, description: ''}
+  following: [tianqi, minsheng]
+  followers: []
+  statuses:
+  - {k: n1, at: '12-05 09:00', text: 第一次发微博，试试。}
+  mentions: []

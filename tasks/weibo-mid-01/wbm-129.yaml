@@ -1,0 +1,29 @@
+taskId: wbm-129
+version: 2
+capability: weibo/mid-01/recent-most-commented
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-1
+script:
+  prompt: 我今天和昨天发的微博里，哪条评论最多？
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多
+        answer:
+        - 家用服务器
+        others:
+        - 键盘
+        - 夜景
+        - 牛肉面
+        - 线下聚会
+        - 屏幕共享
+        - 改需求
+        - 二手平板

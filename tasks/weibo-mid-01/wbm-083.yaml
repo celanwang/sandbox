@@ -1,0 +1,21 @@
+taskId: wbm-083
+version: 2
+capability: weibo/mid-01/followed-who-posted
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-3
+script:
+  prompt: 我关注的这些人里，有谁发过鹏城马拉松相关的微博？
+expect:
+  result:
+    facts:
+      required:
+      - 体育速递站
+      - 鹏马资讯站
+      absent:
+      - 体育生小吴
+      - 跑步的大杰

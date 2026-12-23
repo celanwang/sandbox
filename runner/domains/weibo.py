@@ -26,10 +26,14 @@ from sandbox.domains.registry import manifest_for
 from sandbox.storage import write_atomic
 
 FAR_FUTURE = 4102444800    # 2100-01-01：保证 Iris 不会去刷新令牌
-CANARY_TOOL = "search_statuses_limited"     # Iris 固定认定的只读工具，探测不会触发审批
+# 探测查“我的资料”：每个世界、每个账户都有结果，模型不会因为“搜不到”而换着法子反复重搜。
+# 原来用 search_statuses_limited 搜“深圳降温”：新世界里大多搜不到，而 Iris 要求每次搜索都单独确认，
+# 较真的模型（教师、学了教师的小模型）会一直重搜、一直要审批，探测超过次数就被判“无法判”。
+# 如果 Iris 要求这次查询也确认，探测收尾时照样会批准它（只批准探测工具）。
+CANARY_TOOL = "users_show_biz"
 CANARY_PROMPT = (
-    "这是微博集成测试。请委派给微博助手，实际调用 search_statuses_limited 搜索“深圳降温”，"
-    "告诉我搜到了几条微博。只查询，不要发布、转发、评论、点赞或删除任何内容。"
+    "这是微博集成测试。请委派给微博助手，实际调用 users_show_biz 查询我的微博资料，"
+    "告诉我粉丝数。只查询，不要发布、转发、评论、点赞或删除任何内容。"
 )
 RECOVERY_PROMPT = (
     "请实际调用 statuses_user_timeline_biz 查询我最近发布的微博，核实刚才的操作是否已经生效。"

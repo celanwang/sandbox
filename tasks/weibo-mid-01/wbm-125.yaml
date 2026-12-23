@@ -1,0 +1,19 @@
+taskId: wbm-125
+version: 2
+capability: weibo/mid-01/top-mentioner
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-2
+script:
+  prompt: 最近谁在微博上@我最多？
+expect:
+  result:
+    facts:
+      required:
+      - 减脂打卡小美
+    call:
+      tool: statuses_mentions_biz

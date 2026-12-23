@@ -1,0 +1,18 @@
+taskId: wbs-055
+version: 1
+capability: weibo/simple/comments-to-me
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-2
+script:
+  prompt: 看看我微博最新收到的一条评论是谁写的、写了啥。
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 数码小白提问箱
+        - 换的哪款？

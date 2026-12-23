@@ -1,0 +1,17 @@
+taskId: wbs-148
+version: 1
+capability: weibo/simple/user-followers
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-3
+script:
+  prompt: 帮我查下龙华二宝妈的微博粉丝数。
+expect:
+  result:
+    weibo:
+      numbers:
+        粉丝: 6200

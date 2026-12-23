@@ -1,0 +1,104 @@
+{
+  "taskSetId": "weibo-mid-01-dev",
+  "count": 10,
+  "description": "微博中等题 mid-01 开发集：每个题型 1 道，和练习题不重复，不进训练",
+  "generator": "runner/taskgen/weibo_mid01.py",
+  "seed": 0,
+  "worlds": [
+    "weibo-mid-01-life",
+    "weibo-mid-01-sport",
+    "weibo-mid-01-tech"
+  ],
+  "tasks": [
+    {
+      "taskId": "wbm-dev-01",
+      "template": "latest-likes",
+      "phrasing": 1,
+      "world": "weibo-mid-01-tech",
+      "account": "weibo-mid-01-tech-account-1",
+      "slot": "tech:二手数码贩子",
+      "steps": 2
+    },
+    {
+      "taskId": "wbm-dev-02",
+      "template": "who-commented-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-01-tech",
+      "account": "weibo-mid-01-tech-account-2",
+      "slot": "tech-account-2:月亮",
+      "steps": 2
+    },
+    {
+      "taskId": "wbm-dev-03",
+      "template": "reposters",
+      "phrasing": 1,
+      "world": "weibo-mid-01-sport",
+      "account": "weibo-mid-01-sport-account-3",
+      "slot": "sport:运动装备测评:年度跑鞋测评",
+      "steps": 3
+    },
+    {
+      "taskId": "wbm-dev-04",
+      "template": "hot-then-search",
+      "phrasing": 1,
+      "world": "weibo-mid-01-tech",
+      "account": "weibo-mid-01-tech-account-3",
+      "slot": "tech:9",
+      "steps": 2
+    },
+    {
+      "taskId": "wbm-dev-05",
+      "template": "latest-comments",
+      "phrasing": 1,
+      "world": "weibo-mid-01-tech",
+      "account": "weibo-mid-01-tech-account-1",
+      "slot": "tech:网络安全提醒",
+      "steps": 3
+    },
+    {
+      "taskId": "wbm-dev-06",
+      "template": "followed-who-posted",
+      "phrasing": 1,
+      "world": "weibo-mid-01-sport",
+      "account": "weibo-mid-01-sport-account-1",
+      "slot": "sport-account-1:篮球联赛",
+      "steps": 2
+    },
+    {
+      "taskId": "wbm-dev-07",
+      "template": "compare-fans",
+      "phrasing": 1,
+      "world": "weibo-mid-01-tech",
+      "account": "weibo-mid-01-tech-account-1",
+      "slot": "tech:科技快讯速递:写代码的阿凯",
+      "steps": 2
+    },
+    {
+      "taskId": "wbm-dev-08",
+      "template": "top-mentioner",
+      "phrasing": 1,
+      "world": "weibo-mid-01-life",
+      "account": "weibo-mid-01-life-account-2",
+      "slot": "life-account-2",
+      "steps": 1
+    },
+    {
+      "taskId": "wbm-dev-09",
+      "template": "recent-most-commented",
+      "phrasing": 1,
+      "world": "weibo-mid-01-tech",
+      "account": "weibo-mid-01-tech-account-1",
+      "slot": "tech-account-1:2",
+      "steps": 1
+    },
+    {
+      "taskId": "wbm-dev-10",
+      "template": "long-post",
+      "phrasing": 1,
+      "world": "weibo-mid-01-sport",
+      "account": "weibo-mid-01-sport-account-2",
+      "slot": "sport:减脂打卡小美",
+      "steps": 2
+    }
+  ]
+}

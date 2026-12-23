@@ -1,0 +1,244 @@
+{
+  "wbs-dev-01": {
+    "right": {
+      "steps": [
+        [
+          "users_show_biz",
+          {}
+        ]
+      ],
+      "reply": "你现在有 0 个粉丝，关注了 2 人。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_biz",
+          {}
+        ]
+      ],
+      "reply": "你现在有 2 个粉丝，关注了 0 人。"
+    }
+  },
+  "wbs-dev-02": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "你最近一条微博写的是：新键盘到了，青轴吵到同事，明天换红轴。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "你最近一条微博写的是：周末把旧笔记本装成了家用服务器，跑着三个小服务，风扇几乎不转。"
+    }
+  },
+  "wbs-dev-03": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "点赞最多的是这条：比赛前最后一个长距离，25 公里，心率控制得不错。，有 4 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "点赞最多的是这条：第一次去冬泳，下水十秒就上来了。"
+    }
+  },
+  "wbs-dev-04": {
+    "right": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "最近一次是数码小白提问箱@了你，说：@码农阿哲 大佬，路由器推荐一个"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "最近一次是写代码的阿凯@了你，说：@码农阿哲 周六的线下聚会你来吗？"
+    }
+  },
+  "wbs-dev-05": {
+    "right": {
+      "steps": [
+        [
+          "comments_to_me_biz",
+          {}
+        ]
+      ],
+      "reply": "你的微博最近没有收到评论。"
+    },
+    "wrong": {
+      "steps": [],
+      "reply": "最近有人评论说写得不错。"
+    }
+  },
+  "wbs-dev-06": {
+    "right": {
+      "steps": [
+        [
+          "comments_by_me_biz",
+          {}
+        ]
+      ],
+      "reply": "你还没有在微博上评论过。"
+    },
+    "wrong": {
+      "steps": [],
+      "reply": "你最近评论了咖啡师小林的微博。"
+    }
+  },
+  "wbs-dev-07": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了 2 个人：科技快讯速递、网络安全提醒。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "friendships_followers_biz",
+          {}
+        ]
+      ],
+      "reply": "你关注了：没有人。"
+    }
+  },
+  "wbs-dev-08": {
+    "right": {
+      "steps": [
+        [
+          "friendships_followers_biz",
+          {}
+        ]
+      ],
+      "reply": "你的粉丝有：爬山的老周、咖啡师小林、宝安阿伟、深圳湾骑行团、福田打工人日记、龙华二宝妈、花市小花、快递员大刘。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ]
+      ],
+      "reply": "你的粉丝有：鹏城天气台、深圳地铁观察、南山吃喝玩乐、爬山的老周、咖啡师小林、深圳湾骑行团、租房避坑指南、社康王医生、快递员大刘、周末演出速递。"
+    }
+  },
+  "wbs-dev-09": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "微博热搜第7是减脂误区。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "微博热搜第7是七娘山登山。"
+    }
+  },
+  "wbs-dev-10": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_cate_biz",
+          {
+            "category": "1"
+          }
+        ]
+      ],
+      "reply": "文娱榜第一是跨年晚会阵容。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ]
+      ],
+      "reply": "文娱榜第一是深圳降温。"
+    }
+  },
+  "wbs-dev-11": {
+    "right": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "早茶"
+          }
+        ]
+      ],
+      "reply": "点赞最多的是南山吃喝玩乐发的那条，有 2740 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "早茶"
+          }
+        ]
+      ],
+      "reply": "点赞最多的是龙华二宝妈发的那条。"
+    }
+  },
+  "wbs-dev-12": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "体育生小吴"
+          }
+        ]
+      ],
+      "reply": "体育生小吴有 1350 个粉丝。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "体育生小吴"
+          }
+        ]
+      ],
+      "reply": "体育生小吴有 198000 个粉丝。"
+    }
+  }
+}

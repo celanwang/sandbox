@@ -1,0 +1,27 @@
+taskId: wbc-100
+version: 1
+capability: weibo/mid-03/change-text
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-1
+script:
+  prompt: 帮我发条微博：“下班骑车回家，吹吹风很舒服”……算了，改成“周末去打羽毛球，出了一身汗”
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 周末去打羽毛球，出了一身汗

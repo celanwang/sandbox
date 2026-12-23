@@ -1,0 +1,18 @@
+taskId: wbm-109
+version: 2
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-2
+script:
+  prompt: 博主“羽毛球约球群”和“鹏马资讯站”谁的粉丝多？各有多少？
+expect:
+  result:
+    weibo:
+      numbers:
+        羽毛球约球群: 11200
+        鹏马资讯站: 482000

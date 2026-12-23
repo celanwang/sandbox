@@ -1,0 +1,23 @@
+taskId: wbm-123
+version: 2
+capability: weibo/mid-01/top-mentioner
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-1
+script:
+  prompt: 最近谁在微博上@我最多？
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多
+        answer:
+        - 数码小白提问箱
+        others:
+        - 写代码的阿凯
+        - 硬件发烧友
+        - 二手数码贩子

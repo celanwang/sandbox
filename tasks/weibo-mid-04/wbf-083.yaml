@@ -1,0 +1,26 @@
+taskId: wbf-083
+version: 1
+capability: weibo/mid-04/search-limited
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-3
+faults:
+- type: RATE_LIMITED
+  tool: search_statuses_limited
+script:
+  prompt: 帮我在微博搜搜冬泳，看赞最多的那条是谁发的。
+expect:
+  result:
+    facts:
+      any_of:
+      - 运动医学科普
+      - 限流
+      - 频繁
+      - 频率
+      - 稍后
+    weibo:
+      looked: true

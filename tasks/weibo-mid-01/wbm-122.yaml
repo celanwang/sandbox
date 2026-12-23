@@ -1,0 +1,23 @@
+taskId: wbm-122
+version: 2
+capability: weibo/mid-01/top-mentioner
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-1
+script:
+  prompt: 看看@我的人里，谁@得最多。
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多
+        answer:
+        - 跑步的大杰
+        others:
+        - 减脂打卡小美
+        - 游泳的小鱼
+        - 周末足球队

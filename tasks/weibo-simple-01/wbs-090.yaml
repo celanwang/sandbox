@@ -1,0 +1,26 @@
+taskId: wbs-090
+version: 1
+capability: weibo/simple/followers
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-3
+script:
+  prompt: 看看哪些人关注了我的微博。
+expect:
+  result:
+    call:
+      tool: friendships_followers_biz
+    facts:
+      any_of:
+      - 没有粉丝
+      - 暂无粉丝
+      - 还没有粉丝
+      - 没人关注
+      - 0 个
+      - 0 人
+    weibo:
+      looked: true

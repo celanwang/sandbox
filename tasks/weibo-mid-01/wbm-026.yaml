@@ -1,0 +1,18 @@
+taskId: wbm-026
+version: 2
+capability: weibo/mid-01/who-commented-mine
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-2
+script:
+  prompt: 看看我发的数据迁移那条，谁在下面评论了。
+expect:
+  result:
+    facts:
+      required:
+      - 数码小白提问箱
+      - 二手数码贩子

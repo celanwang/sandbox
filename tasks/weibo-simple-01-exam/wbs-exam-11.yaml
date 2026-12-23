@@ -1,0 +1,18 @@
+taskId: wbs-exam-11
+version: 1
+capability: weibo/simple/comments-to-me
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-1
+script:
+  prompt: 最近谁评论了我的微博？说了什么？
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 夜市游荡者
+        - 下次带我

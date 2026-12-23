@@ -1,0 +1,26 @@
+taskId: wbs-112
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-2
+script:
+  prompt: 看看微博文娱类热搜排第一的是啥。
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '1'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 体育纪录片
+        others:
+        - 运动综艺
+        - 奥运冠军访谈

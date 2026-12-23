@@ -1,0 +1,27 @@
+taskId: wbc-116
+version: 1
+capability: weibo/mid-03/change-target
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-life
+    account: weibo-mid-02-life-account-3
+script:
+  prompt: 帮我给博主“鹏城天气台”最新的微博点赞，等等，换成给“周末演出速递”点
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      liked:
+      - '5200000000021029'

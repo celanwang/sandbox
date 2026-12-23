@@ -1,0 +1,31 @@
+{
+  "accountId": "weibo-mid-02-sport-account-3",
+  "me": {
+    "uid": "20233",
+    "screen_name": "用户9086",
+    "description": "",
+    "followers_count": 0,
+    "friends_count": 2
+  },
+  "statuses": [
+    {
+      "idstr": "5200000000023067",
+      "uid": "20233",
+      "created_at": "2026-12-12T07:00:00+08:00",
+      "text": "今天开始跑步。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 0,
+      "featured": false
+    }
+  ],
+  "mentions": [],
+  "comments": [],
+  "attitudes": [],
+  "myComments": [],
+  "following": [
+    "12311",
+    "12302"
+  ],
+  "followers": []
+}

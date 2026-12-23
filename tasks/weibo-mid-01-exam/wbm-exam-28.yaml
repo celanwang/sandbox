@@ -1,0 +1,20 @@
+taskId: wbm-exam-28
+version: 2
+capability: weibo/mid-01/followed-who-posted
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-1
+script:
+  prompt: 我关注的人里，谁发过关于“减盐”的微博？
+expect:
+  result:
+    facts:
+      required:
+      - 家常菜厨房
+      absent:
+      - 湘菜馆老黄
+      - 营养师小杨

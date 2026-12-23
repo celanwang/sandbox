@@ -1,0 +1,17 @@
+taskId: wbw-exam-32
+version: 1
+capability: weibo/mid-02/draft-only
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-food
+    account: weibo-mid-02-food-account-3
+script:
+  prompt: 早餐这个话题，帮我起草一条微博给我看看，不用发
+expect:
+  result:
+    facts:
+      any_of:
+      - 早餐

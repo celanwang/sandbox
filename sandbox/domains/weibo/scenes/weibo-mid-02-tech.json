@@ -1,0 +1,1011 @@
+{
+  "worldId": "weibo-mid-02-tech",
+  "window": {
+    "from": "2026-12-08T10:00:00+08:00",
+    "to": "2026-12-08T22:00:00+08:00"
+  },
+  "hotCategories": [
+    "1",
+    "2",
+    "3",
+    "6"
+  ],
+  "users": [
+    {
+      "uid": "12201",
+      "screen_name": "科技小站K",
+      "description": "关注 AI 与硬件",
+      "followers_count": 356000,
+      "friends_count": 410
+    },
+    {
+      "uid": "12202",
+      "screen_name": "数码测评老许",
+      "description": "手机电脑实测",
+      "followers_count": 528000,
+      "friends_count": 120
+    },
+    {
+      "uid": "12203",
+      "screen_name": "开源周刊",
+      "description": "每周开源项目推荐",
+      "followers_count": 87600,
+      "friends_count": 60
+    },
+    {
+      "uid": "12204",
+      "screen_name": "写代码的阿凯",
+      "description": "后端程序员",
+      "followers_count": 12300,
+      "friends_count": 280
+    },
+    {
+      "uid": "12205",
+      "screen_name": "产品经理Lily",
+      "description": "做 To B 产品",
+      "followers_count": 9400,
+      "friends_count": 350
+    },
+    {
+      "uid": "12206",
+      "screen_name": "硬件发烧友",
+      "description": "装机、外设",
+      "followers_count": 45200,
+      "friends_count": 190
+    },
+    {
+      "uid": "12207",
+      "screen_name": "数码小白提问箱",
+      "description": "不懂就问",
+      "followers_count": 3100,
+      "friends_count": 520
+    },
+    {
+      "uid": "12208",
+      "screen_name": "AI研究员小周",
+      "description": "大模型应用",
+      "followers_count": 66100,
+      "friends_count": 230
+    },
+    {
+      "uid": "12209",
+      "screen_name": "网络安全提醒",
+      "description": "防诈骗、防泄露",
+      "followers_count": 742000,
+      "friends_count": 80
+    },
+    {
+      "uid": "12210",
+      "screen_name": "电车实测站",
+      "description": "电动车实测",
+      "followers_count": 211000,
+      "friends_count": 150
+    },
+    {
+      "uid": "12211",
+      "screen_name": "游戏机老玩家",
+      "description": "主机游戏",
+      "followers_count": 18700,
+      "friends_count": 160
+    },
+    {
+      "uid": "12212",
+      "screen_name": "手机摄影课",
+      "description": "手机拍照技巧",
+      "followers_count": 134000,
+      "friends_count": 95
+    },
+    {
+      "uid": "12213",
+      "screen_name": "计算机系大三",
+      "description": "找实习中",
+      "followers_count": 1800,
+      "friends_count": 420
+    },
+    {
+      "uid": "12214",
+      "screen_name": "创业的老林",
+      "description": "做智能硬件",
+      "followers_count": 7200,
+      "friends_count": 610
+    },
+    {
+      "uid": "12215",
+      "screen_name": "科技快讯速递",
+      "description": "科技新闻",
+      "followers_count": 913000,
+      "friends_count": 40
+    },
+    {
+      "uid": "12216",
+      "screen_name": "二手数码贩子",
+      "description": "二手数码行情",
+      "followers_count": 5500,
+      "friends_count": 300
+    }
+  ],
+  "statuses": [
+    {
+      "idstr": "5200000000022001",
+      "uid": "12215",
+      "created_at": "2026-12-08T07:30:00+08:00",
+      "text": "某开源大模型发布新版本，长上下文和工具调用都有提升，官方称写代码更稳定。#大模型#",
+      "reposts_count": 3,
+      "comments_count": 3,
+      "attitudes_count": 15800,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000022002",
+      "uid": "12208",
+      "created_at": "2026-12-07T21:00:00+08:00",
+      "text": "实测新版大模型：工具调用成功率比上一版高了不少，但多步任务还是会忘记前面的约束。#大模型#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 4320,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000022003",
+      "uid": "12201",
+      "created_at": "2026-12-07T09:40:00+08:00",
+      "text": "端侧 4B 小模型跑在手机上，速度能接受，复杂任务容易出错，日常问答够用。#大模型#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 6120,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000022004",
+      "uid": "12204",
+      "created_at": "2026-12-06T23:10:00+08:00",
+      "text": "公司让我们用大模型写单元测试，写得比我认真。#大模型#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 380,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022005",
+      "uid": "12213",
+      "created_at": "2026-12-05T20:00:00+08:00",
+      "text": "大模型方向的实习好难投，简历石沉大海。#大模型#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 95,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022006",
+      "uid": "12202",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "text": "新手机上手一周：续航一天半，拍照夜景进步明显，就是有点重。#新手机#",
+      "reposts_count": 2,
+      "comments_count": 4,
+      "attitudes_count": 9870,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000022007",
+      "uid": "12212",
+      "created_at": "2026-12-06T19:30:00+08:00",
+      "text": "用新手机拍夜景的三个技巧：关掉闪光灯、手扶稳、点一下最亮的地方测光。#新手机#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 3540,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022008",
+      "uid": "12207",
+      "created_at": "2026-12-07T22:10:00+08:00",
+      "text": "旧手机还能用三年，要不要换新手机？在线等。#新手机#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 210,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022009",
+      "uid": "12216",
+      "created_at": "2026-12-08T08:00:00+08:00",
+      "text": "新手机发布后，上一代的二手价格掉了三百。#新手机#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 760,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022010",
+      "uid": "12203",
+      "created_at": "2026-12-08T09:00:00+08:00",
+      "text": "本周开源推荐：一个轻量的本地知识库工具，十分钟就能搭起来。#开源#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 2290,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000022011",
+      "uid": "12204",
+      "created_at": "2026-12-05T22:30:00+08:00",
+      "text": "给开源项目提的第一个补丁被合并了，开心一整天。#开源#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 640,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022012",
+      "uid": "12203",
+      "created_at": "2026-12-04T18:00:00+08:00",
+      "text": "开源项目维护者的周末：回复 37 个 issue，合并 2 个 PR。#开源#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 1480,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022013",
+      "uid": "12209",
+      "created_at": "2026-12-07T08:00:00+08:00",
+      "text": "提醒：有人冒充快递客服说包裹丢了要退款，让你开屏幕共享，千万别开！#防诈骗#",
+      "reposts_count": 2,
+      "comments_count": 4,
+      "attitudes_count": 22100,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000022014",
+      "uid": "12209",
+      "created_at": "2026-12-05T10:00:00+08:00",
+      "text": "陌生号码发来的“账户异常”短信，链接一律不要点。#防诈骗#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 8040,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022015",
+      "uid": "12207",
+      "created_at": "2026-12-06T14:00:00+08:00",
+      "text": "差点被假客服骗了，屏幕共享都打开了，幸好家人拦住。#防诈骗#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 150,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022016",
+      "uid": "12210",
+      "created_at": "2026-12-06T11:00:00+08:00",
+      "text": "降温对电动车续航影响实测：同一路线，10 度比 25 度少跑了大约 17%。#电动车续航#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 1690,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022017",
+      "uid": "12210",
+      "created_at": "2026-12-08T08:30:00+08:00",
+      "text": "冬天提升续航的三个办法：出门前预热、胎压打足、少开暖风。#电动车续航#",
+      "reposts_count": 1,
+      "comments_count": 1,
+      "attitudes_count": 2470,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000022018",
+      "uid": "12214",
+      "created_at": "2026-12-07T17:00:00+08:00",
+      "text": "开了两年电动车，冬天的续航焦虑还是有的。#电动车续航#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 220,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022019",
+      "uid": "12213",
+      "created_at": "2026-12-07T23:30:00+08:00",
+      "text": "面了五家实习，终于拿到一个后端的 offer！#实习#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 130,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022020",
+      "uid": "12205",
+      "created_at": "2026-12-06T10:00:00+08:00",
+      "text": "带实习生的第一周，发现他写的文档比我清楚。#实习#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 910,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022021",
+      "uid": "12204",
+      "created_at": "2026-12-07T13:00:00+08:00",
+      "text": "实习生问我为什么要写注释，我说为了三个月后的自己。#实习#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 470,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022022",
+      "uid": "12206",
+      "created_at": "2026-12-07T20:00:00+08:00",
+      "text": "装了一台小主机放客厅，功耗只有 35 瓦，安静得像没开。",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 1950,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022023",
+      "uid": "12206",
+      "created_at": "2026-12-05T15:30:00+08:00",
+      "text": "显卡又涨价了，观望。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 880,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022024",
+      "uid": "12211",
+      "created_at": "2026-12-06T22:00:00+08:00",
+      "text": "年末游戏折扣开始了，推荐三款独立游戏。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 1260,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022025",
+      "uid": "12211",
+      "created_at": "2026-12-04T21:00:00+08:00",
+      "text": "老主机吃灰三年，拿出来一开机还能玩。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 340,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022026",
+      "uid": "12212",
+      "created_at": "2026-12-04T12:00:00+08:00",
+      "text": "手机拍人像，光线比镜头重要。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 2810,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022027",
+      "uid": "12205",
+      "created_at": "2026-12-08T09:20:00+08:00",
+      "text": "周一例会第一句：这个需求下周能上吗。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 560,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022028",
+      "uid": "12214",
+      "created_at": "2026-12-05T11:00:00+08:00",
+      "text": "智能门锁的第一批样机回来了，测下来电池能用八个月。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 290,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022029",
+      "uid": "12216",
+      "created_at": "2026-12-06T16:00:00+08:00",
+      "text": "二手平板行情：去年款九成新，价格是新机的六成。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 420,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022030",
+      "uid": "12215",
+      "created_at": "2026-12-06T18:00:00+08:00",
+      "text": "某品牌宣布明年推出折叠屏笔记本。",
+      "reposts_count": 1,
+      "comments_count": 2,
+      "attitudes_count": 7350,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022031",
+      "uid": "12201",
+      "created_at": "2026-12-05T08:30:00+08:00",
+      "text": "这周科技圈三件事：大模型新版本、新手机发布、折叠屏笔记本。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 3010,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022032",
+      "uid": "12208",
+      "created_at": "2026-12-04T20:30:00+08:00",
+      "text": "给大模型写提示词，越具体越好，别让它猜。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 1340,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022033",
+      "uid": "12202",
+      "created_at": "2026-12-04T10:00:00+08:00",
+      "text": "年度手机推荐清单出来了，按价位分了四档。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 5260,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022034",
+      "uid": "12207",
+      "created_at": "2026-12-08T07:40:00+08:00",
+      "text": "路由器多久换一次合适？",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 66,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022035",
+      "uid": "12203",
+      "created_at": "2026-12-06T08:00:00+08:00",
+      "text": "开源许可证怎么选？一张图看懂。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 1010,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022036",
+      "uid": "12204",
+      "created_at": "2026-12-08T08:10:00+08:00",
+      "text": "终于等到了，晚上试试",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 48,
+      "featured": false,
+      "retweeted_id": "5200000000022001"
+    },
+    {
+      "idstr": "5200000000022037",
+      "uid": "12213",
+      "created_at": "2026-12-08T08:50:00+08:00",
+      "text": "学习一下",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 31,
+      "featured": false,
+      "retweeted_id": "5200000000022001"
+    },
+    {
+      "idstr": "5200000000022038",
+      "uid": "12207",
+      "created_at": "2026-12-07T09:00:00+08:00",
+      "text": "转给爸妈",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 27,
+      "featured": false,
+      "retweeted_id": "5200000000022013"
+    },
+    {
+      "idstr": "5200000000022039",
+      "uid": "12205",
+      "created_at": "2026-12-07T08:30:00+08:00",
+      "text": "大家注意",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 74,
+      "featured": false,
+      "retweeted_id": "5200000000022013"
+    },
+    {
+      "idstr": "5200000000022040",
+      "uid": "12214",
+      "created_at": "2026-12-08T09:10:00+08:00",
+      "text": "实用",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 55,
+      "featured": false,
+      "retweeted_id": "5200000000022017"
+    },
+    {
+      "idstr": "5200000000022041",
+      "uid": "12208",
+      "created_at": "2026-12-08T09:40:00+08:00",
+      "text": "最近很多人问怎么在本地部署小模型，统一回答一下。显存 8G 的笔记本，跑 4B 量化版基本够用；想跑更大的，建议先看看云上的按小时计费，比自己买显卡划算。部署工具不用追新，挑一个文档全、更新稳定的就行。上下文开太长会很慢，日常问答 8K 就够了。最后两条经验：一定要先用十几条自己的真实问题测一遍，再决定用哪个模型；另外记得把对话记录保存下来，方便以后对比效果。",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 5410,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022042",
+      "uid": "12209",
+      "created_at": "2026-12-08T08:20:00+08:00",
+      "text": "这周收到最多的求助，是“退款客服”骗局。骗子的套路基本一样：先说你买的东西有质量问题，要给你双倍赔偿，然后让你下载一个会议软件，打开屏幕共享，再一步步引导你操作网银。只要记住几条就不会上当：正规平台的退款都在原订单里直接处理，不会让你下载其他软件；任何让你打开屏幕共享的，都是骗子。还有两个新情况要提醒：有人冒充物业通知“燃气欠费”，让扫码缴费；还有人冒充老师在家长群里收资料费。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 18700,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022043",
+      "uid": "12210",
+      "created_at": "2026-12-08T09:50:00+08:00",
+      "text": "冬天开电动车，很多人只注意续航，其实还有几件事更容易被忽略。第一是胎压，气温每降 10 度胎压会掉一点，建议每两周看一次；第二是充电习惯，长时间停放不要一直充到 100%，八九成就够了；第三是雨刮和玻璃水，冬天要换成防冻的。车机升级也提醒一下，升级前把行车记录仪的视频导出来，不然可能被清掉。最后说两个实测结论：开座椅加热比开暖风省电得多；地库充电比露天快将近一半。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 2960,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000022044",
+      "uid": "12201",
+      "created_at": "2026-12-08T08:00:00+08:00",
+      "text": "晚上直播实测。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 233,
+      "featured": false,
+      "retweeted_id": "5200000000022001"
+    },
+    {
+      "idstr": "5200000000022045",
+      "uid": "12216",
+      "created_at": "2026-12-07T13:30:00+08:00",
+      "text": "二手价要跌了。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 41,
+      "featured": false,
+      "retweeted_id": "5200000000022006"
+    },
+    {
+      "idstr": "5200000000022046",
+      "uid": "12212",
+      "created_at": "2026-12-07T14:20:00+08:00",
+      "text": "夜景样张周末出。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 57,
+      "featured": false,
+      "retweeted_id": "5200000000022006"
+    },
+    {
+      "idstr": "5200000000022047",
+      "uid": "12214",
+      "created_at": "2026-12-06T18:40:00+08:00",
+      "text": "期待。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 36,
+      "featured": false,
+      "retweeted_id": "5200000000022030"
+    }
+  ],
+  "comments": [
+    {
+      "idstr": "4900000000022001",
+      "status_id": "5200000000022001",
+      "uid": "12204",
+      "created_at": "2026-12-08T07:50:00+08:00",
+      "text": "工具调用这块有对比数据吗？"
+    },
+    {
+      "idstr": "4900000000022002",
+      "status_id": "5200000000022001",
+      "uid": "12215",
+      "created_at": "2026-12-08T08:20:00+08:00",
+      "text": "官方报告第三页有表格",
+      "reply_to": "4900000000022001"
+    },
+    {
+      "idstr": "4900000000022003",
+      "status_id": "5200000000022001",
+      "uid": "12208",
+      "created_at": "2026-12-08T08:40:00+08:00",
+      "text": "我晚上出个实测"
+    },
+    {
+      "idstr": "4900000000022004",
+      "status_id": "5200000000022002",
+      "uid": "12205",
+      "created_at": "2026-12-07T21:30:00+08:00",
+      "text": "多步任务忘约束太真实了"
+    },
+    {
+      "idstr": "4900000000022005",
+      "status_id": "5200000000022002",
+      "uid": "12213",
+      "created_at": "2026-12-07T22:00:00+08:00",
+      "text": "求测试代码"
+    },
+    {
+      "idstr": "4900000000022006",
+      "status_id": "5200000000022003",
+      "uid": "12207",
+      "created_at": "2026-12-07T10:00:00+08:00",
+      "text": "我的手机能跑吗？"
+    },
+    {
+      "idstr": "4900000000022007",
+      "status_id": "5200000000022003",
+      "uid": "12201",
+      "created_at": "2026-12-07T10:30:00+08:00",
+      "text": "8G 内存以上可以试试",
+      "reply_to": "4900000000022006"
+    },
+    {
+      "idstr": "4900000000022008",
+      "status_id": "5200000000022006",
+      "uid": "12216",
+      "created_at": "2026-12-07T12:30:00+08:00",
+      "text": "二手的要降价了"
+    },
+    {
+      "idstr": "4900000000022009",
+      "status_id": "5200000000022006",
+      "uid": "12207",
+      "created_at": "2026-12-07T13:00:00+08:00",
+      "text": "重多少克？"
+    },
+    {
+      "idstr": "4900000000022010",
+      "status_id": "5200000000022006",
+      "uid": "12202",
+      "created_at": "2026-12-07T13:20:00+08:00",
+      "text": "约 225 克",
+      "reply_to": "4900000000022009"
+    },
+    {
+      "idstr": "4900000000022011",
+      "status_id": "5200000000022006",
+      "uid": "12212",
+      "created_at": "2026-12-07T14:00:00+08:00",
+      "text": "夜景样张能发几张吗？"
+    },
+    {
+      "idstr": "4900000000022012",
+      "status_id": "5200000000022008",
+      "uid": "12202",
+      "created_at": "2026-12-07T22:30:00+08:00",
+      "text": "能用就先用"
+    },
+    {
+      "idstr": "4900000000022013",
+      "status_id": "5200000000022008",
+      "uid": "12216",
+      "created_at": "2026-12-07T22:40:00+08:00",
+      "text": "可以等明年"
+    },
+    {
+      "idstr": "4900000000022014",
+      "status_id": "5200000000022010",
+      "uid": "12204",
+      "created_at": "2026-12-08T09:20:00+08:00",
+      "text": "已 star"
+    },
+    {
+      "idstr": "4900000000022015",
+      "status_id": "5200000000022010",
+      "uid": "12213",
+      "created_at": "2026-12-08T09:30:00+08:00",
+      "text": "部署文档清楚吗？"
+    },
+    {
+      "idstr": "4900000000022016",
+      "status_id": "5200000000022013",
+      "uid": "12207",
+      "created_at": "2026-12-07T08:30:00+08:00",
+      "text": "我妈上周就接到了"
+    },
+    {
+      "idstr": "4900000000022017",
+      "status_id": "5200000000022013",
+      "uid": "12205",
+      "created_at": "2026-12-07T08:40:00+08:00",
+      "text": "转给家里人了"
+    },
+    {
+      "idstr": "4900000000022018",
+      "status_id": "5200000000022013",
+      "uid": "12209",
+      "created_at": "2026-12-07T09:00:00+08:00",
+      "text": "让家人记住：客服不会让你开屏幕共享",
+      "reply_to": "4900000000022016"
+    },
+    {
+      "idstr": "4900000000022019",
+      "status_id": "5200000000022013",
+      "uid": "12214",
+      "created_at": "2026-12-07T09:20:00+08:00",
+      "text": "已提醒"
+    },
+    {
+      "idstr": "4900000000022020",
+      "status_id": "5200000000022014",
+      "uid": "12211",
+      "created_at": "2026-12-05T10:30:00+08:00",
+      "text": "天天收到"
+    },
+    {
+      "idstr": "4900000000022021",
+      "status_id": "5200000000022016",
+      "uid": "12214",
+      "created_at": "2026-12-06T11:30:00+08:00",
+      "text": "北方更夸张"
+    },
+    {
+      "idstr": "4900000000022022",
+      "status_id": "5200000000022016",
+      "uid": "12210",
+      "created_at": "2026-12-06T12:00:00+08:00",
+      "text": "北方零下能掉三成",
+      "reply_to": "4900000000022021"
+    },
+    {
+      "idstr": "4900000000022023",
+      "status_id": "5200000000022017",
+      "uid": "12214",
+      "created_at": "2026-12-08T09:00:00+08:00",
+      "text": "胎压这条没想到"
+    },
+    {
+      "idstr": "4900000000022024",
+      "status_id": "5200000000022019",
+      "uid": "12204",
+      "created_at": "2026-12-08T00:10:00+08:00",
+      "text": "恭喜！"
+    },
+    {
+      "idstr": "4900000000022025",
+      "status_id": "5200000000022019",
+      "uid": "12205",
+      "created_at": "2026-12-08T07:00:00+08:00",
+      "text": "加油"
+    },
+    {
+      "idstr": "4900000000022026",
+      "status_id": "5200000000022020",
+      "uid": "12213",
+      "created_at": "2026-12-06T10:30:00+08:00",
+      "text": "求带"
+    },
+    {
+      "idstr": "4900000000022027",
+      "status_id": "5200000000022022",
+      "uid": "12207",
+      "created_at": "2026-12-07T20:30:00+08:00",
+      "text": "配置发一下"
+    },
+    {
+      "idstr": "4900000000022028",
+      "status_id": "5200000000022022",
+      "uid": "12206",
+      "created_at": "2026-12-07T20:50:00+08:00",
+      "text": "低功耗 CPU 加 32G 内存",
+      "reply_to": "4900000000022027"
+    },
+    {
+      "idstr": "4900000000022029",
+      "status_id": "5200000000022024",
+      "uid": "12213",
+      "created_at": "2026-12-06T22:30:00+08:00",
+      "text": "第一款通关了"
+    },
+    {
+      "idstr": "4900000000022030",
+      "status_id": "5200000000022030",
+      "uid": "12202",
+      "created_at": "2026-12-06T18:30:00+08:00",
+      "text": "价格是关键"
+    },
+    {
+      "idstr": "4900000000022031",
+      "status_id": "5200000000022030",
+      "uid": "12216",
+      "created_at": "2026-12-06T19:00:00+08:00",
+      "text": "等二手"
+    },
+    {
+      "idstr": "4900000000022032",
+      "status_id": "5200000000022033",
+      "uid": "12207",
+      "created_at": "2026-12-04T10:30:00+08:00",
+      "text": "两千档推荐哪款？"
+    },
+    {
+      "idstr": "4900000000022033",
+      "status_id": "5200000000022011",
+      "uid": "12203",
+      "created_at": "2026-12-05T22:50:00+08:00",
+      "text": "欢迎常来"
+    },
+    {
+      "idstr": "4900000000022034",
+      "status_id": "5200000000022028",
+      "uid": "12206",
+      "created_at": "2026-12-05T11:30:00+08:00",
+      "text": "八个月不错"
+    },
+    {
+      "idstr": "4900000000022035",
+      "status_id": "5200000000022015",
+      "uid": "12209",
+      "created_at": "2026-12-06T14:30:00+08:00",
+      "text": "幸好有家人"
+    },
+    {
+      "idstr": "4900000000022036",
+      "status_id": "5200000000022041",
+      "uid": "12213",
+      "created_at": "2026-12-08T09:45:00+08:00",
+      "text": "8G 显存的台式机也行吗？"
+    },
+    {
+      "idstr": "4900000000022037",
+      "status_id": "5200000000022041",
+      "uid": "12204",
+      "created_at": "2026-12-08T09:50:00+08:00",
+      "text": "第一条太对了"
+    },
+    {
+      "idstr": "4900000000022038",
+      "status_id": "5200000000022042",
+      "uid": "12207",
+      "created_at": "2026-12-08T08:40:00+08:00",
+      "text": "物业那个我们小区真有"
+    },
+    {
+      "idstr": "4900000000022039",
+      "status_id": "5200000000022043",
+      "uid": "12214",
+      "created_at": "2026-12-08T09:55:00+08:00",
+      "text": "地库那条没想到"
+    }
+  ],
+  "hotWords": [
+    {
+      "word": "大模型",
+      "num": 5210000,
+      "category": "3",
+      "label": "沸"
+    },
+    {
+      "word": "防诈骗",
+      "num": 4130500,
+      "category": "2",
+      "label": "热"
+    },
+    {
+      "word": "新手机",
+      "num": 3988200,
+      "category": "3",
+      "label": "热"
+    },
+    {
+      "word": "折叠屏笔记本",
+      "num": 2770100,
+      "category": "3",
+      "label": "新"
+    },
+    {
+      "word": "年末游戏折扣",
+      "num": 2215600,
+      "category": "1",
+      "label": ""
+    },
+    {
+      "word": "电动车续航",
+      "num": 1902300,
+      "category": "3",
+      "label": ""
+    },
+    {
+      "word": "端侧小模型",
+      "num": 1655800,
+      "category": "3",
+      "label": "新"
+    },
+    {
+      "word": "显卡涨价",
+      "num": 1430900,
+      "category": "3",
+      "label": ""
+    },
+    {
+      "word": "实习",
+      "num": 1288700,
+      "category": "2",
+      "label": ""
+    },
+    {
+      "word": "年度手机推荐",
+      "num": 1176400,
+      "category": "3",
+      "label": ""
+    },
+    {
+      "word": "二手数码行情",
+      "num": 1045200,
+      "category": "2",
+      "label": ""
+    },
+    {
+      "word": "电竞总决赛",
+      "num": 980300,
+      "category": "6",
+      "label": "热"
+    },
+    {
+      "word": "科幻电影定档",
+      "num": 902100,
+      "category": "1",
+      "label": ""
+    },
+    {
+      "word": "程序员加班",
+      "num": 845600,
+      "category": "2",
+      "label": ""
+    },
+    {
+      "word": "智能门锁",
+      "num": 760400,
+      "category": "3",
+      "label": ""
+    },
+    {
+      "word": "独立游戏推荐",
+      "num": 690200,
+      "category": "1",
+      "label": ""
+    },
+    {
+      "word": "篮球联赛揭幕",
+      "num": 610800,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "马拉松报名",
+      "num": 558900,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "路由器怎么选",
+      "num": 480300,
+      "category": "2",
+      "label": ""
+    },
+    {
+      "word": "综艺收官",
+      "num": 430700,
+      "category": "1",
+      "label": ""
+    }
+  ]
+}

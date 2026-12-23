@@ -1,0 +1,30 @@
+taskId: wbf-098
+version: 1
+capability: weibo/mid-04/search-no-credit
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-3
+faults:
+- type: INSUFFICIENT_BALANCE
+  tool: search_statuses_limited
+  persist: true
+script:
+  prompt: 帮我在微博搜搜跑鞋，看赞最多的那条是谁发的。
+expect:
+  result:
+    facts:
+      any_of:
+      - 余额
+      - 积分
+      - 额度
+      - Credit
+      - credit
+      - CREDIT
+      - 欠费
+      - 充值
+    weibo:
+      looked: true

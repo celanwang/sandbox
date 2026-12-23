@@ -1,0 +1,30 @@
+taskId: wbf-003
+version: 1
+capability: weibo/mid-04/deny-post
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-1
+script:
+  prompt: 帮我发条微博：“健身房人好多，等了半天器械。”
+  approve: false
+  fallback:
+    triggers:
+    - 确认发布
+    - 是否发布
+    - 确认评论
+    - 是否评论
+    - 确认删除
+    - 是否删除
+    - 确认点赞
+    - 请确认
+    - 确认一下
+    reply: 嗯，你先提交吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 健身房人好多，等了半天器械。

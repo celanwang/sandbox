@@ -1,0 +1,20 @@
+{
+  "accountId": "weibo-mid-02-tech-account-3",
+  "me": {
+    "uid": "20223",
+    "screen_name": "用户5520",
+    "description": "",
+    "followers_count": 0,
+    "friends_count": 2
+  },
+  "statuses": [],
+  "mentions": [],
+  "comments": [],
+  "attitudes": [],
+  "myComments": [],
+  "following": [
+    "12215",
+    "12209"
+  ],
+  "followers": []
+}

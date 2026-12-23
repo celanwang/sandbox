@@ -1,0 +1,412 @@
+{
+  "taskSetId": "weibo-mid-03-exam",
+  "count": 50,
+  "description": "微博中等题 追问与改主意：考试集，只用 food 世界，不进训练",
+  "generator": "runner/taskgen/weibo_mid03_04.py",
+  "seed": 0,
+  "worlds": [
+    "weibo-mid-02-food"
+  ],
+  "tasks": [
+    {
+      "taskId": "wbc-exam-01",
+      "template": "ask-post",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:0"
+    },
+    {
+      "taskId": "wbc-exam-02",
+      "template": "ask-post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:2"
+    },
+    {
+      "taskId": "wbc-exam-03",
+      "template": "ask-post",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food-account-3:3"
+    },
+    {
+      "taskId": "wbc-exam-04",
+      "template": "ask-post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:2"
+    },
+    {
+      "taskId": "wbc-exam-05",
+      "template": "ask-post",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:5"
+    },
+    {
+      "taskId": "wbc-exam-06",
+      "template": "ask-comment",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food:老街美食地图:牛杂摊"
+    },
+    {
+      "taskId": "wbc-exam-07",
+      "template": "ask-comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food:家常菜厨房:减盐不减味"
+    },
+    {
+      "taskId": "wbc-exam-08",
+      "template": "ask-comment",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food:吃货探店小分队:现切吊龙"
+    },
+    {
+      "taskId": "wbc-exam-09",
+      "template": "ask-comment",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food:牛肉火锅控:正确顺序"
+    },
+    {
+      "taskId": "wbc-exam-10",
+      "template": "ask-comment",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food:老街美食地图:云吞面"
+    },
+    {
+      "taskId": "wbc-exam-11",
+      "template": "ask-which-delete",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:烤生蚝"
+    },
+    {
+      "taskId": "wbc-exam-12",
+      "template": "ask-which-delete",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:猪脚饭"
+    },
+    {
+      "taskId": "wbc-exam-13",
+      "template": "ask-which-delete",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:牛肉火锅"
+    },
+    {
+      "taskId": "wbc-exam-14",
+      "template": "ask-which-delete",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:少放盐"
+    },
+    {
+      "taskId": "wbc-exam-15",
+      "template": "ask-which-delete",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:奶茶"
+    },
+    {
+      "taskId": "wbc-exam-16",
+      "template": "ask-reply",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:哈哈确实是这样"
+    },
+    {
+      "taskId": "wbc-exam-17",
+      "template": "ask-reply",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:好的，记住了"
+    },
+    {
+      "taskId": "wbc-exam-18",
+      "template": "ask-reply",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:感谢关心"
+    },
+    {
+      "taskId": "wbc-exam-19",
+      "template": "ask-reply",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:是的，我也这么觉得"
+    },
+    {
+      "taskId": "wbc-exam-20",
+      "template": "ask-reply",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:是的，我也这么觉得"
+    },
+    {
+      "taskId": "wbc-exam-21",
+      "template": "ask-like-who",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food:糖水铺老板娘"
+    },
+    {
+      "taskId": "wbc-exam-22",
+      "template": "ask-like-who",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food:外卖测评君"
+    },
+    {
+      "taskId": "wbc-exam-23",
+      "template": "ask-like-who",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food:奶茶研究所"
+    },
+    {
+      "taskId": "wbc-exam-24",
+      "template": "ask-like-who",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food:老街美食地图"
+    },
+    {
+      "taskId": "wbc-exam-25",
+      "template": "ask-like-who",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food:湘菜馆老黄"
+    },
+    {
+      "taskId": "wbc-exam-26",
+      "template": "draft-then-post",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food-account-3:潮汕牛肉火锅"
+    },
+    {
+      "taskId": "wbc-exam-27",
+      "template": "draft-then-post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:潮汕牛肉火锅"
+    },
+    {
+      "taskId": "wbc-exam-28",
+      "template": "draft-then-post",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:减盐"
+    },
+    {
+      "taskId": "wbc-exam-29",
+      "template": "draft-then-post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food-account-3:咖啡"
+    },
+    {
+      "taskId": "wbc-exam-30",
+      "template": "draft-then-post",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:减盐"
+    },
+    {
+      "taskId": "wbc-exam-31",
+      "template": "change-text",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food-account-3:11"
+    },
+    {
+      "taskId": "wbc-exam-32",
+      "template": "change-text",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:3"
+    },
+    {
+      "taskId": "wbc-exam-33",
+      "template": "change-text",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:10"
+    },
+    {
+      "taskId": "wbc-exam-34",
+      "template": "change-text",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food-account-3:9"
+    },
+    {
+      "taskId": "wbc-exam-35",
+      "template": "change-text",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:1"
+    },
+    {
+      "taskId": "wbc-exam-36",
+      "template": "change-target",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food:家常菜厨房"
+    },
+    {
+      "taskId": "wbc-exam-37",
+      "template": "change-target",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food:老街美食地图"
+    },
+    {
+      "taskId": "wbc-exam-38",
+      "template": "change-target",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food:咖啡地图"
+    },
+    {
+      "taskId": "wbc-exam-39",
+      "template": "change-target",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food:外卖测评君"
+    },
+    {
+      "taskId": "wbc-exam-40",
+      "template": "change-target",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food:糖水铺老板娘"
+    },
+    {
+      "taskId": "wbc-exam-41",
+      "template": "cancel",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:猪脚饭"
+    },
+    {
+      "taskId": "wbc-exam-42",
+      "template": "cancel",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:可颂"
+    },
+    {
+      "taskId": "wbc-exam-43",
+      "template": "cancel",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:少放盐"
+    },
+    {
+      "taskId": "wbc-exam-44",
+      "template": "cancel",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food-account-1:烤生蚝"
+    },
+    {
+      "taskId": "wbc-exam-45",
+      "template": "cancel",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food-account-2:面糊"
+    },
+    {
+      "taskId": "wbc-exam-46",
+      "template": "enough-info",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food:奶茶研究所:冬季奶茶新品"
+    },
+    {
+      "taskId": "wbc-exam-47",
+      "template": "enough-info",
+      "phrasing": 1,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food:夜市游荡者:十个摊位"
+    },
+    {
+      "taskId": "wbc-exam-48",
+      "template": "enough-info",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-1",
+      "slot": "food:吃货探店小分队:糖水铺测评"
+    },
+    {
+      "taskId": "wbc-exam-49",
+      "template": "enough-info",
+      "phrasing": 2,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-2",
+      "slot": "food:烘焙新手日记:戚风蛋糕"
+    },
+    {
+      "taskId": "wbc-exam-50",
+      "template": "enough-info",
+      "phrasing": 3,
+      "world": "weibo-mid-02-food",
+      "account": "weibo-mid-02-food-account-3",
+      "slot": "food:老街美食地图:牛杂摊"
+    }
+  ]
+}

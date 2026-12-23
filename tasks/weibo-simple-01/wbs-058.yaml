@@ -1,0 +1,18 @@
+taskId: wbs-058
+version: 1
+capability: weibo/simple/comments-to-me
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-2
+script:
+  prompt: 看看我微博最新收到的一条评论是谁写的、写了啥。
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 减脂打卡小美
+        - 我也是

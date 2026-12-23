@@ -1,0 +1,27 @@
+taskId: wbc-094
+version: 1
+capability: weibo/mid-03/change-text
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-2
+script:
+  prompt: 帮我发条微博：“二手平板到了，成色很新”……算了，改成“试了一下手机的夜景模式，效果惊艳”
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 试了一下手机的夜景模式，效果惊艳

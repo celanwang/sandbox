@@ -1,0 +1,29 @@
+taskId: wbw-045
+version: 1
+capability: weibo/mid-02/reply-mine
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-2
+script:
+  prompt: 回复“数码小白提问箱”在我那条说数据迁移的微博下的评论：“是的，我也这么觉得”
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      replied:
+      - id: '5200000000022062'
+        cid: '4900000000022055'
+        text: 是的，我也这么觉得

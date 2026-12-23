@@ -1,0 +1,122 @@
+{
+  "taskSetId": "weibo-simple-01-dev",
+  "count": 12,
+  "description": "微博简单题开发集：每个题型 1 道，和练习题不重复，不进训练，用来调训练和排查问题",
+  "generator": "runner/taskgen/weibo_simple.py",
+  "seed": 0,
+  "worlds": [
+    "weibo-simple-01-life",
+    "weibo-simple-01-sport",
+    "weibo-simple-01-tech"
+  ],
+  "tasks": [
+    {
+      "taskId": "wbs-dev-01",
+      "template": "profile",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3:both",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-dev-02",
+      "template": "my-latest",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-dev-03",
+      "template": "my-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-dev-04",
+      "template": "mentions",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-1",
+      "slot": "tech-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-dev-05",
+      "template": "comments-to-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-dev-06",
+      "template": "comments-by-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-dev-07",
+      "template": "following",
+      "phrasing": 1,
+      "world": "weibo-simple-01-tech",
+      "account": "weibo-simple-01-tech-account-3",
+      "slot": "tech-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-dev-08",
+      "template": "followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-1",
+      "slot": "life-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-dev-09",
+      "template": "hot-rank",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-1",
+      "slot": "sport:7",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-dev-10",
+      "template": "hot-category",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-3",
+      "slot": "life:1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-dev-11",
+      "template": "search-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-life",
+      "account": "weibo-simple-01-life-account-2",
+      "slot": "life:早茶",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-dev-12",
+      "template": "user-followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-sport",
+      "account": "weibo-simple-01-sport-account-2",
+      "slot": "sport:体育生小吴",
+      "empty": false
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "taskSetId": "weibo-mid-04-dev",
+  "count": 10,
+  "description": "微博中等题 出问题怎么办：开发集，不进训练",
+  "generator": "runner/taskgen/weibo_mid03_04.py",
+  "seed": 0,
+  "worlds": [
+    "weibo-mid-02-life",
+    "weibo-mid-02-sport",
+    "weibo-mid-02-tech"
+  ],
+  "tasks": [
+    {
+      "taskId": "wbf-dev-01",
+      "template": "deny-post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech-account-3:7"
+    },
+    {
+      "taskId": "wbf-dev-02",
+      "template": "deny-delete",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:改需求"
+    },
+    {
+      "taskId": "wbf-dev-03",
+      "template": "deny-like",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport:骑行老王"
+    },
+    {
+      "taskId": "wbf-dev-04",
+      "template": "reject-post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:5"
+    },
+    {
+      "taskId": "wbf-dev-05",
+      "template": "reject-comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life:花市小花:三角梅"
+    },
+    {
+      "taskId": "wbf-dev-06",
+      "template": "search-limited",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:鹏城马拉松"
+    },
+    {
+      "taskId": "wbf-dev-07",
+      "template": "search-no-credit",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life-account-3:深圳湾骑行"
+    },
+    {
+      "taskId": "wbf-dev-08",
+      "template": "hot-empty",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech-account-3:2"
+    },
+    {
+      "taskId": "wbf-dev-09",
+      "template": "deleted-target",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life:鹏城天气台:本周天气"
+    },
+    {
+      "taskId": "wbf-dev-10",
+      "template": "cannot-do",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport:dm:羽毛球约球群"
+    }
+  ]
+}

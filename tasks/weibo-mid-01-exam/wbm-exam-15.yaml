@@ -1,0 +1,18 @@
+taskId: wbm-exam-15
+version: 2
+capability: weibo/mid-01/reposters
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-1
+script:
+  prompt: 帮我查查博主“营养师小杨”发的“外卖减盐小技巧”那条，都有谁转发了。
+expect:
+  result:
+    facts:
+      required:
+      - 外卖测评君
+      - 大学食堂观察员

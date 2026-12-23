@@ -1,0 +1,24 @@
+taskId: wbs-exam-07
+version: 1
+capability: weibo/simple/my-most-liked
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-2
+script:
+  prompt: 我发过的微博里哪条点赞最多？
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 面糊
+        others:
+        - 猪脚饭
+        - 少放盐

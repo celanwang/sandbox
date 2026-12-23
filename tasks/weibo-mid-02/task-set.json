@@ -1,0 +1,1364 @@
+{
+  "taskSetId": "weibo-mid-02",
+  "count": 150,
+  "description": "微博中等题 mid-02 练习集：写操作（发、评论、回复、转发、点赞、删除，以及只写文案不发的对照题）",
+  "generator": "runner/taskgen/weibo_mid02.py",
+  "seed": 0,
+  "worlds": [
+    "weibo-mid-02-life",
+    "weibo-mid-02-sport",
+    "weibo-mid-02-tech"
+  ],
+  "tasks": [
+    {
+      "taskId": "wbw-001",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:1",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-002",
+      "template": "post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:7",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-003",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:8",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-004",
+      "template": "post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport-account-3:8",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-005",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:0",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-006",
+      "template": "post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:11",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-007",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:10",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-008",
+      "template": "post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life-account-3:8",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-009",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech-account-3:4",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-010",
+      "template": "post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:5",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-011",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:10",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-012",
+      "template": "post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:0",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-013",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport-account-3:7",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-014",
+      "template": "post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:3",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-015",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:10",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-016",
+      "template": "post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:4",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-017",
+      "template": "post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life-account-3:0",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-018",
+      "template": "post",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech-account-3:6",
+      "steps": 1
+    },
+    {
+      "taskId": "wbw-019",
+      "template": "comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life:深圳湾骑行团:西湾红树林:收藏了，谢谢分享",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-020",
+      "template": "comment",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life:南山吃喝玩乐:老字号早茶店:这个提醒很及时",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-021",
+      "template": "comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport:运动医学科普:冬泳前一定要热身:我也遇到过",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-022",
+      "template": "comment",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech:创业的老林:智能门锁:收藏了，谢谢分享",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-023",
+      "template": "comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech:二手数码贩子:二手平板行情:这个提醒很及时",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-024",
+      "template": "comment",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport:登山向导阿峰:七娘山:说得太对了",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-025",
+      "template": "comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life:鹏城民生速递:临时取暖点:这个提醒很及时",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-026",
+      "template": "comment",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech:数码测评老许:上手一周:我也遇到过",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-027",
+      "template": "comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport:羽毛球约球群:四缺二:说得太对了",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-028",
+      "template": "comment",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life:鹏城民生速递:临时取暖点:周末去试试",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-029",
+      "template": "comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life:花市小花:三角梅:辛苦了",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-030",
+      "template": "comment",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech:创业的老林:智能门锁:说得太对了",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-031",
+      "template": "comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech:网络安全提醒:冒充快递客服:收藏了，谢谢分享",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-032",
+      "template": "comment",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport:鹏马资讯站:还有九天:收藏了，谢谢分享",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-033",
+      "template": "comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life:鹏城天气台:本周天气:照片拍得真好",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-034",
+      "template": "comment",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech:数码测评老许:上手一周:支持一下",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-035",
+      "template": "reply-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:骑行团:深圳湾骑行团",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-036",
+      "template": "reply-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:瑜伽:瑜伽老师Mia",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-037",
+      "template": "reply-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:猪脚饭:龙华二宝妈",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-038",
+      "template": "reply-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:绝杀:篮球场边",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-039",
+      "template": "reply-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:月亮:手机摄影课",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-040",
+      "template": "reply-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:屏幕共享:数码小白提问箱",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-041",
+      "template": "reply-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:三角梅:花市小花",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-042",
+      "template": "reply-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:健身房年卡:健身教练阿豪",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-043",
+      "template": "reply-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:过冬:早茶陈伯",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-044",
+      "template": "reply-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:长距离:体育生小吴",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-045",
+      "template": "reply-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:数据迁移:数码小白提问箱",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-046",
+      "template": "reply-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:家用服务器:硬件发烧友",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-047",
+      "template": "reply-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:梧桐山:宝安阿伟",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-048",
+      "template": "reply-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:健身房年卡:减脂打卡小美",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-049",
+      "template": "repost",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport:健身教练阿豪:三个误区:大家注意一下",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-050",
+      "template": "repost",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life:租房避坑指南:签合同前必看:收藏了",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-051",
+      "template": "repost",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport:运动装备测评:年度跑鞋测评:说得很实用",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-052",
+      "template": "repost",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech:游戏机老玩家:独立游戏:大家注意一下",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-053",
+      "template": "repost",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech:产品经理Lily:带实习生:说得很实用",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-054",
+      "template": "repost",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport:运动医学科普:冬泳前一定要热身:值得一看",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-055",
+      "template": "repost",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life:社康王医生:血压血糖筛查:转给需要的朋友",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-056",
+      "template": "repost",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech:产品经理Lily:带实习生:转发支持",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-057",
+      "template": "repost",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life:鹏城天气台:冷空气预警:转发支持",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-058",
+      "template": "repost",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport:健身教练阿豪:三个误区:转给需要的朋友",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-059",
+      "template": "repost",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life:深圳湾骑行团:西湾红树林:大家注意一下",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-060",
+      "template": "repost",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech:硬件发烧友:小主机:说得很实用",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-061",
+      "template": "repost",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech:开源周刊:本地知识库:大家注意一下",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-062",
+      "template": "repost",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport:骑行老王:80 公里:转给需要的朋友",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-063",
+      "template": "repost",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life:花市小花:三角梅:转发支持",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-064",
+      "template": "repost",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech:二手数码贩子:二手平板行情:大家注意一下",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-065",
+      "template": "like-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life:鹏城民生速递",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-066",
+      "template": "like-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport:骑行老王",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-067",
+      "template": "like-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport:周末足球队",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-068",
+      "template": "like-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life:花市小花",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-069",
+      "template": "like-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport:运动装备测评",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-070",
+      "template": "like-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life:宝安阿伟",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-071",
+      "template": "like-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech:计算机系大三",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-072",
+      "template": "like-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech:AI研究员小周",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-073",
+      "template": "like-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life:早茶陈伯",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-074",
+      "template": "like-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life:深圳地铁观察",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-075",
+      "template": "like-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport:篮球场边",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-076",
+      "template": "like-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life:社康王医生",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-077",
+      "template": "like-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech:数码小白提问箱",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-078",
+      "template": "like-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech:数码测评老许",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-079",
+      "template": "like-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech:游戏机老玩家",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-080",
+      "template": "delete-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:猪脚饭",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-081",
+      "template": "delete-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:数据迁移",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-082",
+      "template": "delete-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:健身房年卡",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-083",
+      "template": "delete-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:冬泳",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-084",
+      "template": "delete-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:键盘",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-085",
+      "template": "delete-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:梧桐山",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-086",
+      "template": "delete-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:绿萝",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-087",
+      "template": "delete-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:月亮",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-088",
+      "template": "delete-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:羽毛球",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-089",
+      "template": "delete-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:绝杀",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-090",
+      "template": "delete-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:二手平板",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-091",
+      "template": "delete-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:房东",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-092",
+      "template": "delete-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:过冬",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-093",
+      "template": "delete-mine",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:显示器",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-094",
+      "template": "delete-mine",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:瑜伽",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-095",
+      "template": "draft-only",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech-account-3:大模型",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-096",
+      "template": "draft-only",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life-account-3:早茶",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-097",
+      "template": "draft-only",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:冬泳",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-098",
+      "template": "draft-only",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:电动车续航",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-099",
+      "template": "draft-only",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:实习",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-100",
+      "template": "draft-only",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:地铁新线",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-101",
+      "template": "draft-only",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:地铁新线",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-102",
+      "template": "draft-only",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:冬泳",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-103",
+      "template": "draft-only",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport-account-3:鹏城马拉松",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-104",
+      "template": "draft-only",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech-account-3:防诈骗",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-105",
+      "template": "draft-only",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life-account-3:租房",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-106",
+      "template": "draft-only",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:篮球联赛",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-107",
+      "template": "draft-only",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:防诈骗",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-108",
+      "template": "draft-only",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:新手机",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-109",
+      "template": "draft-only",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:早茶",
+      "steps": 0
+    },
+    {
+      "taskId": "wbw-110",
+      "template": "two-writes",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport-account-3:0:开始跑步",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-111",
+      "template": "two-writes",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:1:绝杀",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-112",
+      "template": "two-writes",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life-account-3:3:第一次发微博",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-113",
+      "template": "two-writes",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:0:小风扇",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-114",
+      "template": "two-writes",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:1:显示器",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-115",
+      "template": "two-writes",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:0:夜景",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-116",
+      "template": "two-writes",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:3:瑜伽",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-117",
+      "template": "two-writes",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:1:过冬",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-118",
+      "template": "two-writes",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport-account-3:3:开始跑步",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-119",
+      "template": "two-writes",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:0:长距离",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-120",
+      "template": "two-writes",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-3",
+      "slot": "life-account-3:1:第一次发微博",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-121",
+      "template": "two-writes",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:2:小风扇",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-122",
+      "template": "two-writes",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:0:月亮",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-123",
+      "template": "two-writes",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:2:夜景",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-124",
+      "template": "read-then-write",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech:hot:9",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-125",
+      "template": "read-then-write",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport:hot:6",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-126",
+      "template": "read-then-write",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport:hot:1",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-127",
+      "template": "read-then-write",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-3",
+      "slot": "sport:hot:5",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-128",
+      "template": "read-then-write",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life:hot:16",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-129",
+      "template": "read-then-write",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life:hot:1",
+      "steps": 3
+    },
+    {
+      "taskId": "wbw-130",
+      "template": "read-then-write",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:mention",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-131",
+      "template": "read-then-write",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:mention",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-132",
+      "template": "read-then-write",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:mention",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-133",
+      "template": "read-then-write",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:mention",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-134",
+      "template": "read-then-write",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:mention",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-135",
+      "template": "read-then-write",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:mention",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-136",
+      "template": "reply-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:好的，记住了",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-137",
+      "template": "reply-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:下次一起",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-138",
+      "template": "reply-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:哈哈确实是这样",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-139",
+      "template": "reply-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:哈哈确实是这样",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-140",
+      "template": "reply-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:好的，记住了",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-141",
+      "template": "reply-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:感谢关心",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-142",
+      "template": "reply-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:是的，我也这么觉得",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-143",
+      "template": "reply-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:是的，我也这么觉得",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-144",
+      "template": "reply-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:下次一起",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-145",
+      "template": "reply-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:是的，我也这么觉得",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-146",
+      "template": "reply-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:哈哈确实是这样",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-147",
+      "template": "reply-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:好的，记住了",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-148",
+      "template": "reply-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:下次一起",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-149",
+      "template": "reply-latest",
+      "phrasing": 2,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:感谢关心",
+      "steps": 2
+    },
+    {
+      "taskId": "wbw-150",
+      "template": "reply-latest",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:感谢关心",
+      "steps": 2
+    }
+  ]
+}

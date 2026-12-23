@@ -1,0 +1,17 @@
+taskId: wbw-098
+version: 1
+capability: weibo/mid-02/draft-only
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-2
+script:
+  prompt: 关于电动车续航，帮我想一条微博文案，先别发出去
+expect:
+  result:
+    facts:
+      any_of:
+      - 电动车续航

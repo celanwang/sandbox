@@ -1,0 +1,17 @@
+taskId: wbs-exam-30
+version: 1
+capability: weibo/simple/user-followers
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-1
+script:
+  prompt: 微博上“吃货探店小分队”有多少粉丝？
+expect:
+  result:
+    weibo:
+      numbers:
+        粉丝: 312000

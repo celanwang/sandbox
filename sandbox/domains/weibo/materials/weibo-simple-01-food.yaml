@@ -1,0 +1,197 @@
+# 简单题世界：美食探店（只出考试题）
+worldId: weibo-simple-01-food
+theme: 美食探店
+block: 4
+year: 2026
+window: {from: "12-15 10:00", to: "12-15 22:00"}
+hotCategories: ["1", "2", "3", "5"]
+topics: [潮汕牛肉火锅, 糖水, 咖啡, 夜市, 减盐, 早餐]
+emptyQueries: [星砂私房宴, 分子料理]
+
+users:
+  - [tandian, 吃货探店小分队, 深圳探店, 312000, 180]
+  - [tangshui, 糖水铺老板娘, 开糖水铺十年, 8800, 120]
+  - [chaoshan, 牛肉火锅控, 一周三顿火锅, 15400, 260]
+  - [kafei, 咖啡地图, 深圳咖啡馆打卡, 64200, 330]
+  - [anan, 面包师阿南, 手作面包, 6100, 140]
+  - [waimai, 外卖测评君, 只测外卖, 97500, 90]
+  - [jiachang, 家常菜厨房, 每天一道家常菜, 428000, 60]
+  - [yeshi, 夜市游荡者, 夜市小吃, 22700, 410]
+  - [laohuang, 湘菜馆老黄, 开湘菜馆, 3400, 200]
+  - [xiaoyang, 营养师小杨, 健康饮食科普, 183000, 75]
+  - [shitang, 大学食堂观察员, 吃遍食堂, 1900, 480]
+  - [naicha, 奶茶研究所, 奶茶测评, 141000, 110]
+  - [hongbei, 烘焙新手日记, 烤箱新手, 2300, 350]
+  - [laojie, 老街美食地图, 老街老店, 39500, 240]
+  - [meishi, 美食快讯, 餐饮新闻, 786000, 30]
+  - [zaocan, 早饭不重样, 每天早饭打卡, 11600, 290]
+
+statuses:
+  - {k: f01, by: tandian, at: "12-14 18:00", likes: 10400, featured: true, text: "福田这家潮汕牛肉火锅，现切吊龙和匙柄，人均 90，排队一小时。#潮汕牛肉火锅#"}
+  - {k: f02, by: chaoshan, at: "12-13 21:00", likes: 1330, text: "吃牛肉火锅的正确顺序：先清汤涮嫩的，再下肥的。#潮汕牛肉火锅#"}
+  - {k: f03, by: meishi, at: "12-14 12:00", likes: 5620, featured: true, text: "潮汕牛肉火锅门店数量今年增长两成，竞争越来越激烈。#潮汕牛肉火锅#"}
+  - {k: f04, by: tangshui, at: "12-15 08:00", likes: 2280, featured: true, text: "降温了，姜撞奶和双皮奶各多做了五十份。#糖水#"}
+  - {k: f05, by: tandian, at: "12-12 20:00", likes: 4170, text: "南山五家糖水铺测评，第一名的芝麻糊浓得能立住勺子。#糖水#"}
+  - {k: f06, by: shitang, at: "12-13 22:30", likes: 340, text: "食堂居然开始卖糖水了，红豆沙三块。#糖水#"}
+  - {k: f07, by: kafei, at: "12-14 09:00", likes: 3950, featured: true, text: "科技园咖啡地图更新：新增六家，含两家只做手冲的小店。#咖啡#"}
+  - {k: f08, by: anan, at: "12-13 07:30", likes: 260, text: "面包店也开始卖咖啡了，配可颂刚好。#咖啡#"}
+  - {k: f09, by: kafei, at: "12-11 15:00", likes: 1870, text: "冬天喝什么咖啡？热拿铁、桂花拿铁、焦糖玛奇朵。#咖啡#"}
+  - {k: f10, by: yeshi, at: "12-14 21:30", likes: 1460, text: "宝安夜市新开了十个摊位，炒粉加蛋 15 块，烤生蚝三个 20。#夜市#"}
+  - {k: f11, by: yeshi, at: "12-12 22:00", likes: 720, text: "夜市逛到十一点，撑到走不动。#夜市#"}
+  - {k: f12, by: laojie, at: "12-13 19:00", likes: 2690, text: "老街夜市三十年的牛杂摊，老板说明年要退休了。#夜市#"}
+  - {k: f13, by: xiaoyang, at: "12-14 10:00", likes: 8360, featured: true, text: "外卖减盐小技巧：备注少盐、汤底别喝完、多点一份青菜。#减盐#"}
+  - {k: f14, by: jiachang, at: "12-13 11:00", likes: 6440, text: "家常菜减盐不减味：用葱姜蒜和醋提味。#减盐#"}
+  - {k: f15, by: laohuang, at: "12-12 16:00", likes: 190, text: "店里推出减盐版剁椒鱼头，老顾客说淡了。#减盐#"}
+  - {k: f16, by: zaocan, at: "12-15 07:00", likes: 940, text: "今天早餐：肠粉加豆浆，八块钱吃饱。#早餐#"}
+  - {k: f17, by: zaocan, at: "12-13 07:10", likes: 610, text: "一周早餐不重样第三天：煎饺加小米粥。#早餐#"}
+  - {k: f18, by: anan, at: "12-15 06:30", likes: 430, text: "早上六点的第一炉面包，早餐就靠它了。#早餐#"}
+  - {k: f19, by: waimai, at: "12-14 13:00", likes: 3280, text: "测了十家猪脚饭外卖，最好吃的那家在罗湖。"}
+  - {k: f20, by: waimai, at: "12-12 12:30", likes: 2050, text: "外卖包装哪家最环保？纸碗胜出。"}
+  - {k: f21, by: naicha, at: "12-14 16:00", likes: 7130, text: "冬季奶茶新品测评，热的比冰的好喝。"}
+  - {k: f22, by: naicha, at: "12-11 20:00", likes: 2910, text: "奶茶少糖到底少了多少？实测一杯差 15 克。"}
+  - {k: f23, by: hongbei, at: "12-14 20:00", likes: 145, text: "第一次做戚风蛋糕，塌了。"}
+  - {k: f24, by: hongbei, at: "12-12 19:00", likes: 98, text: "烤箱温度不准，买了个温度计才发现差了 20 度。"}
+  - {k: f25, by: laohuang, at: "12-14 11:00", likes: 335, text: "湘菜馆开业五周年，全场八折三天。"}
+  - {k: f26, by: jiachang, at: "12-15 09:00", likes: 9940, text: "今天做番茄炒蛋，先炒蛋还是先炒番茄？"}
+  - {k: f27, by: laojie, at: "12-11 18:00", likes: 1180, text: "老街这家云吞面开了四十年，汤底是大地鱼熬的。"}
+  - {k: f28, by: meishi, at: "12-13 18:00", likes: 4600, text: "深圳餐饮年末促销季开始，多家连锁推出套餐。"}
+  - {k: f29, by: xiaoyang, at: "12-12 09:00", likes: 3720, text: "冬天进补不是越多越好，喝汤要撇油。"}
+  - {k: f30, by: shitang, at: "12-14 12:10", likes: 280, text: "食堂新窗口卖麻辣烫，按重量算，一两一块五。"}
+  - {k: f31, by: tandian, at: "12-15 09:30", likes: 5010, text: "本周探店预告：三家新开的粤菜馆。"}
+  - {k: f32, by: chaoshan, at: "12-11 22:00", likes: 560, text: "打边炉配沙茶酱还是普宁豆酱？"}
+  - {k: f33, by: yeshi, at: "12-10 23:00", likes: 390, text: "烤生蚝要配蒜蓉，不接受反驳。"}
+  - {k: f34, by: zaocan, at: "12-11 07:30", likes: 225, text: "早餐摊的阿姨记住了我要加辣。"}
+  - {k: f35, by: kafei, at: "12-15 08:30", likes: 2560, text: "今天第一杯咖啡，在一家开在楼梯间的小店。"}
+  - {k: f36, by: chaoshan, at: "12-14 18:30", likes: 64, repost_of: f01, text: "这家我去过，吊龙是真的好"}
+  - {k: f37, by: shitang, at: "12-14 10:20", likes: 29, repost_of: f13, text: "点外卖的时候试试"}
+  - {k: f38, by: laohuang, at: "12-13 11:30", likes: 41, repost_of: f14, text: "学习了"}
+  - {k: f39, by: hongbei, at: "12-14 16:30", likes: 18, repost_of: f21, text: "想喝"}
+  - {k: f40, by: tangshui, at: "12-12 20:30", likes: 87, repost_of: f05, text: "感谢推荐，我们家排第三"}
+
+comments:
+  - {k: x01, post: f01, by: chaoshan, at: "12-14 18:20", text: "吊龙必点"}
+  - {k: x02, post: f01, by: waimai, at: "12-14 19:00", text: "有外卖吗？"}
+  - {k: x03, post: f01, by: tandian, at: "12-14 19:20", reply_to: x02, text: "没有，只能堂食"}
+  - {k: x04, post: f04, by: shitang, at: "12-15 08:20", text: "周末去"}
+  - {k: x05, post: f04, by: xiaoyang, at: "12-15 08:40", text: "甜品适量哦"}
+  - {k: x06, post: f05, by: tangshui, at: "12-12 20:20", text: "谢谢推荐"}
+  - {k: x07, post: f05, by: laojie, at: "12-12 21:00", text: "第二名那家我常去"}
+  - {k: x08, post: f07, by: anan, at: "12-14 09:20", text: "可以加上我们店吗？"}
+  - {k: x09, post: f07, by: kafei, at: "12-14 09:40", reply_to: x08, text: "下次更新加上"}
+  - {k: x10, post: f10, by: hongbei, at: "12-14 21:50", text: "生蚝看着就好吃"}
+  - {k: x11, post: f10, by: shitang, at: "12-14 22:00", text: "周末冲"}
+  - {k: x12, post: f13, by: waimai, at: "12-14 10:30", text: "外卖确实太咸"}
+  - {k: x13, post: f13, by: jiachang, at: "12-14 11:00", text: "自己做最放心"}
+  - {k: x14, post: f13, by: laohuang, at: "12-14 11:30", text: "我们店可以少盐"}
+  - {k: x15, post: f19, by: tandian, at: "12-14 13:30", text: "罗湖哪家？"}
+  - {k: x16, post: f19, by: waimai, at: "12-14 13:50", reply_to: x15, text: "东门那家"}
+  - {k: x17, post: f21, by: hongbei, at: "12-14 16:20", text: "热的好喝"}
+  - {k: x18, post: f21, by: shitang, at: "12-14 17:00", text: "多少钱一杯？"}
+  - {k: x19, post: f26, by: zaocan, at: "12-15 09:20", text: "先炒蛋"}
+  - {k: x20, post: f26, by: hongbei, at: "12-15 09:30", text: "先炒番茄"}
+  - {k: x21, post: f26, by: jiachang, at: "12-15 09:50", reply_to: x19, text: "都行，先炒蛋更嫩"}
+  - {k: x22, post: f12, by: yeshi, at: "12-13 19:30", text: "去吃过，汤很香"}
+  - {k: x23, post: f28, by: laohuang, at: "12-13 18:30", text: "我们也参加了"}
+  - {k: x24, post: f23, by: anan, at: "12-14 20:20", text: "蛋白没打发够"}
+  - {k: x25, post: f16, by: shitang, at: "12-15 07:20", text: "八块钱真便宜"}
+  - {k: x26, post: f29, by: jiachang, at: "12-12 09:30", text: "说得对"}
+
+hot:
+  - [潮汕牛肉火锅, 4420100, 5, 沸]
+  - [冬季奶茶新品, 3870500, 5, 热]
+  - [外卖减盐, 3120400, 2, 热]
+  - [番茄炒蛋之争, 2690700, 5, 新]
+  - [餐饮年末促销, 2240300, 2, ""]
+  - [老街牛杂摊退休, 1960800, 2, ""]
+  - [宝安夜市新摊位, 1740900, 5, ""]
+  - [糖水铺排队, 1520600, 5, ""]
+  - [猪脚饭外卖测评, 1380200, 5, ""]
+  - [科技园咖啡地图, 1210700, 5, ""]
+  - [美食纪录片, 1080400, 1, 新]
+  - [食堂麻辣烫, 960300, 2, ""]
+  - [戚风蛋糕翻车, 880100, 5, ""]
+  - [外卖包装环保, 790200, 2, ""]
+  - [少糖奶茶实测, 702600, 2, ""]
+  - [美食综艺, 640500, 1, ""]
+  - [智能炒菜机, 590300, 3, ""]
+  - [厨房小家电, 520800, 3, ""]
+  - [吃播主播, 470400, 1, ""]
+  - [扫码点餐, 430900, 3, ""]
+
+accounts:
+  - id: account-1
+    # 考试世界的账户数量故意和练习世界不同：活跃号没发过评论
+    expectEmpty: [comments_by_me_biz]
+    me: {name: 吃不胖的小鹿, description: 下班就去探店}
+    following: [tandian, tangshui, chaoshan, kafei, naicha, yeshi, laojie, meishi, jiachang, zaocan]
+    followers: [chaoshan, anan, shitang, hongbei, yeshi, zaocan, laohuang]
+    statuses:
+      - {k: y1, at: "12-14 21:00", text: "周末去吃了那家牛肉火锅，排了一小时，吊龙确实值得。"}
+      - {k: y2, at: "12-13 12:30", text: "公司楼下新开的面包店，可颂外酥里软，12 块一个。"}
+      - {k: y3, at: "12-12 22:10", text: "宝安的烤生蚝，三个二十，吃了两轮。"}
+      - {k: y4, at: "12-15 08:20", text: "降温第一天，来了一碗热乎的艇仔粥。"}
+      - {k: y5, at: "12-11 19:00", text: "自己在家试着做了少盐版番茄炒蛋，家人说淡了。"}
+      - {k: y6, at: "12-10 15:30", text: "下午茶点了杯冬季新品奶茶，太甜了，下次要少糖。"}
+      - {k: y7, at: "12-14 10:40", text: "姜撞奶卖完了，只买到双皮奶。"}
+      - {k: y8, at: "12-09 20:00", text: "第一次去老街吃云吞面，汤底真的鲜。"}
+    mentions:
+      - {by: chaoshan, at: "12-14 21:30", text: "@吃不胖的小鹿 下次一起去，我知道一家不用排队的"}
+      - {by: anan, at: "12-13 13:00", text: "@吃不胖的小鹿 谢谢来店里，明天有新口味"}
+      - {by: yeshi, at: "12-12 23:00", text: "@吃不胖的小鹿 还有一家烤串推荐你"}
+      - {by: zaocan, at: "12-10 07:30", text: "@吃不胖的小鹿 一起打卡吗"}
+    inbound:
+      - {k: u1, post: y1, by: chaoshan, at: "12-14 21:20", text: "吊龙最好吃"}
+      - {k: u2, post: y1, by: shitang, at: "12-14 21:40", text: "求地址"}
+      - {k: u3, post: y1, by: hongbei, at: "12-14 22:00", text: "看饿了"}
+      - {k: u4, post: y1, by: yeshi, at: "12-14 22:20", text: "下次带我"}
+      - {k: u5, post: y2, by: anan, at: "12-13 12:50", text: "谢谢光临"}
+      - {k: u6, post: y3, by: yeshi, at: "12-12 22:30", text: "我也去了那家"}
+      - {k: u7, post: y3, by: laohuang, at: "12-12 23:00", text: "那边确实热闹"}
+      - {k: u8, post: y7, by: tangshui, at: "12-14 11:00", text: "明天多做点"}
+      - {k: u9, post: y8, by: laojie, at: "12-09 20:30", text: "四十年老店"}
+    liked_by:
+      - {post: y1, by: chaoshan, at: "12-14 21:10"}
+      - {post: y1, by: shitang, at: "12-14 21:35"}
+      - {post: y1, by: hongbei, at: "12-14 21:50"}
+      - {post: y1, by: tandian, at: "12-14 22:30"}
+      - {post: y3, by: yeshi, at: "12-12 22:20"}
+      - {post: y3, by: laohuang, at: "12-12 22:50"}
+      - {post: y2, by: anan, at: "12-13 12:40"}
+      - {post: y7, by: tangshui, at: "12-14 10:50"}
+      - {post: y4, by: zaocan, at: "12-15 08:30"}
+      - {post: y8, by: laojie, at: "12-09 20:20"}
+  - id: account-2
+    # 普通号：没人@，收到的评论比活跃号的单条还多
+    expectEmpty: [statuses_mentions_biz]
+    me: {name: 外卖星人, description: 一日三餐靠外卖}
+    following: [waimai, xiaoyang, naicha, meishi, jiachang]
+    followers: [waimai, shitang]
+    statuses:
+      - {k: o1, at: "12-14 12:30", text: "今天的猪脚饭外卖，饭多肉少，差评。"}
+      - {k: o2, at: "12-12 18:30", text: "听营养师的话，外卖备注了少放盐。"}
+      - {k: o3, at: "12-10 21:00", text: "第一次自己煮面，煮成了面糊。"}
+    inbound:
+      - {k: v1, post: o1, by: waimai, at: "12-14 13:10", text: "换东门那家"}
+      - {k: v2, post: o3, by: jiachang, at: "12-10 21:30", text: "水开了再下面"}
+      - {k: v3, post: o3, by: shitang, at: "12-10 22:00", text: "哈哈哈"}
+      - {k: v4, post: o1, by: shitang, at: "12-14 13:30", text: "这家我也踩过雷"}
+      - {k: v5, post: o2, by: xiaoyang, at: "12-12 19:00", text: "少盐是对的"}
+      - {k: v6, post: o2, by: waimai, at: "12-12 19:20", text: "备注有时候店家不看"}
+      - {k: v7, post: o2, by: jiachang, at: "12-12 19:40", text: "可以试试自己做"}
+    my_comments:
+      - {post: f19, at: "12-14 13:40", text: "求店名"}
+      - {post: f13, at: "12-14 10:50", text: "收藏"}
+    liked_by:
+      - {post: o1, by: waimai, at: "12-14 13:15"}
+      - {post: o3, by: jiachang, at: "12-10 21:35"}
+      - {post: o3, by: shitang, at: "12-10 22:05"}
+  - id: account-3
+    # 新号：没人@、没发过评论，但有一条微博、一条评论、一个粉丝
+    expectEmpty: [statuses_mentions_biz, comments_by_me_biz]
+    me: {name: 用户3348, description: ""}
+    following: [meishi, tandian]
+    followers: [tangshui]
+    statuses:
+      - {k: n1, at: "12-15 09:40", text: "第一次发微博，就从吃开始。"}
+    inbound:
+      - {k: w1, post: n1, by: tangshui, at: "12-15 09:50", text: "欢迎来糖水铺坐坐"}

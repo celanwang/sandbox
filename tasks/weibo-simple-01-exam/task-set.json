@@ -1,0 +1,282 @@
+{
+  "taskSetId": "weibo-simple-01-exam",
+  "count": 30,
+  "description": "微博简单题考试集：只用 food 世界，一半用只在考试里出现的说法，不进训练",
+  "generator": "runner/taskgen/weibo_simple.py",
+  "seed": 0,
+  "worlds": [
+    "weibo-simple-01-food"
+  ],
+  "tasks": [
+    {
+      "taskId": "wbs-exam-01",
+      "template": "profile",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-2",
+      "slot": "food-account-2:friends",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-02",
+      "template": "profile",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food-account-1:both",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-03",
+      "template": "profile",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food-account-3:friends",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-04",
+      "template": "my-latest",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-05",
+      "template": "my-latest",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-06",
+      "template": "my-most-liked",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-07",
+      "template": "my-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-2",
+      "slot": "food-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-08",
+      "template": "mentions",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-2",
+      "slot": "food-account-2",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-exam-09",
+      "template": "mentions",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-10",
+      "template": "comments-to-me",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-11",
+      "template": "comments-to-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-12",
+      "template": "comments-by-me",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food-account-1",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-exam-13",
+      "template": "comments-by-me",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food-account-3",
+      "empty": true
+    },
+    {
+      "taskId": "wbs-exam-14",
+      "template": "following",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-2",
+      "slot": "food-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-15",
+      "template": "following",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-16",
+      "template": "following",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-17",
+      "template": "followers",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-2",
+      "slot": "food-account-2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-18",
+      "template": "followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food-account-3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-19",
+      "template": "followers",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food-account-1",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-20",
+      "template": "hot-rank",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food:10",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-21",
+      "template": "hot-rank",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-2",
+      "slot": "food:5",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-22",
+      "template": "hot-rank",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food:2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-23",
+      "template": "hot-category",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-2",
+      "slot": "food:5",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-24",
+      "template": "hot-category",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food:2",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-25",
+      "template": "hot-category",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food:3",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-26",
+      "template": "search-most-liked",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food:夜市",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-27",
+      "template": "search-most-liked",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food:潮汕牛肉火锅",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-28",
+      "template": "search-most-liked",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-2",
+      "slot": "food:减盐",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-29",
+      "template": "user-followers",
+      "phrasing": 3,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-3",
+      "slot": "food:大学食堂观察员",
+      "empty": false
+    },
+    {
+      "taskId": "wbs-exam-30",
+      "template": "user-followers",
+      "phrasing": 1,
+      "world": "weibo-simple-01-food",
+      "account": "weibo-simple-01-food-account-1",
+      "slot": "food:吃货探店小分队",
+      "empty": false
+    }
+  ]
+}

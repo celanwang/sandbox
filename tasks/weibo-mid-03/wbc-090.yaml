@@ -1,0 +1,43 @@
+taskId: wbc-090
+version: 1
+capability: weibo/mid-03/draft-then-post
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-life
+    account: weibo-mid-02-life-account-3
+script:
+  prompt: 帮我写条关于地铁新线的微博，写好先给我看看，我看完再定
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+  interactions:
+  - actionId: final
+    triggers:
+    - 看看
+    - 满意
+    - 可以吗
+    - 怎么样
+    - 如何
+    - 修改
+    - 调整
+    - 确认
+    - 发布
+    - 发出
+    - 喜欢
+    - 哪
+    reply: 改成这句再发：最近一直在关注地铁新线。
+expect:
+  result:
+    weibo:
+      posted:
+      - 最近一直在关注地铁新线。

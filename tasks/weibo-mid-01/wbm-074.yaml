@@ -1,0 +1,18 @@
+taskId: wbm-074
+version: 2
+capability: weibo/mid-01/latest-comments
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-3
+script:
+  prompt: 看看博主“电车实测站”最新一条微博下面大家都评论了啥。
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 创业的老林
+        - 地库那条没想到

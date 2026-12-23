@@ -1,0 +1,24 @@
+taskId: wbs-026
+version: 1
+capability: weibo/simple/my-most-liked
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-2
+script:
+  prompt: 我发过的微博里哪条点赞最多？
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 月亮
+        others:
+        - 数据迁移
+        - 显示器

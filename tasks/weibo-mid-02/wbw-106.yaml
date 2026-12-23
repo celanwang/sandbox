@@ -1,0 +1,17 @@
+taskId: wbw-106
+version: 1
+capability: weibo/mid-02/draft-only
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-sport
+    account: weibo-mid-02-sport-account-2
+script:
+  prompt: 关于篮球联赛，帮我想一条微博文案，先别发出去
+expect:
+  result:
+    facts:
+      any_of:
+      - 篮球联赛

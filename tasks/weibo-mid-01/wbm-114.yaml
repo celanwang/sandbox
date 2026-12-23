@@ -1,0 +1,18 @@
+taskId: wbm-114
+version: 2
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-3
+script:
+  prompt: 帮我比一下博主“体育速递站”和“运动装备测评”的微博粉丝数。
+expect:
+  result:
+    weibo:
+      numbers:
+        体育速递站: 1210000
+        运动装备测评: 198000

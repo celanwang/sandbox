@@ -1,0 +1,23 @@
+taskId: wbs-exam-14
+version: 1
+capability: weibo/simple/following
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-2
+script:
+  prompt: 我微博上都关注了谁？
+expect:
+  result:
+    call:
+      tool: friendships_friends_biz
+    facts:
+      required:
+      - 外卖测评君
+      - 营养师小杨
+      - 奶茶研究所
+      - 美食快讯
+      - 家常菜厨房

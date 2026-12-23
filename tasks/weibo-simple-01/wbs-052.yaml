@@ -1,0 +1,18 @@
+taskId: wbs-052
+version: 1
+capability: weibo/simple/comments-to-me
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-1
+script:
+  prompt: 最近谁评论了我的微博？说了什么？
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 快递员大刘
+        - 新线确实快

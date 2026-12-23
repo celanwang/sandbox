@@ -1,0 +1,17 @@
+taskId: wbm-018
+version: 2
+capability: weibo/mid-01/latest-likes
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-3
+script:
+  prompt: 帮我看看博主“南山吃喝玩乐”最新发的微博，内容和点赞数。
+expect:
+  result:
+    weibo:
+      numbers:
+        赞: 1830

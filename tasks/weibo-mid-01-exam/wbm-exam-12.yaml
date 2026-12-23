@@ -1,0 +1,17 @@
+taskId: wbm-exam-12
+version: 2
+capability: weibo/mid-01/reposters
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-3
+script:
+  prompt: “家常菜厨房”这个博主说“减盐不减味”的那条微博，转发的人有哪些？
+expect:
+  result:
+    facts:
+      required:
+      - 湘菜馆老黄

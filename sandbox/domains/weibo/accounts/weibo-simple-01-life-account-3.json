@@ -1,0 +1,31 @@
+{
+  "accountId": "weibo-simple-01-life-account-3",
+  "me": {
+    "uid": "20013",
+    "screen_name": "用户7731",
+    "description": "",
+    "followers_count": 0,
+    "friends_count": 2
+  },
+  "statuses": [
+    {
+      "idstr": "5200000000001057",
+      "uid": "20013",
+      "created_at": "2026-12-05T09:00:00+08:00",
+      "text": "第一次发微博，试试。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 0,
+      "featured": false
+    }
+  ],
+  "mentions": [],
+  "comments": [],
+  "attitudes": [],
+  "myComments": [],
+  "following": [
+    "10101",
+    "10116"
+  ],
+  "followers": []
+}

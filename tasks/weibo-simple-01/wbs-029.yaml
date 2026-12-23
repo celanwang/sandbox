@@ -1,0 +1,24 @@
+taskId: wbs-029
+version: 1
+capability: weibo/simple/my-most-liked
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-2
+script:
+  prompt: 看看我哪条微博赞最多。
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 过冬
+        others:
+        - 猪脚饭
+        - 绿萝

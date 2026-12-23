@@ -1,0 +1,1059 @@
+{
+  "worldId": "weibo-mid-01-life",
+  "window": {
+    "from": "2026-12-05T10:00:00+08:00",
+    "to": "2026-12-05T22:00:00+08:00"
+  },
+  "hotCategories": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6"
+  ],
+  "users": [
+    {
+      "uid": "11101",
+      "screen_name": "鹏城天气台",
+      "description": "深圳本地天气和出行提醒",
+      "followers_count": 812000,
+      "friends_count": 130
+    },
+    {
+      "uid": "11102",
+      "screen_name": "深圳地铁观察",
+      "description": "地铁新闻和换乘攻略（非官方）",
+      "followers_count": 436000,
+      "friends_count": 90
+    },
+    {
+      "uid": "11103",
+      "screen_name": "南山吃喝玩乐",
+      "description": "南山区吃喝玩乐",
+      "followers_count": 67500,
+      "friends_count": 520
+    },
+    {
+      "uid": "11104",
+      "screen_name": "福田打工人日记",
+      "description": "福田上班族的日常",
+      "followers_count": 23100,
+      "friends_count": 310
+    },
+    {
+      "uid": "11105",
+      "screen_name": "爬山的老周",
+      "description": "梧桐山常客",
+      "followers_count": 8800,
+      "friends_count": 260
+    },
+    {
+      "uid": "11106",
+      "screen_name": "咖啡师小林",
+      "description": "在科技园做咖啡",
+      "followers_count": 4100,
+      "friends_count": 180
+    },
+    {
+      "uid": "11107",
+      "screen_name": "宝安阿伟",
+      "description": "宝安本地人",
+      "followers_count": 2900,
+      "friends_count": 150
+    },
+    {
+      "uid": "11108",
+      "screen_name": "深圳湾骑行团",
+      "description": "深圳湾骑行约伴",
+      "followers_count": 15600,
+      "friends_count": 400
+    },
+    {
+      "uid": "11109",
+      "screen_name": "租房避坑指南",
+      "description": "深圳租房经验分享",
+      "followers_count": 98000,
+      "friends_count": 75
+    },
+    {
+      "uid": "11110",
+      "screen_name": "社康王医生",
+      "description": "社区医生，科普为主",
+      "followers_count": 51200,
+      "friends_count": 60
+    },
+    {
+      "uid": "11111",
+      "screen_name": "龙华二宝妈",
+      "description": "两个娃的妈妈",
+      "followers_count": 6200,
+      "friends_count": 330
+    },
+    {
+      "uid": "11112",
+      "screen_name": "花市小花",
+      "description": "种花养草",
+      "followers_count": 3300,
+      "friends_count": 210
+    },
+    {
+      "uid": "11113",
+      "screen_name": "快递员大刘",
+      "description": "跑南山片区的快递员",
+      "followers_count": 12400,
+      "friends_count": 95
+    },
+    {
+      "uid": "11114",
+      "screen_name": "周末演出速递",
+      "description": "深圳演出信息",
+      "followers_count": 27700,
+      "friends_count": 140
+    },
+    {
+      "uid": "11115",
+      "screen_name": "早茶陈伯",
+      "description": "退休了，爱喝早茶",
+      "followers_count": 760,
+      "friends_count": 40
+    },
+    {
+      "uid": "11116",
+      "screen_name": "鹏城民生速递",
+      "description": "本地民生新闻",
+      "followers_count": 655000,
+      "friends_count": 210
+    }
+  ],
+  "statuses": [
+    {
+      "idstr": "5200000000011001",
+      "uid": "11101",
+      "created_at": "2026-12-04T08:30:00+08:00",
+      "text": "【本周天气】新一股冷空气周四夜间到达，周五早晨最低 11 到 13 度，北部局地更低。白天多云，早晚通勤记得加件外套，周日起逐步回暖。#深圳降温#",
+      "reposts_count": 2,
+      "comments_count": 4,
+      "attitudes_count": 9320,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000011002",
+      "uid": "11101",
+      "created_at": "2026-12-05T07:10:00+08:00",
+      "text": "冷空气预警：今明两天降温 8 到 10 度，沿海阵风 6 到 7 级，出海和登山注意安全。#深圳降温#",
+      "reposts_count": 2,
+      "comments_count": 2,
+      "attitudes_count": 5130,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000011003",
+      "uid": "11101",
+      "created_at": "2026-12-02T18:00:00+08:00",
+      "text": "本周末空气质量良，适合户外。下周一可能有小雨，记得收衣服。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 860,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011004",
+      "uid": "11116",
+      "created_at": "2026-12-05T08:05:00+08:00",
+      "text": "降温来了，多个社区开放临时取暖点，独居老人可以拨打社区电话预约上门探访。#深圳降温#",
+      "reposts_count": 1,
+      "comments_count": 3,
+      "attitudes_count": 12400,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000011005",
+      "uid": "11103",
+      "created_at": "2026-12-05T09:12:00+08:00",
+      "text": "一降温，南山几家糖水铺的姜撞奶就排起长队，你们最爱哪家？#深圳降温#",
+      "reposts_count": 0,
+      "comments_count": 3,
+      "attitudes_count": 1830,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011006",
+      "uid": "11113",
+      "created_at": "2026-12-04T21:40:00+08:00",
+      "text": "今天降温，跑了 140 单，手冻得握不住车把。大家收快递的时候说声谢谢就很暖了。#深圳降温#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 640,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011007",
+      "uid": "11102",
+      "created_at": "2026-12-03T12:00:00+08:00",
+      "text": "地铁新线明天开始试运营，南山到前海多了一条通勤路线，首班 6:30，末班 23:00。#地铁新线#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 3120,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000011008",
+      "uid": "11102",
+      "created_at": "2026-12-04T19:30:00+08:00",
+      "text": "试运营第一天实测：后海到前海湾 12 分钟，换乘通道比想象的长，早高峰预留 5 分钟。#地铁新线#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 2210,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011009",
+      "uid": "11104",
+      "created_at": "2026-12-04T09:20:00+08:00",
+      "text": "坐新线上班，比原来少换乘一次，但出站口离公司还要走十分钟，算是打平。#地铁新线#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 470,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011010",
+      "uid": "11116",
+      "created_at": "2026-12-03T20:15:00+08:00",
+      "text": "新线试运营期间部分站点只开一个出入口，出行前看清站内公告。#地铁新线#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 2960,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011011",
+      "uid": "11105",
+      "created_at": "2026-12-01T07:30:00+08:00",
+      "text": "梧桐山泰山涧上，好汉坡下，四个半小时。降温后山顶风很大，冲锋衣一定要带。#梧桐山#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 1260,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011012",
+      "uid": "11105",
+      "created_at": "2026-12-03T16:45:00+08:00",
+      "text": "梧桐山周末人多，建议七点前到停车场。下山走凤凰台那条，膝盖压力小一点。#梧桐山#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 390,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011013",
+      "uid": "11107",
+      "created_at": "2026-12-02T10:10:00+08:00",
+      "text": "第一次爬梧桐山，好汉坡爬到怀疑人生，下次一定先练腿。#梧桐山#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 155,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011014",
+      "uid": "11108",
+      "created_at": "2026-12-04T17:20:00+08:00",
+      "text": "周六早上 7 点深圳湾公园集合，骑行到西湾红树林，全程 30 公里，新手友好。#深圳湾骑行#",
+      "reposts_count": 3,
+      "comments_count": 3,
+      "attitudes_count": 2580,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000011015",
+      "uid": "11108",
+      "created_at": "2026-12-01T20:00:00+08:00",
+      "text": "上周骑行合影出来了，一共 46 个人，感谢大家守时。#深圳湾骑行#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 920,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011016",
+      "uid": "11106",
+      "created_at": "2026-12-03T08:40:00+08:00",
+      "text": "早上骑车去店里，深圳湾的日出真的绝了，今天的手冲送给第一个说暗号的客人。#深圳湾骑行#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 330,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011017",
+      "uid": "11109",
+      "created_at": "2026-12-02T12:30:00+08:00",
+      "text": "租房签合同前必看三件事：水电是不是民用价、押金怎么退、提前退租的违约金。#租房#",
+      "reposts_count": 2,
+      "comments_count": 3,
+      "attitudes_count": 6810,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000011018",
+      "uid": "11109",
+      "created_at": "2026-12-04T13:00:00+08:00",
+      "text": "粉丝投稿：在科技园附近找房两周，单间普遍 2800 到 3500，带阳台的要再加 300。#租房#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 4470,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011019",
+      "uid": "11104",
+      "created_at": "2026-12-01T22:10:00+08:00",
+      "text": "房东说下个月要涨 200 租金，纠结要不要搬。#租房#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 285,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011020",
+      "uid": "11115",
+      "created_at": "2026-12-04T08:00:00+08:00",
+      "text": "早茶还是要吃虾饺和凤爪，一壶普洱坐到十点。#早茶#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 96,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011021",
+      "uid": "11103",
+      "created_at": "2026-12-02T11:00:00+08:00",
+      "text": "南山五家老字号早茶店测评，按性价比排了个顺序，第一名人均 45。#早茶#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 2740,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000011022",
+      "uid": "11111",
+      "created_at": "2026-12-03T10:30:00+08:00",
+      "text": "带两个娃去喝早茶，一个打翻了茶，一个把叉烧包掰成八瓣。#早茶#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 510,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011023",
+      "uid": "11115",
+      "created_at": "2026-12-01T08:15:00+08:00",
+      "text": "早茶店的老伙计退休了，以后再也吃不到他推车卖的马拉糕。#早茶#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 77,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011024",
+      "uid": "11110",
+      "created_at": "2026-12-04T15:00:00+08:00",
+      "text": "降温后感冒的人明显多了。发烧超过三天、呼吸急促要及时就医，普通感冒多休息多喝水就行。",
+      "reposts_count": 0,
+      "comments_count": 3,
+      "attitudes_count": 3650,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011025",
+      "uid": "11110",
+      "created_at": "2026-12-01T14:20:00+08:00",
+      "text": "社康本周六上午有免费的血压血糖筛查，带上医保卡就行。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 1120,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011026",
+      "uid": "11111",
+      "created_at": "2026-12-04T20:50:00+08:00",
+      "text": "老二今天在幼儿园学会了系鞋带，回家演示了十遍。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 230,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011027",
+      "uid": "11112",
+      "created_at": "2026-12-03T15:30:00+08:00",
+      "text": "年宵花市还没开，三角梅已经开爆了，阳台一片红。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 410,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011028",
+      "uid": "11112",
+      "created_at": "2026-12-05T08:20:00+08:00",
+      "text": "降温之前把多肉都搬进屋了，冻伤一次心疼一整年。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 180,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011029",
+      "uid": "11114",
+      "created_at": "2026-12-04T12:00:00+08:00",
+      "text": "本周六晚上蛇口有一场独立乐队专场，八点开始，现场票还有少量。",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 1590,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011030",
+      "uid": "11114",
+      "created_at": "2026-12-02T19:00:00+08:00",
+      "text": "下周演出预告：周五民谣、周六摇滚、周日爵士，详细信息看主页置顶。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 760,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011031",
+      "uid": "11107",
+      "created_at": "2026-12-04T18:30:00+08:00",
+      "text": "宝安中心的夜市又开了，炒粉加个蛋只要 15 块。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 92,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011032",
+      "uid": "11113",
+      "created_at": "2026-12-02T22:30:00+08:00",
+      "text": "双十二快到了，南山片区的件量已经开始涨，大家下单地址写清楚楼栋号。",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 1020,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011033",
+      "uid": "11106",
+      "created_at": "2026-12-05T07:50:00+08:00",
+      "text": "降温第一天，热拿铁卖了平时的两倍。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 205,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011034",
+      "uid": "11104",
+      "created_at": "2026-12-03T21:00:00+08:00",
+      "text": "加班到九点，楼下便利店的关东煮就是我的晚饭。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 136,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011035",
+      "uid": "11108",
+      "created_at": "2026-12-03T09:00:00+08:00",
+      "text": "骑行装备清单：头盔、手套、尾灯、补胎工具，一个都不能少。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 655,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011036",
+      "uid": "11107",
+      "created_at": "2026-12-04T09:10:00+08:00",
+      "text": "转发提醒家里老人，这几天别出门晨练了。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 44,
+      "featured": false,
+      "retweeted_id": "5200000000011001"
+    },
+    {
+      "idstr": "5200000000011037",
+      "uid": "11104",
+      "created_at": "2026-12-05T08:40:00+08:00",
+      "text": "收到，出门加衣服。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 58,
+      "featured": false,
+      "retweeted_id": "5200000000011002"
+    },
+    {
+      "idstr": "5200000000011038",
+      "uid": "11108",
+      "created_at": "2026-12-04T18:00:00+08:00",
+      "text": "还有 10 个名额，想来的赶紧报名。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 120,
+      "featured": false,
+      "retweeted_id": "5200000000011014"
+    },
+    {
+      "idstr": "5200000000011039",
+      "uid": "11111",
+      "created_at": "2026-12-03T11:20:00+08:00",
+      "text": "收藏了，明年换房的时候用得上。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 67,
+      "featured": false,
+      "retweeted_id": "5200000000011017"
+    },
+    {
+      "idstr": "5200000000011040",
+      "uid": "11105",
+      "created_at": "2026-12-05T06:50:00+08:00",
+      "text": "今天别上山了，风太大。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 101,
+      "featured": false,
+      "retweeted_id": "5200000000011001"
+    },
+    {
+      "idstr": "5200000000011041",
+      "uid": "11101",
+      "created_at": "2026-12-05T09:30:00+08:00",
+      "text": "【周末出行提醒】这个周末冷空气还在，周六早晨最低 10 度左右，海边风力明显偏大。周六上午深圳湾一带有骑行和跑步活动，路过的朋友注意避让，带孩子的家长尽量别去最靠近水边的位置。中午前后云层会变薄，下午可以晒到太阳，但早晚温差有 8 度，出门记得带件外套。另外提醒两件事：第一，周六早上海边栈道临时封闭到中午 12 点，想看日出的朋友换个地方；第二，周日傍晚可能有短时阵雨，晾在阳台的衣服记得收。",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 7780,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011042",
+      "uid": "11110",
+      "created_at": "2026-12-05T08:40:00+08:00",
+      "text": "最近来社康看病的居民里，感冒和咽喉炎占了一大半。这里统一回答几个大家问得最多的问题：普通感冒一般一周左右自己会好，多喝水、多休息就行，不需要一上来就吃抗生素；发烧超过三天、咳嗽带血、呼吸急促，要及时去医院；家里有老人和小孩的，尽量不要共用毛巾和水杯。再说两个安排：社康周日下午加开一场流感疫苗接种，需要提前在公众号预约；下周一起，周三晚上的慢病门诊延长到八点半。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 2350,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011043",
+      "uid": "11109",
+      "created_at": "2026-12-05T09:50:00+08:00",
+      "text": "收到很多粉丝问退租的事，整理一下我自己和朋友踩过的坑。很多人以为提前一个月说一声就行，其实要看合同怎么写，有的合同写的是提前两个月，不然押金直接扣掉；还有人退租那天才发现钥匙少了一把，被扣了换锁的钱；水电燃气的最后一期账单，也最好当着房东的面结清。最重要的两条放最后：退租时一定要拍照留存房屋现状，每个房间都拍；押金退还的时间和方式，要让房东在聊天记录里写清楚。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 3380,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000011044",
+      "uid": "11115",
+      "created_at": "2026-12-05T08:50:00+08:00",
+      "text": "转给老伙计们看看。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 33,
+      "featured": false,
+      "retweeted_id": "5200000000011002"
+    },
+    {
+      "idstr": "5200000000011045",
+      "uid": "11104",
+      "created_at": "2026-12-02T15:00:00+08:00",
+      "text": "收藏，下个月换房用。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 49,
+      "featured": false,
+      "retweeted_id": "5200000000011017"
+    },
+    {
+      "idstr": "5200000000011046",
+      "uid": "11106",
+      "created_at": "2026-12-04T18:40:00+08:00",
+      "text": "店里的熟客可以一起来。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 61,
+      "featured": false,
+      "retweeted_id": "5200000000011014"
+    },
+    {
+      "idstr": "5200000000011047",
+      "uid": "11107",
+      "created_at": "2026-12-04T19:00:00+08:00",
+      "text": "我也去。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 38,
+      "featured": false,
+      "retweeted_id": "5200000000011014"
+    },
+    {
+      "idstr": "5200000000011048",
+      "uid": "11110",
+      "created_at": "2026-12-05T08:20:00+08:00",
+      "text": "独居老人身体不舒服，也可以打社康电话。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 112,
+      "featured": false,
+      "retweeted_id": "5200000000011004"
+    }
+  ],
+  "comments": [
+    {
+      "idstr": "4900000000011001",
+      "status_id": "5200000000011001",
+      "uid": "11103",
+      "created_at": "2026-12-04T09:00:00+08:00",
+      "text": "终于等到冬天了"
+    },
+    {
+      "idstr": "4900000000011002",
+      "status_id": "5200000000011001",
+      "uid": "11113",
+      "created_at": "2026-12-04T09:30:00+08:00",
+      "text": "跑单的又要遭罪了"
+    },
+    {
+      "idstr": "4900000000011003",
+      "status_id": "5200000000011001",
+      "uid": "11105",
+      "created_at": "2026-12-04T10:05:00+08:00",
+      "text": "周末还能爬山吗？"
+    },
+    {
+      "idstr": "4900000000011004",
+      "status_id": "5200000000011001",
+      "uid": "11101",
+      "created_at": "2026-12-04T10:20:00+08:00",
+      "text": "周六风大不建议，周日可以",
+      "reply_to": "4900000000011003"
+    },
+    {
+      "idstr": "4900000000011005",
+      "status_id": "5200000000011002",
+      "uid": "11116",
+      "created_at": "2026-12-05T07:30:00+08:00",
+      "text": "大家注意防风"
+    },
+    {
+      "idstr": "4900000000011006",
+      "status_id": "5200000000011002",
+      "uid": "11111",
+      "created_at": "2026-12-05T07:45:00+08:00",
+      "text": "孩子学校要不要停晨跑？"
+    },
+    {
+      "idstr": "4900000000011007",
+      "status_id": "5200000000011004",
+      "uid": "11115",
+      "created_at": "2026-12-05T08:30:00+08:00",
+      "text": "社区电话是多少？"
+    },
+    {
+      "idstr": "4900000000011008",
+      "status_id": "5200000000011004",
+      "uid": "11116",
+      "created_at": "2026-12-05T08:50:00+08:00",
+      "text": "各社区不同，可以在街道公众号查",
+      "reply_to": "4900000000011007"
+    },
+    {
+      "idstr": "4900000000011009",
+      "status_id": "5200000000011004",
+      "uid": "11110",
+      "created_at": "2026-12-05T09:00:00+08:00",
+      "text": "取暖时注意用电安全"
+    },
+    {
+      "idstr": "4900000000011010",
+      "status_id": "5200000000011005",
+      "uid": "11106",
+      "created_at": "2026-12-05T09:20:00+08:00",
+      "text": "海月那家最好喝"
+    },
+    {
+      "idstr": "4900000000011011",
+      "status_id": "5200000000011005",
+      "uid": "11104",
+      "created_at": "2026-12-05T09:25:00+08:00",
+      "text": "下班去排"
+    },
+    {
+      "idstr": "4900000000011012",
+      "status_id": "5200000000011005",
+      "uid": "11107",
+      "created_at": "2026-12-05T09:40:00+08:00",
+      "text": "宝安有没有推荐？"
+    },
+    {
+      "idstr": "4900000000011013",
+      "status_id": "5200000000011007",
+      "uid": "11104",
+      "created_at": "2026-12-03T12:30:00+08:00",
+      "text": "终于不用绕路了"
+    },
+    {
+      "idstr": "4900000000011014",
+      "status_id": "5200000000011007",
+      "uid": "11109",
+      "created_at": "2026-12-03T13:10:00+08:00",
+      "text": "沿线租金要涨了吧"
+    },
+    {
+      "idstr": "4900000000011015",
+      "status_id": "5200000000011008",
+      "uid": "11106",
+      "created_at": "2026-12-04T19:50:00+08:00",
+      "text": "换乘通道确实长"
+    },
+    {
+      "idstr": "4900000000011016",
+      "status_id": "5200000000011011",
+      "uid": "11107",
+      "created_at": "2026-12-01T09:00:00+08:00",
+      "text": "大佬带带我"
+    },
+    {
+      "idstr": "4900000000011017",
+      "status_id": "5200000000011011",
+      "uid": "11105",
+      "created_at": "2026-12-01T09:30:00+08:00",
+      "text": "下周六一起",
+      "reply_to": "4900000000011016"
+    },
+    {
+      "idstr": "4900000000011018",
+      "status_id": "5200000000011014",
+      "uid": "11106",
+      "created_at": "2026-12-04T17:40:00+08:00",
+      "text": "报名！"
+    },
+    {
+      "idstr": "4900000000011019",
+      "status_id": "5200000000011014",
+      "uid": "11107",
+      "created_at": "2026-12-04T18:10:00+08:00",
+      "text": "新手能跟上吗？"
+    },
+    {
+      "idstr": "4900000000011020",
+      "status_id": "5200000000011014",
+      "uid": "11108",
+      "created_at": "2026-12-04T18:20:00+08:00",
+      "text": "能，有人压尾",
+      "reply_to": "4900000000011019"
+    },
+    {
+      "idstr": "4900000000011021",
+      "status_id": "5200000000011017",
+      "uid": "11104",
+      "created_at": "2026-12-02T13:00:00+08:00",
+      "text": "说得太对了，上次押金就没退回来"
+    },
+    {
+      "idstr": "4900000000011022",
+      "status_id": "5200000000011017",
+      "uid": "11111",
+      "created_at": "2026-12-02T13:30:00+08:00",
+      "text": "收藏"
+    },
+    {
+      "idstr": "4900000000011023",
+      "status_id": "5200000000011017",
+      "uid": "11109",
+      "created_at": "2026-12-02T14:00:00+08:00",
+      "text": "可以找街道调解",
+      "reply_to": "4900000000011021"
+    },
+    {
+      "idstr": "4900000000011024",
+      "status_id": "5200000000011021",
+      "uid": "11115",
+      "created_at": "2026-12-02T11:30:00+08:00",
+      "text": "第一名我常去"
+    },
+    {
+      "idstr": "4900000000011025",
+      "status_id": "5200000000011021",
+      "uid": "11111",
+      "created_at": "2026-12-02T12:10:00+08:00",
+      "text": "带娃能去吗？"
+    },
+    {
+      "idstr": "4900000000011026",
+      "status_id": "5200000000011024",
+      "uid": "11111",
+      "created_at": "2026-12-04T15:20:00+08:00",
+      "text": "孩子咳嗽一周了要去看吗？"
+    },
+    {
+      "idstr": "4900000000011027",
+      "status_id": "5200000000011024",
+      "uid": "11110",
+      "created_at": "2026-12-04T15:40:00+08:00",
+      "text": "咳嗽超过一周建议来社康看看",
+      "reply_to": "4900000000011026"
+    },
+    {
+      "idstr": "4900000000011028",
+      "status_id": "5200000000011024",
+      "uid": "11104",
+      "created_at": "2026-12-04T16:00:00+08:00",
+      "text": "办公室一半人请假了"
+    },
+    {
+      "idstr": "4900000000011029",
+      "status_id": "5200000000011029",
+      "uid": "11103",
+      "created_at": "2026-12-04T12:30:00+08:00",
+      "text": "票价多少？"
+    },
+    {
+      "idstr": "4900000000011030",
+      "status_id": "5200000000011029",
+      "uid": "11114",
+      "created_at": "2026-12-04T12:45:00+08:00",
+      "text": "预售 80，现场 100",
+      "reply_to": "4900000000011029"
+    },
+    {
+      "idstr": "4900000000011031",
+      "status_id": "5200000000011032",
+      "uid": "11104",
+      "created_at": "2026-12-02T23:00:00+08:00",
+      "text": "辛苦了"
+    },
+    {
+      "idstr": "4900000000011032",
+      "status_id": "5200000000011032",
+      "uid": "11115",
+      "created_at": "2026-12-03T07:00:00+08:00",
+      "text": "楼栋号一定写"
+    },
+    {
+      "idstr": "4900000000011033",
+      "status_id": "5200000000011027",
+      "uid": "11111",
+      "created_at": "2026-12-03T16:00:00+08:00",
+      "text": "好漂亮，在哪买的？"
+    },
+    {
+      "idstr": "4900000000011034",
+      "status_id": "5200000000011020",
+      "uid": "11103",
+      "created_at": "2026-12-04T08:30:00+08:00",
+      "text": "陈伯去的哪家？"
+    },
+    {
+      "idstr": "4900000000011035",
+      "status_id": "5200000000011009",
+      "uid": "11107",
+      "created_at": "2026-12-04T09:40:00+08:00",
+      "text": "同感"
+    },
+    {
+      "idstr": "4900000000011036",
+      "status_id": "5200000000011018",
+      "uid": "11104",
+      "created_at": "2026-12-04T13:30:00+08:00",
+      "text": "福田更贵"
+    },
+    {
+      "idstr": "4900000000011037",
+      "status_id": "5200000000011018",
+      "uid": "11107",
+      "created_at": "2026-12-04T14:00:00+08:00",
+      "text": "宝安便宜一半"
+    },
+    {
+      "idstr": "4900000000011038",
+      "status_id": "5200000000011033",
+      "uid": "11104",
+      "created_at": "2026-12-05T08:10:00+08:00",
+      "text": "给我留一杯"
+    },
+    {
+      "idstr": "4900000000011039",
+      "status_id": "5200000000011010",
+      "uid": "11115",
+      "created_at": "2026-12-03T20:40:00+08:00",
+      "text": "老人家进站要找好久"
+    },
+    {
+      "idstr": "4900000000011040",
+      "status_id": "5200000000011022",
+      "uid": "11115",
+      "created_at": "2026-12-03T11:00:00+08:00",
+      "text": "带娃喝早茶不容易"
+    },
+    {
+      "idstr": "4900000000011041",
+      "status_id": "5200000000011041",
+      "uid": "11105",
+      "created_at": "2026-12-05T09:40:00+08:00",
+      "text": "收到，周六改去南山公园"
+    },
+    {
+      "idstr": "4900000000011042",
+      "status_id": "5200000000011041",
+      "uid": "11108",
+      "created_at": "2026-12-05T09:45:00+08:00",
+      "text": "骑行团集合点改到红树林"
+    },
+    {
+      "idstr": "4900000000011043",
+      "status_id": "5200000000011042",
+      "uid": "11111",
+      "created_at": "2026-12-05T08:55:00+08:00",
+      "text": "疫苗要带什么证件？"
+    },
+    {
+      "idstr": "4900000000011044",
+      "status_id": "5200000000011043",
+      "uid": "11104",
+      "created_at": "2026-12-05T09:55:00+08:00",
+      "text": "第二条我就吃过亏"
+    }
+  ],
+  "hotWords": [
+    {
+      "word": "深圳降温",
+      "num": 4826310,
+      "category": "2",
+      "label": "沸"
+    },
+    {
+      "word": "地铁新线",
+      "num": 3311020,
+      "category": "2",
+      "label": "热"
+    },
+    {
+      "word": "跨年晚会阵容",
+      "num": 2450100,
+      "category": "1",
+      "label": "热"
+    },
+    {
+      "word": "手机新品发布会",
+      "num": 2088700,
+      "category": "3",
+      "label": "热"
+    },
+    {
+      "word": "姜撞奶",
+      "num": 1730200,
+      "category": "5",
+      "label": "新"
+    },
+    {
+      "word": "蛇口乐队专场",
+      "num": 1681900,
+      "category": "1",
+      "label": ""
+    },
+    {
+      "word": "马拉松报名",
+      "num": 1570400,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "电动车冬季续航",
+      "num": 1460900,
+      "category": "3",
+      "label": ""
+    },
+    {
+      "word": "某球队三连胜",
+      "num": 1355700,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "社区取暖点",
+      "num": 1288400,
+      "category": "2",
+      "label": "新"
+    },
+    {
+      "word": "双十二快递",
+      "num": 1120300,
+      "category": "2",
+      "label": ""
+    },
+    {
+      "word": "深圳湾骑行",
+      "num": 1004500,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "租房",
+      "num": 980550,
+      "category": "2",
+      "label": ""
+    },
+    {
+      "word": "端侧小模型",
+      "num": 905400,
+      "category": "3",
+      "label": "新"
+    },
+    {
+      "word": "早茶",
+      "num": 860300,
+      "category": "5",
+      "label": ""
+    },
+    {
+      "word": "梧桐山",
+      "num": 788600,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "冬季养生汤",
+      "num": 701800,
+      "category": "5",
+      "label": ""
+    },
+    {
+      "word": "年末片单",
+      "num": 612300,
+      "category": "1",
+      "label": ""
+    },
+    {
+      "word": "独立乐队巡演",
+      "num": 530900,
+      "category": "1",
+      "label": ""
+    },
+    {
+      "word": "三角梅花期",
+      "num": 455100,
+      "category": "5",
+      "label": ""
+    }
+  ]
+}

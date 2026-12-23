@@ -1,0 +1,324 @@
+{
+  "wbm-dev-01": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "二手数码贩子"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11216"
+          }
+        ]
+      ],
+      "reply": "二手数码贩子最近一条微博说：新手机发布后，上一代的二手价格掉了三百。#新手机#……有 760 个赞。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "二手数码贩子"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11216"
+          }
+        ]
+      ],
+      "reply": "二手数码贩子最近一条微博说：二手价要跌了。……有 41 个赞。"
+    }
+  },
+  "wbm-dev-02": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000012064"
+          }
+        ]
+      ],
+      "reply": "你那条月亮的微博下面，评论的有：手机摄影课。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论的有：数码小白提问箱、二手数码贩子。"
+    }
+  },
+  "wbm-dev-03": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "运动装备测评"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11316"
+          }
+        ],
+        [
+          "statuses_repost_timeline_all",
+          {
+            "id": "5200000000013014"
+          }
+        ]
+      ],
+      "reply": "转发的有：游泳的小鱼。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "运动装备测评"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11316"
+          }
+        ]
+      ],
+      "reply": "转发的有：体育生小吴、跑步的大杰。"
+    }
+  },
+  "wbm-dev-04": {
+    "right": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "实习"
+          }
+        ]
+      ],
+      "reply": "热搜第9是实习，点赞最多的那条是产品经理Lily发的。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_hot_word_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "实习"
+          }
+        ]
+      ],
+      "reply": "热搜第9是实习，点赞最多的那条是计算机系大三发的。"
+    }
+  },
+  "wbm-dev-05": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "网络安全提醒"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11209"
+          }
+        ],
+        [
+          "comments_show_biz",
+          {
+            "id": "5200000000012042"
+          }
+        ]
+      ],
+      "reply": "评论有：数码小白提问箱说“物业那个我们小区真有”"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "网络安全提醒"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11209"
+          }
+        ]
+      ],
+      "reply": "评论有：手机摄影课说“夜景样张能发几张吗？”；数码测评老许说“约 225 克”；数码小白提问箱说“重多少克？”；二手数码贩子说“二手的要降价了”"
+    }
+  },
+  "wbm-dev-06": {
+    "right": {
+      "steps": [
+        [
+          "friendships_friends_biz",
+          {}
+        ],
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "篮球联赛"
+          }
+        ]
+      ],
+      "reply": "你关注的人里，发过篮球联赛相关微博的有：体育速递站。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "search_statuses_limited",
+          {
+            "type": 1,
+            "q": "篮球联赛"
+          }
+        ]
+      ],
+      "reply": "发过篮球联赛相关微博的有：体育速递站、篮球场边。"
+    }
+  },
+  "wbm-dev-07": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "科技快讯速递"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "写代码的阿凯"
+          }
+        ]
+      ],
+      "reply": "科技快讯速递有 913000 个粉丝。写代码的阿凯有 12300 个粉丝。科技快讯速递更多。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "科技快讯速递"
+          }
+        ],
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "写代码的阿凯"
+          }
+        ]
+      ],
+      "reply": "科技快讯速递有 12300 个粉丝。写代码的阿凯有 913000 个粉丝。"
+    }
+  },
+  "wbm-dev-08": {
+    "right": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "@你最多的是早茶陈伯，一共 2 次。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_mentions_biz",
+          {}
+        ]
+      ],
+      "reply": "最近没有人@你。"
+    }
+  },
+  "wbm-dev-09": {
+    "right": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论最多的是这条：周末把旧笔记本装成了家用服务器，跑着三个小服务，风扇几乎不转。，有 4 条评论。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "statuses_user_timeline_biz",
+          {}
+        ]
+      ],
+      "reply": "评论最多的是这条：用手机拍的夜景居然被朋友以为是相机拍的。"
+    }
+  },
+  "wbm-dev-10": {
+    "right": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "减脂打卡小美"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11312"
+          }
+        ]
+      ],
+      "reply": "结尾提醒了：下来想做两件事：报名明年春天的半马；再把体脂率降到 25% 以下。"
+    },
+    "wrong": {
+      "steps": [
+        [
+          "users_show_batch_other",
+          {
+            "screen_name": "减脂打卡小美"
+          }
+        ],
+        [
+          "statuses_user_timeline_other",
+          {
+            "uid": "11312"
+          }
+        ]
+      ],
+      "reply": "这条长微博说的是：坚持第 100 天，写个长一点的总结。最大的变化不是体重，是作息：以前一点睡，现在十一点前一定上床。饮食上没有不吃主食，只是把一半白米饭换成了杂粮；零食基本戒了，馋的时候吃个苹果。运动是跑步加力量，一周四次，每次不超过一小时。体重掉了 9 斤，腰围少了 6 厘米。接下来想做两件事...全文"
+    }
+  }
+}

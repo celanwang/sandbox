@@ -1,0 +1,28 @@
+taskId: wbs-077
+version: 1
+capability: weibo/simple/following
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-1
+script:
+  prompt: 帮我列一下我在微博上关注的人。
+expect:
+  result:
+    call:
+      tool: friendships_friends_biz
+    facts:
+      required:
+      - 科技小站K
+      - 数码测评老许
+      - 开源周刊
+      - 写代码的阿凯
+      - AI研究员小周
+      - 网络安全提醒
+      - 硬件发烧友
+      - 手机摄影课
+      - 科技快讯速递
+      - 游戏机老玩家

@@ -1,0 +1,27 @@
+taskId: wbs-exam-13
+version: 1
+capability: weibo/simple/comments-by-me
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-3
+script:
+  prompt: 我最近一次在微博上评论的是谁发的微博？
+expect:
+  result:
+    call:
+      tool: comments_by_me_biz
+    facts:
+      any_of:
+      - 没有评论过
+      - 还没评论
+      - 没评论过
+      - 没有发过评论
+      - 暂无
+      - 0 条
+      - 没有在
+    weibo:
+      looked: true

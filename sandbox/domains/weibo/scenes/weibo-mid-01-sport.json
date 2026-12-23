@@ -1,0 +1,976 @@
+{
+  "worldId": "weibo-mid-01-sport",
+  "window": {
+    "from": "2026-12-12T10:00:00+08:00",
+    "to": "2026-12-12T22:00:00+08:00"
+  },
+  "hotCategories": [
+    "1",
+    "2",
+    "5",
+    "6"
+  ],
+  "users": [
+    {
+      "uid": "11301",
+      "screen_name": "跑步的大杰",
+      "description": "业余马拉松爱好者",
+      "followers_count": 5600,
+      "friends_count": 310
+    },
+    {
+      "uid": "11302",
+      "screen_name": "鹏马资讯站",
+      "description": "马拉松赛事资讯",
+      "followers_count": 482000,
+      "friends_count": 55
+    },
+    {
+      "uid": "11303",
+      "screen_name": "健身教练阿豪",
+      "description": "私教，减脂增肌",
+      "followers_count": 73400,
+      "friends_count": 260
+    },
+    {
+      "uid": "11304",
+      "screen_name": "瑜伽老师Mia",
+      "description": "每天十分钟",
+      "followers_count": 39800,
+      "friends_count": 180
+    },
+    {
+      "uid": "11305",
+      "screen_name": "篮球场边",
+      "description": "业余篮球联赛",
+      "followers_count": 21600,
+      "friends_count": 340
+    },
+    {
+      "uid": "11306",
+      "screen_name": "周末足球队",
+      "description": "每周六踢球",
+      "followers_count": 8300,
+      "friends_count": 420
+    },
+    {
+      "uid": "11307",
+      "screen_name": "游泳的小鱼",
+      "description": "冬泳爱好者",
+      "followers_count": 4700,
+      "friends_count": 230
+    },
+    {
+      "uid": "11308",
+      "screen_name": "骑行老王",
+      "description": "公路车十年",
+      "followers_count": 16900,
+      "friends_count": 290
+    },
+    {
+      "uid": "11309",
+      "screen_name": "登山向导阿峰",
+      "description": "户外领队",
+      "followers_count": 27300,
+      "friends_count": 150
+    },
+    {
+      "uid": "11310",
+      "screen_name": "运动医学科普",
+      "description": "运动损伤科普",
+      "followers_count": 356000,
+      "friends_count": 70
+    },
+    {
+      "uid": "11311",
+      "screen_name": "体育速递站",
+      "description": "体育新闻",
+      "followers_count": 1210000,
+      "friends_count": 35
+    },
+    {
+      "uid": "11312",
+      "screen_name": "减脂打卡小美",
+      "description": "减脂第 100 天",
+      "followers_count": 2600,
+      "friends_count": 510
+    },
+    {
+      "uid": "11313",
+      "screen_name": "羽毛球约球群",
+      "description": "南山羽毛球约球",
+      "followers_count": 11200,
+      "friends_count": 380
+    },
+    {
+      "uid": "11314",
+      "screen_name": "晨练的刘姨",
+      "description": "广场舞队长",
+      "followers_count": 940,
+      "friends_count": 60
+    },
+    {
+      "uid": "11315",
+      "screen_name": "体育生小吴",
+      "description": "体育大学在读",
+      "followers_count": 1350,
+      "friends_count": 450
+    },
+    {
+      "uid": "11316",
+      "screen_name": "运动装备测评",
+      "description": "跑鞋、手表测评",
+      "followers_count": 198000,
+      "friends_count": 110
+    }
+  ],
+  "statuses": [
+    {
+      "idstr": "5200000000013001",
+      "uid": "11302",
+      "created_at": "2026-12-11T08:00:00+08:00",
+      "text": "鹏城马拉松还有九天，赛前一周减少跑量，别再拉长距离了。#鹏城马拉松#",
+      "reposts_count": 2,
+      "comments_count": 3,
+      "attitudes_count": 14300,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000013002",
+      "uid": "11301",
+      "created_at": "2026-12-10T20:10:00+08:00",
+      "text": "最后一次长距离拉练完成，32 公里配速 5 分 40，稳了。#鹏城马拉松#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 860,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013003",
+      "uid": "11311",
+      "created_at": "2026-12-11T19:00:00+08:00",
+      "text": "鹏城马拉松公布赛道调整，终点改到深圳湾体育中心。#鹏城马拉松#",
+      "reposts_count": 1,
+      "comments_count": 2,
+      "attitudes_count": 6720,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000013004",
+      "uid": "11315",
+      "created_at": "2026-12-09T21:00:00+08:00",
+      "text": "第一次报名全马，教练说我太冒进了。#鹏城马拉松#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 240,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013005",
+      "uid": "11303",
+      "created_at": "2026-12-11T12:00:00+08:00",
+      "text": "减脂期三个误区：不吃主食、只做有氧、天天称体重。#减脂#",
+      "reposts_count": 1,
+      "comments_count": 3,
+      "attitudes_count": 5180,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000013006",
+      "uid": "11312",
+      "created_at": "2026-12-12T07:30:00+08:00",
+      "text": "减脂第 100 天，体重掉了 9 斤，腰围少了 6 厘米。#减脂#",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 330,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013007",
+      "uid": "11304",
+      "created_at": "2026-12-10T08:00:00+08:00",
+      "text": "减脂期也要拉伸，晚上十分钟瑜伽帮助睡眠。#减脂#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 1720,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013008",
+      "uid": "11307",
+      "created_at": "2026-12-12T06:40:00+08:00",
+      "text": "今天水温 16 度，冬泳第 30 天，下水那一刻还是会喊出来。#冬泳#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 590,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013009",
+      "uid": "11310",
+      "created_at": "2026-12-09T10:00:00+08:00",
+      "text": "冬泳前一定要热身，有心脏病和高血压的人不建议尝试。#冬泳#",
+      "reposts_count": 1,
+      "comments_count": 1,
+      "attitudes_count": 4410,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013010",
+      "uid": "11314",
+      "created_at": "2026-12-11T07:00:00+08:00",
+      "text": "看年轻人冬泳，我在岸上帮他们拿衣服。#冬泳#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 85,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013011",
+      "uid": "11305",
+      "created_at": "2026-12-11T21:30:00+08:00",
+      "text": "业余篮球联赛第三轮：南山队 78 比 74 险胜福田队。#篮球联赛#",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 1380,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013012",
+      "uid": "11305",
+      "created_at": "2026-12-08T22:00:00+08:00",
+      "text": "业余篮球联赛开打第二天，十二支队伍，每晚两场，第三轮周五晚上。#篮球联赛#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 960,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013013",
+      "uid": "11311",
+      "created_at": "2026-12-09T18:30:00+08:00",
+      "text": "职业篮球联赛常规赛过半，某队客场三连胜。#篮球联赛#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 3360,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013014",
+      "uid": "11316",
+      "created_at": "2026-12-10T12:00:00+08:00",
+      "text": "年度跑鞋测评：碳板鞋不适合新手，日常训练选缓震好的就够了。#跑鞋#",
+      "reposts_count": 1,
+      "comments_count": 3,
+      "attitudes_count": 7840,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000013015",
+      "uid": "11301",
+      "created_at": "2026-12-08T18:00:00+08:00",
+      "text": "新跑鞋跑了 100 公里，鞋底磨得比旧的还快。#跑鞋#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 450,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013016",
+      "uid": "11316",
+      "created_at": "2026-12-12T08:30:00+08:00",
+      "text": "跑鞋多久换一次？一般 600 到 800 公里。#跑鞋#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 2150,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013017",
+      "uid": "11310",
+      "created_at": "2026-12-11T15:00:00+08:00",
+      "text": "跑步膝盖疼，先别急着买护膝，看看是不是跑量加得太快。#膝盖#",
+      "reposts_count": 2,
+      "comments_count": 4,
+      "attitudes_count": 9030,
+      "featured": true
+    },
+    {
+      "idstr": "5200000000013018",
+      "uid": "11303",
+      "created_at": "2026-12-08T09:30:00+08:00",
+      "text": "练腿日护好膝盖：深蹲时膝盖朝脚尖方向。#膝盖#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 1240,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013019",
+      "uid": "11314",
+      "created_at": "2026-12-10T19:00:00+08:00",
+      "text": "跳了二十年广场舞，膝盖还挺好。#膝盖#",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 128,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013020",
+      "uid": "11306",
+      "created_at": "2026-12-11T18:00:00+08:00",
+      "text": "周六早上八点，南山体育场，还缺两个后卫。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 520,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013021",
+      "uid": "11306",
+      "created_at": "2026-12-08T20:00:00+08:00",
+      "text": "上周踢了个 3 比 3，下周继续。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 270,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013022",
+      "uid": "11308",
+      "created_at": "2026-12-10T07:20:00+08:00",
+      "text": "早上骑了 80 公里，风大到怀疑人生。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 1050,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013023",
+      "uid": "11308",
+      "created_at": "2026-12-07T17:00:00+08:00",
+      "text": "公路车入门怎么选？预算五千以内的推荐。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 680,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013024",
+      "uid": "11309",
+      "created_at": "2026-12-09T08:00:00+08:00",
+      "text": "周末带队走七娘山，全程 12 公里，爬升 800 米，名额还剩 5 个。",
+      "reposts_count": 1,
+      "comments_count": 2,
+      "attitudes_count": 2380,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013025",
+      "uid": "11309",
+      "created_at": "2026-12-06T19:00:00+08:00",
+      "text": "冬季登山三件套：抓绒、冲锋衣、头灯。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 1590,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013026",
+      "uid": "11313",
+      "created_at": "2026-12-11T20:00:00+08:00",
+      "text": "周三晚上羽毛球约球，四缺二。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 410,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013027",
+      "uid": "11313",
+      "created_at": "2026-12-07T21:00:00+08:00",
+      "text": "新买的球拍线磅数拉太高，手腕疼。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 300,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013028",
+      "uid": "11304",
+      "created_at": "2026-12-11T21:30:00+08:00",
+      "text": "睡前十分钟瑜伽，今天练肩颈。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 990,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013029",
+      "uid": "11312",
+      "created_at": "2026-12-09T22:00:00+08:00",
+      "text": "今天嘴馋吃了一块蛋糕，明天多跑两公里。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 160,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013030",
+      "uid": "11315",
+      "created_at": "2026-12-11T17:30:00+08:00",
+      "text": "体测八百米跑了 2 分 58 秒，破了个人记录。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 195,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013031",
+      "uid": "11311",
+      "created_at": "2026-12-10T21:00:00+08:00",
+      "text": "电竞总决赛门票十分钟售罄。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 11200,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013032",
+      "uid": "11307",
+      "created_at": "2026-12-09T07:00:00+08:00",
+      "text": "冬泳队今天来了个七十岁的大爷，比我们都能游。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 360,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013033",
+      "uid": "11302",
+      "created_at": "2026-12-09T12:00:00+08:00",
+      "text": "马拉松赛前领物时间：赛前两天，带身份证原件。",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 3870,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013034",
+      "uid": "11310",
+      "created_at": "2026-12-07T10:00:00+08:00",
+      "text": "运动后拉伸到底有没有用？研究说能缓解主观酸痛。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 2640,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013035",
+      "uid": "11301",
+      "created_at": "2026-12-11T06:30:00+08:00",
+      "text": "今天的晨跑，深圳湾的风有点冷。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 610,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013036",
+      "uid": "11312",
+      "created_at": "2026-12-11T12:30:00+08:00",
+      "text": "第三条说的就是我",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 46,
+      "featured": false,
+      "retweeted_id": "5200000000013005"
+    },
+    {
+      "idstr": "5200000000013037",
+      "uid": "11301",
+      "created_at": "2026-12-11T08:20:00+08:00",
+      "text": "收到，开始减量",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 73,
+      "featured": false,
+      "retweeted_id": "5200000000013001"
+    },
+    {
+      "idstr": "5200000000013038",
+      "uid": "11315",
+      "created_at": "2026-12-11T19:30:00+08:00",
+      "text": "终点换了，要重新规划",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 39,
+      "featured": false,
+      "retweeted_id": "5200000000013003"
+    },
+    {
+      "idstr": "5200000000013039",
+      "uid": "11308",
+      "created_at": "2026-12-11T15:30:00+08:00",
+      "text": "骑车膝盖疼也是一样",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 52,
+      "featured": false,
+      "retweeted_id": "5200000000013017"
+    },
+    {
+      "idstr": "5200000000013040",
+      "uid": "11314",
+      "created_at": "2026-12-09T10:30:00+08:00",
+      "text": "大家注意安全",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 21,
+      "featured": false,
+      "retweeted_id": "5200000000013009"
+    },
+    {
+      "idstr": "5200000000013041",
+      "uid": "11302",
+      "created_at": "2026-12-12T09:30:00+08:00",
+      "text": "鹏马赛前最后几条提醒，跑全马和半马的朋友都看一下。比赛当天地铁首班车提前到早上 5 点，终点附近的两个站会临时封闭出口，接人的家属请提前约好地点。起点存包车按号码段停放，号码在 B 开头的去西侧。天气预报说当天早上只有 12 度，起跑前别脱得太早，可以穿一次性雨衣保暖。最后两件事：赛道上每 2.5 公里有补给站，前 10 公里别抢水；关门时间是 6 小时，过了 30 公里还没到 4 小时 20 分的要注意节奏。",
+      "reposts_count": 0,
+      "comments_count": 2,
+      "attitudes_count": 8800,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013042",
+      "uid": "11310",
+      "created_at": "2026-12-12T08:50:00+08:00",
+      "text": "这周门诊遇到好几个跑步受伤的，都是同一个原因：比赛前突然加量。赛前两周应该减量，而不是冲量，身体需要时间恢复。跑完长距离出现腿外侧疼，多半是髂胫束的问题，先休息、冰敷，不要硬跑。足底疼的，早上下床第一步特别疼，要注意足底筋膜炎。这些问题早发现早处理，拖久了要停跑好几周。最后两个建议：赛前三天不要尝试新鞋和新的能量胶；比赛结束后别马上坐下，慢走十分钟再拉伸。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 6150,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013043",
+      "uid": "11312",
+      "created_at": "2026-12-12T09:20:00+08:00",
+      "text": "坚持第 100 天，写个长一点的总结。最大的变化不是体重，是作息：以前一点睡，现在十一点前一定上床。饮食上没有不吃主食，只是把一半白米饭换成了杂粮；零食基本戒了，馋的时候吃个苹果。运动是跑步加力量，一周四次，每次不超过一小时。体重掉了 9 斤，腰围少了 6 厘米。接下来想做两件事：报名明年春天的半马；再把体脂率降到 25% 以下。",
+      "reposts_count": 0,
+      "comments_count": 1,
+      "attitudes_count": 545,
+      "featured": false
+    },
+    {
+      "idstr": "5200000000013044",
+      "uid": "11301",
+      "created_at": "2026-12-11T15:40:00+08:00",
+      "text": "转给跑团。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 64,
+      "featured": false,
+      "retweeted_id": "5200000000013017"
+    },
+    {
+      "idstr": "5200000000013045",
+      "uid": "11315",
+      "created_at": "2026-12-11T08:35:00+08:00",
+      "text": "开始减量。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 27,
+      "featured": false,
+      "retweeted_id": "5200000000013001"
+    },
+    {
+      "idstr": "5200000000013046",
+      "uid": "11307",
+      "created_at": "2026-12-10T12:40:00+08:00",
+      "text": "两百块的鞋也能跑。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 31,
+      "featured": false,
+      "retweeted_id": "5200000000013014"
+    },
+    {
+      "idstr": "5200000000013047",
+      "uid": "11312",
+      "created_at": "2026-12-09T08:40:00+08:00",
+      "text": "报名了。",
+      "reposts_count": 0,
+      "comments_count": 0,
+      "attitudes_count": 19,
+      "featured": false,
+      "retweeted_id": "5200000000013024"
+    }
+  ],
+  "comments": [
+    {
+      "idstr": "4900000000013001",
+      "status_id": "5200000000013001",
+      "uid": "11301",
+      "created_at": "2026-12-11T08:10:00+08:00",
+      "text": "已经开始减量了"
+    },
+    {
+      "idstr": "4900000000013002",
+      "status_id": "5200000000013001",
+      "uid": "11315",
+      "created_at": "2026-12-11T08:30:00+08:00",
+      "text": "第一次全马好紧张"
+    },
+    {
+      "idstr": "4900000000013003",
+      "status_id": "5200000000013001",
+      "uid": "11302",
+      "created_at": "2026-12-11T08:50:00+08:00",
+      "text": "前半程别跑快",
+      "reply_to": "4900000000013002"
+    },
+    {
+      "idstr": "4900000000013004",
+      "status_id": "5200000000013003",
+      "uid": "11301",
+      "created_at": "2026-12-11T19:20:00+08:00",
+      "text": "终点换了更好"
+    },
+    {
+      "idstr": "4900000000013005",
+      "status_id": "5200000000013003",
+      "uid": "11316",
+      "created_at": "2026-12-11T19:40:00+08:00",
+      "text": "存包点在哪？"
+    },
+    {
+      "idstr": "4900000000013006",
+      "status_id": "5200000000013005",
+      "uid": "11312",
+      "created_at": "2026-12-11T12:20:00+08:00",
+      "text": "三个都中了"
+    },
+    {
+      "idstr": "4900000000013007",
+      "status_id": "5200000000013005",
+      "uid": "11304",
+      "created_at": "2026-12-11T13:00:00+08:00",
+      "text": "拉伸也别忘"
+    },
+    {
+      "idstr": "4900000000013008",
+      "status_id": "5200000000013005",
+      "uid": "11303",
+      "created_at": "2026-12-11T13:20:00+08:00",
+      "text": "慢慢改，先从主食开始",
+      "reply_to": "4900000000013006"
+    },
+    {
+      "idstr": "4900000000013009",
+      "status_id": "5200000000013006",
+      "uid": "11303",
+      "created_at": "2026-12-12T08:00:00+08:00",
+      "text": "坚持得好"
+    },
+    {
+      "idstr": "4900000000013010",
+      "status_id": "5200000000013008",
+      "uid": "11314",
+      "created_at": "2026-12-12T07:00:00+08:00",
+      "text": "小鱼厉害"
+    },
+    {
+      "idstr": "4900000000013011",
+      "status_id": "5200000000013008",
+      "uid": "11310",
+      "created_at": "2026-12-12T07:20:00+08:00",
+      "text": "上岸记得马上擦干保暖"
+    },
+    {
+      "idstr": "4900000000013012",
+      "status_id": "5200000000013009",
+      "uid": "11307",
+      "created_at": "2026-12-09T10:30:00+08:00",
+      "text": "热身很重要"
+    },
+    {
+      "idstr": "4900000000013013",
+      "status_id": "5200000000013011",
+      "uid": "11306",
+      "created_at": "2026-12-11T21:50:00+08:00",
+      "text": "福田队可惜了"
+    },
+    {
+      "idstr": "4900000000013014",
+      "status_id": "5200000000013011",
+      "uid": "11315",
+      "created_at": "2026-12-11T22:00:00+08:00",
+      "text": "下轮去看"
+    },
+    {
+      "idstr": "4900000000013015",
+      "status_id": "5200000000013014",
+      "uid": "11301",
+      "created_at": "2026-12-10T12:30:00+08:00",
+      "text": "新手确实不需要碳板"
+    },
+    {
+      "idstr": "4900000000013016",
+      "status_id": "5200000000013014",
+      "uid": "11315",
+      "created_at": "2026-12-10T13:00:00+08:00",
+      "text": "两百块的鞋能跑吗？"
+    },
+    {
+      "idstr": "4900000000013017",
+      "status_id": "5200000000013014",
+      "uid": "11316",
+      "created_at": "2026-12-10T13:30:00+08:00",
+      "text": "能，先跑起来最重要",
+      "reply_to": "4900000000013016"
+    },
+    {
+      "idstr": "4900000000013018",
+      "status_id": "5200000000013017",
+      "uid": "11301",
+      "created_at": "2026-12-11T15:20:00+08:00",
+      "text": "说的就是我"
+    },
+    {
+      "idstr": "4900000000013019",
+      "status_id": "5200000000013017",
+      "uid": "11308",
+      "created_at": "2026-12-11T15:40:00+08:00",
+      "text": "骑车也会"
+    },
+    {
+      "idstr": "4900000000013020",
+      "status_id": "5200000000013017",
+      "uid": "11314",
+      "created_at": "2026-12-11T16:00:00+08:00",
+      "text": "我膝盖好着呢"
+    },
+    {
+      "idstr": "4900000000013021",
+      "status_id": "5200000000013017",
+      "uid": "11310",
+      "created_at": "2026-12-11T16:20:00+08:00",
+      "text": "跑量每周加不超过一成",
+      "reply_to": "4900000000013018"
+    },
+    {
+      "idstr": "4900000000013022",
+      "status_id": "5200000000013020",
+      "uid": "11315",
+      "created_at": "2026-12-11T18:20:00+08:00",
+      "text": "我来！"
+    },
+    {
+      "idstr": "4900000000013023",
+      "status_id": "5200000000013024",
+      "uid": "11312",
+      "created_at": "2026-12-09T08:30:00+08:00",
+      "text": "新手能去吗？"
+    },
+    {
+      "idstr": "4900000000013024",
+      "status_id": "5200000000013024",
+      "uid": "11309",
+      "created_at": "2026-12-09T09:00:00+08:00",
+      "text": "能，路线不难",
+      "reply_to": "4900000000013023"
+    },
+    {
+      "idstr": "4900000000013025",
+      "status_id": "5200000000013031",
+      "uid": "11313",
+      "created_at": "2026-12-10T21:20:00+08:00",
+      "text": "没抢到"
+    },
+    {
+      "idstr": "4900000000013026",
+      "status_id": "5200000000013022",
+      "uid": "11309",
+      "created_at": "2026-12-10T08:00:00+08:00",
+      "text": "风大还骑八十，佩服"
+    },
+    {
+      "idstr": "4900000000013027",
+      "status_id": "5200000000013026",
+      "uid": "11312",
+      "created_at": "2026-12-11T20:30:00+08:00",
+      "text": "报名"
+    },
+    {
+      "idstr": "4900000000013028",
+      "status_id": "5200000000013030",
+      "uid": "11303",
+      "created_at": "2026-12-11T18:00:00+08:00",
+      "text": "体育生就是不一样"
+    },
+    {
+      "idstr": "4900000000013029",
+      "status_id": "5200000000013033",
+      "uid": "11301",
+      "created_at": "2026-12-09T12:20:00+08:00",
+      "text": "可以代领吗？"
+    },
+    {
+      "idstr": "4900000000013030",
+      "status_id": "5200000000013033",
+      "uid": "11302",
+      "created_at": "2026-12-09T12:40:00+08:00",
+      "text": "可以，带委托书",
+      "reply_to": "4900000000013029"
+    },
+    {
+      "idstr": "4900000000013031",
+      "status_id": "5200000000013041",
+      "uid": "11301",
+      "created_at": "2026-12-12T09:35:00+08:00",
+      "text": "存包车在西侧，记住了"
+    },
+    {
+      "idstr": "4900000000013032",
+      "status_id": "5200000000013041",
+      "uid": "11315",
+      "created_at": "2026-12-12T09:40:00+08:00",
+      "text": "关门时间够用"
+    },
+    {
+      "idstr": "4900000000013033",
+      "status_id": "5200000000013042",
+      "uid": "11308",
+      "created_at": "2026-12-12T09:00:00+08:00",
+      "text": "骑车也适用"
+    },
+    {
+      "idstr": "4900000000013034",
+      "status_id": "5200000000013043",
+      "uid": "11303",
+      "created_at": "2026-12-12T09:25:00+08:00",
+      "text": "坚持得好"
+    }
+  ],
+  "hotWords": [
+    {
+      "word": "鹏城马拉松",
+      "num": 5120300,
+      "category": "6",
+      "label": "沸"
+    },
+    {
+      "word": "电竞总决赛门票",
+      "num": 4480200,
+      "category": "6",
+      "label": "热"
+    },
+    {
+      "word": "职业篮球客场三连胜",
+      "num": 3355100,
+      "category": "6",
+      "label": "热"
+    },
+    {
+      "word": "跑鞋",
+      "num": 2160700,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "冬泳",
+      "num": 1983300,
+      "category": "2",
+      "label": "新"
+    },
+    {
+      "word": "篮球联赛",
+      "num": 1708400,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "减脂",
+      "num": 1550200,
+      "category": "5",
+      "label": "热"
+    },
+    {
+      "word": "七娘山登山",
+      "num": 1320900,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "膝盖",
+      "num": 1210500,
+      "category": "5",
+      "label": ""
+    },
+    {
+      "word": "健身房年卡",
+      "num": 1088700,
+      "category": "2",
+      "label": ""
+    },
+    {
+      "word": "羽毛球约球",
+      "num": 960600,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "体测八百米",
+      "num": 870300,
+      "category": "2",
+      "label": ""
+    },
+    {
+      "word": "公路车入门",
+      "num": 802200,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "睡前瑜伽",
+      "num": 735900,
+      "category": "5",
+      "label": ""
+    },
+    {
+      "word": "运动手表推荐",
+      "num": 690400,
+      "category": "6",
+      "label": ""
+    },
+    {
+      "word": "广场舞扰民",
+      "num": 610200,
+      "category": "2",
+      "label": ""
+    },
+    {
+      "word": "体育纪录片",
+      "num": 580700,
+      "category": "1",
+      "label": ""
+    },
+    {
+      "word": "冬季养生汤",
+      "num": 502300,
+      "category": "5",
+      "label": ""
+    },
+    {
+      "word": "运动综艺",
+      "num": 470900,
+      "category": "1",
+      "label": ""
+    },
+    {
+      "word": "奥运冠军访谈",
+      "num": 430600,
+      "category": "1",
+      "label": ""
+    }
+  ]
+}

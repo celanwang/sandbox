@@ -1,0 +1,21 @@
+taskId: wbm-087
+version: 2
+capability: weibo/mid-01/followed-who-posted
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-3
+script:
+  prompt: 我关注的这些人里，有谁发过深圳降温相关的微博？
+expect:
+  result:
+    facts:
+      required:
+      - 鹏城天气台
+      - 鹏城民生速递
+      absent:
+      - 南山吃喝玩乐
+      - 快递员大刘

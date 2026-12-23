@@ -1,0 +1,19 @@
+taskId: wbs-025
+version: 1
+capability: weibo/simple/my-latest
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-3
+script:
+  prompt: 我微博上最近一条发的是什么？
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    facts:
+      required:
+      - 开始跑步

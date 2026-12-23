@@ -1,0 +1,20 @@
+taskId: wbs-042
+version: 1
+capability: weibo/simple/mentions
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-1
+script:
+  prompt: 最近一次是谁在微博上@了我？说了什么？
+expect:
+  result:
+    call:
+      tool: statuses_mentions_biz
+    facts:
+      required:
+      - 咖啡师小林
+      - 耶加雪菲

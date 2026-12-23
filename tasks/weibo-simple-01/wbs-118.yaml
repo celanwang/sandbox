@@ -1,0 +1,27 @@
+taskId: wbs-118
+version: 1
+capability: weibo/simple/hot-category
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-3
+script:
+  prompt: 看看微博社会类热搜排第一的是啥。
+expect:
+  result:
+    call:
+      tool: search_hot_word_cate_biz
+      contains:
+        category: '2'
+    weibo:
+      pick:
+      - rank: 1
+        answer:
+        - 冬泳安全提醒
+        others:
+        - 健身房年卡
+        - 体测八百米
+        - 广场舞扰民

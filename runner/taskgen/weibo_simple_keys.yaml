@@ -1,0 +1,32 @@
+# 简单题判分用的关键词：本人微博、@我的微博各一个，用户问“我最近那条”“谁@了我”时回复里必须出现。
+# 每个词只能出现在它对应的那一条里（出题脚本会检查），选的都是转述时也会保留的词。
+# 账户名去掉了前缀 weibo-simple-01-。
+life-account-1:
+  posts: [梧桐山, 燕麦拿铁, 骑行团, 房东, 三角梅, 小风扇, 乐队, 地铁新线]
+  mentions: [泰山涧, 尾灯, 耶加雪菲, 早茶店]
+life-account-2:
+  posts: [过冬, 猪脚饭, 绿萝]
+  mentions: [早茶]
+life-account-3:
+  posts: [第一次发微博]
+tech-account-1:
+  posts: [家用服务器, 牛肉面, 线下聚会, 屏幕共享, 键盘, 改需求, 夜景, 二手平板]
+  mentions: [聚会, 路由器, 配置, 到货]
+tech-account-2:
+  posts: [数据迁移, 显示器, 月亮]
+  mentions: [月亮]
+sport-account-1:
+  posts: [长距离, 运动手表, 冬泳, 深圳湾, 减量, 休息两天, 七娘山, 绝杀]
+  mentions: [配速跑, 下水, 训练计划, 踢球]
+sport-account-2:
+  posts: [健身房年卡, 瑜伽, 羽毛球]
+  mentions: [打卡]
+sport-account-3:
+  posts: [开始跑步]
+food-account-1:
+  posts: [牛肉火锅, 可颂, 烤生蚝, 艇仔粥, 番茄炒蛋, 奶茶, 双皮奶, 云吞面]
+  mentions: [不用排队, 新口味, 烤串, 打卡]
+food-account-2:
+  posts: [猪脚饭, 少放盐, 面糊]
+food-account-3:
+  posts: [从吃开始]

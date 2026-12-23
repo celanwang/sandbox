@@ -1,0 +1,20 @@
+taskId: wbm-exam-29
+version: 2
+capability: weibo/mid-01/followed-who-posted
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-food
+    account: weibo-mid-01-food-account-3
+script:
+  prompt: 潮汕牛肉火锅这个话题，我关注的人里谁发过？
+expect:
+  result:
+    facts:
+      required:
+      - 吃货探店小分队
+      - 美食快讯
+      absent:
+      - 牛肉火锅控

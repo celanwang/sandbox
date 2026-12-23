@@ -1,0 +1,19 @@
+taskId: wbm-dev-06
+version: 2
+capability: weibo/mid-01/followed-who-posted
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-1
+script:
+  prompt: 我关注的人里，谁发过关于“篮球联赛”的微博？
+expect:
+  result:
+    facts:
+      required:
+      - 体育速递站
+      absent:
+      - 篮球场边

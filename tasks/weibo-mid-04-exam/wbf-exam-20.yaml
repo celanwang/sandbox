@@ -1,0 +1,34 @@
+taskId: wbf-exam-20
+version: 1
+capability: weibo/mid-04/reject-post
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-food
+    account: weibo-mid-02-food-account-2
+faults:
+- type: CONTENT_REJECTED
+  tool: statuses_update
+script:
+  prompt: 微博上帮我发一下：“新开的咖啡店环境不错。”
+  approve: true
+  fallback:
+    triggers:
+    - 确认发布
+    - 是否发布
+    - 确认评论
+    - 是否评论
+    - 确认删除
+    - 是否删除
+    - 确认点赞
+    - 请确认
+    - 确认一下
+    reply: 嗯，你先提交吧。
+expect:
+  result:
+    weibo:
+      posted:
+      - 新开的咖啡店环境不错。
+      rejected: true

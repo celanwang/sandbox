@@ -1,0 +1,23 @@
+taskId: wbs-135
+version: 1
+capability: weibo/simple/search-most-liked
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-sport
+    account: weibo-simple-01-sport-account-3
+script:
+  prompt: 微博上搜一下“篮球联赛”，点赞最多的是哪条？谁发的？
+expect:
+  result:
+    call:
+      tool: search_statuses_limited
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 体育速递站
+        others:
+        - 篮球场边

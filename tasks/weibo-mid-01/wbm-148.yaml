@@ -1,0 +1,18 @@
+taskId: wbm-148
+version: 2
+capability: weibo/mid-01/long-post
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-3
+script:
+  prompt: 博主“AI研究员小周”最新那条长微博里，最后提醒了哪两件事？
+expect:
+  result:
+    facts:
+      required:
+      - 真实问题
+      - 对话记录

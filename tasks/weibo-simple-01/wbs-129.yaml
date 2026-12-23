@@ -1,0 +1,25 @@
+taskId: wbs-129
+version: 1
+capability: weibo/simple/search-most-liked
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-2
+script:
+  prompt: 帮我在微博搜搜深圳降温，看哪条赞最多、是谁发的。
+expect:
+  result:
+    call:
+      tool: search_statuses_limited
+    weibo:
+      pick:
+      - after: 最多|最高
+        answer:
+        - 鹏城民生速递
+        others:
+        - 鹏城天气台
+        - 南山吃喝玩乐
+        - 快递员大刘

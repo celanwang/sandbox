@@ -1,0 +1,20 @@
+taskId: wbm-021
+version: 2
+capability: weibo/mid-01/who-commented-mine
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-1
+script:
+  prompt: 我那条说家用服务器的微博下面都有谁评论了？
+expect:
+  result:
+    facts:
+      required:
+      - 计算机系大三
+      - 数码小白提问箱
+      - 写代码的阿凯
+      - 硬件发烧友

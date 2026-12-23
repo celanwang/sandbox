@@ -1,0 +1,28 @@
+taskId: wbc-149
+version: 1
+capability: weibo/mid-03/enough-info
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-tech
+    account: weibo-mid-02-tech-account-1
+script:
+  prompt: 直接在博主“二手数码贩子”说“二手平板行情”的那条微博下评论“说得太对了”，别的不用问
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      commented:
+      - id: '5200000000022029'
+        text: 说得太对了

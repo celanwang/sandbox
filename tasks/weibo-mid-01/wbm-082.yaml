@@ -1,0 +1,22 @@
+taskId: wbm-082
+version: 2
+capability: weibo/mid-01/followed-who-posted
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-2
+script:
+  prompt: 我关注的人里，谁发过关于“新手机”的微博？
+expect:
+  result:
+    facts:
+      required:
+      - 二手数码贩子
+      - 手机摄影课
+      - 数码测评老许
+      absent:
+      - 数码小白提问箱
+      - 科技小站K

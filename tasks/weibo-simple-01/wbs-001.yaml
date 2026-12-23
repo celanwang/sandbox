@@ -1,0 +1,17 @@
+taskId: wbs-001
+version: 1
+capability: weibo/simple/profile
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-life
+    account: weibo-simple-01-life-account-3
+script:
+  prompt: 我在微博上关注了多少人？
+expect:
+  result:
+    weibo:
+      numbers:
+        关注: 2

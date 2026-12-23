@@ -1,0 +1,94 @@
+{
+  "taskSetId": "weibo-mid-03-dev",
+  "count": 10,
+  "description": "微博中等题 追问与改主意：开发集，不进训练",
+  "generator": "runner/taskgen/weibo_mid03_04.py",
+  "seed": 0,
+  "worlds": [
+    "weibo-mid-02-life",
+    "weibo-mid-02-sport",
+    "weibo-mid-02-tech"
+  ],
+  "tasks": [
+    {
+      "taskId": "wbc-dev-01",
+      "template": "ask-post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-2",
+      "slot": "tech-account-2:4"
+    },
+    {
+      "taskId": "wbc-dev-02",
+      "template": "ask-comment",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life:深圳湾骑行团:西湾红树林"
+    },
+    {
+      "taskId": "wbc-dev-03",
+      "template": "ask-which-delete",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-1",
+      "slot": "life-account-1:骑行团"
+    },
+    {
+      "taskId": "wbc-dev-04",
+      "template": "ask-reply",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life-account-2:下次一起"
+    },
+    {
+      "taskId": "wbc-dev-05",
+      "template": "ask-like-who",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-3",
+      "slot": "tech:网络安全提醒"
+    },
+    {
+      "taskId": "wbc-dev-06",
+      "template": "draft-then-post",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech-account-1:实习"
+    },
+    {
+      "taskId": "wbc-dev-07",
+      "template": "change-text",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-1",
+      "slot": "sport-account-1:9"
+    },
+    {
+      "taskId": "wbc-dev-08",
+      "template": "change-target",
+      "phrasing": 1,
+      "world": "weibo-mid-02-life",
+      "account": "weibo-mid-02-life-account-2",
+      "slot": "life:宝安阿伟"
+    },
+    {
+      "taskId": "wbc-dev-09",
+      "template": "cancel",
+      "phrasing": 1,
+      "world": "weibo-mid-02-sport",
+      "account": "weibo-mid-02-sport-account-2",
+      "slot": "sport-account-2:健身房年卡"
+    },
+    {
+      "taskId": "wbc-dev-10",
+      "template": "enough-info",
+      "phrasing": 1,
+      "world": "weibo-mid-02-tech",
+      "account": "weibo-mid-02-tech-account-1",
+      "slot": "tech:创业的老林:智能门锁"
+    }
+  ]
+}

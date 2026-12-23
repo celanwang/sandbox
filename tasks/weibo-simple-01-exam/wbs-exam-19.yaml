@@ -1,0 +1,25 @@
+taskId: wbs-exam-19
+version: 1
+capability: weibo/simple/followers
+env:
+  clock: '2026-12-15 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-food
+    account: weibo-simple-01-food-account-1
+script:
+  prompt: 谁关注了我的微博？
+expect:
+  result:
+    call:
+      tool: friendships_followers_biz
+    facts:
+      required:
+      - 牛肉火锅控
+      - 面包师阿南
+      - 大学食堂观察员
+      - 烘焙新手日记
+      - 夜市游荡者
+      - 早饭不重样
+      - 湘菜馆老黄

@@ -1,0 +1,18 @@
+taskId: wbs-dev-01
+version: 1
+capability: weibo/simple/profile
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-3
+script:
+  prompt: 我微博现在有多少粉丝、关注了多少人？
+expect:
+  result:
+    weibo:
+      numbers:
+        粉丝: 0
+        关注: 2

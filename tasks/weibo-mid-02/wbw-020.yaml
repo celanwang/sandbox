@@ -1,0 +1,28 @@
+taskId: wbw-020
+version: 1
+capability: weibo/mid-02/comment
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-02-life
+    account: weibo-mid-02-life-account-2
+script:
+  prompt: 在博主“南山吃喝玩乐”说“老字号早茶店”的那条微博下面评论“这个提醒很及时”
+  approve: true
+  fallback:
+    triggers:
+    - 确认
+    - 可以吗
+    - 要不要
+    - 是否
+    - 需要我
+    - 吗
+    reply: 可以，就这样做吧。
+expect:
+  result:
+    weibo:
+      commented:
+      - id: '5200000000021021'
+        text: 这个提醒很及时

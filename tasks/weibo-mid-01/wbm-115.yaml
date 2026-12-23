@@ -1,0 +1,18 @@
+taskId: wbm-115
+version: 2
+capability: weibo/mid-01/compare-fans
+env:
+  clock: '2026-12-05 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-life
+    account: weibo-mid-01-life-account-1
+script:
+  prompt: 博主“龙华二宝妈”和“鹏城民生速递”谁的粉丝多？各有多少？
+expect:
+  result:
+    weibo:
+      numbers:
+        龙华二宝妈: 6200
+        鹏城民生速递: 655000

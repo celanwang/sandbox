@@ -1,0 +1,18 @@
+taskId: wbm-072
+version: 2
+capability: weibo/mid-01/latest-comments
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-3
+script:
+  prompt: 看看博主“周末足球队”最新一条微博下面大家都评论了啥。
+expect:
+  result:
+    weibo:
+      pairs:
+      - - 体育生小吴
+        - 我来！

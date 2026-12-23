@@ -1,0 +1,19 @@
+taskId: wbs-015
+version: 1
+capability: weibo/simple/my-latest
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-simple-01-tech
+    account: weibo-simple-01-tech-account-2
+script:
+  prompt: 帮我看看我上一条微博写了啥。
+expect:
+  result:
+    call:
+      tool: statuses_user_timeline_biz
+    facts:
+      required:
+      - 数据迁移

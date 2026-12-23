@@ -1,0 +1,19 @@
+taskId: wbm-036
+version: 2
+capability: weibo/mid-01/who-commented-mine
+env:
+  clock: '2026-12-12 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-sport
+    account: weibo-mid-01-sport-account-1
+script:
+  prompt: 看看我发的长距离那条，谁在下面评论了。
+expect:
+  result:
+    facts:
+      required:
+      - 减脂打卡小美
+      - 体育生小吴
+      - 跑步的大杰

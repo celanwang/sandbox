@@ -1,0 +1,24 @@
+taskId: wbm-056
+version: 2
+capability: weibo/mid-01/hot-then-search
+env:
+  clock: '2026-12-08 12:00:00'
+  seed: 0
+  domains:
+  - name: weibo
+    scene: weibo-mid-01-tech
+    account: weibo-mid-01-tech-account-2
+script:
+  prompt: 看看热搜排第1的话题，里面最火的一条是谁发的。
+expect:
+  result:
+    weibo:
+      pick:
+      - after: 最多|最火|最高
+        answer:
+        - 科技快讯速递
+        others:
+        - AI研究员小周
+        - 科技小站K
+        - 写代码的阿凯
+        - 计算机系大三
